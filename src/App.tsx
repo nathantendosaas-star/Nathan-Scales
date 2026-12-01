@@ -61,6 +61,13 @@ export default function App() {
     }
   };
 
+  // Allow the homepage's understated final prompt to open the existing project modal.
+  useEffect(() => {
+    const openProjectForm = () => setIsFormOpen(true);
+    window.addEventListener('open-project-form', openProjectForm);
+    return () => window.removeEventListener('open-project-form', openProjectForm);
+  }, []);
+
   // Modal ESC key listener
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (e.key === 'Escape') {
@@ -123,6 +130,23 @@ export default function App() {
         setActiveTab={handleTabChange}
         onOpenForm={() => setIsFormOpen(true)}
       />
+
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-center px-4 pb-[calc(env(safe-area-inset-bottom)+14px)]">
+        <div className="pointer-events-auto flex w-full max-w-[430px] items-center gap-1 rounded-full border border-white/55 bg-[#F4F3EF]/78 p-1.5 shadow-[0_10px_40px_rgba(15,23,42,0.18)] backdrop-blur-2xl">
+          <button
+            onClick={() => handleTabChange('services')}
+            className="flex min-h-12 flex-1 items-center justify-center rounded-full px-4 text-[13px] font-semibold text-[#212529] transition-colors hover:bg-white/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB5607]"
+          >
+            What we do
+          </button>
+          <button
+            onClick={() => setIsFormOpen(true)}
+            className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#212529] px-4 text-[13px] font-semibold text-[#F7F7F4] transition-colors hover:bg-[#30383E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB5607]"
+          >
+            Start a project <span className="text-[#FB5607]">↗</span>
+          </button>
+        </div>
+      </div>
 
       <ProjectModal
         isOpen={isFormOpen}
