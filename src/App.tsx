@@ -27,7 +27,7 @@ function trackAnalyticsEvent(eventName: string, params: AnalyticsParams = {}) {
 const validTabs = ['services', 'work', 'about', 'contact', 'home'];
 
 function getTabFromPath() {
-  const path = window.location.pathname.replace(/^\\/+/, '').toLowerCase();
+  const path = window.location.pathname.replace(/^\/+/, '').toLowerCase();
   return validTabs.includes(path) ? path : 'home';
 }
 
