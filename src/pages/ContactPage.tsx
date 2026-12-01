@@ -1,18 +1,9 @@
-import { useState } from 'react';
-
 interface ContactPageProps {
   onOpenForm: () => void;
 }
 
 export default function ContactPage({ onOpenForm }: ContactPageProps) {
-  const [copied, setCopied] = useState(false);
   const email = "nathanscales.marketing@gmail.com";
-
-  const copyEmail = () => {
-    navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   return (
     <div className="max-w-[1300px] mx-auto px-6 md:px-12 py-12 md:py-20 space-y-12">
@@ -67,17 +58,18 @@ export default function ContactPage({ onOpenForm }: ContactPageProps) {
               Prefer traditional email? Contact us directly anytime regarding project scope or technical inquiries.
             </p>
 
-            <div className="p-3.5 bg-white border border-[#E2E8F0] rounded-md flex items-center justify-between gap-2">
+            <a
+              href={`mailto:${email}`}
+              className="p-3.5 bg-white border border-[#E2E8F0] rounded-md flex items-center justify-between gap-2 hover:border-[#94A3B8] hover:shadow-sm transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A]"
+              aria-label={`Send an email to ${email}`}
+            >
               <span className="text-xs font-mono font-medium text-[#0F172A] truncate">
                 {email}
               </span>
-              <button
-                onClick={copyEmail}
-                className="text-xs font-semibold text-[#0F172A] hover:underline cursor-pointer whitespace-nowrap"
-              >
-                {copied ? "Copied!" : "Copy"}
-              </button>
-            </div>
+              <span className="text-xs font-semibold text-[#0F172A] whitespace-nowrap">
+                Email ↗
+              </span>
+            </a>
             <a
               href="https://www.instagram.com/nathanscalesmarketing/"
               target="_blank"
