@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -44,7 +44,6 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
-
 /* Shared interaction polish: quiet, consistent feedback across every page. */
 a, button {
   -webkit-tap-highlight-color: transparent;
@@ -68,5 +67,61 @@ a[role="button"]:active {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Atmospheric colour field for the homepage hero */
+.ns-hero { background: #212529; isolation: isolate; }
+.ns-hero-glow {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 16% 78%, rgba(160,189,219,.34) 0%, rgba(160,189,219,0) 49%),
+    radial-gradient(ellipse at 80% 24%, rgba(251,86,7,.20) 0%, rgba(251,86,7,0) 43%),
+    radial-gradient(ellipse at 55% 58%, rgba(112,130,164,.24) 0%, rgba(112,130,164,0) 54%),
+    linear-gradient(132deg, #212529 4%, #293442 54%, #24292F 100%);
+  filter: saturate(.82);
+}
+.ns-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+
+/* Floating Safari-style liquid-glass project bar */
+.ns-floating-glass {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, .30);
+  background: linear-gradient(145deg, rgba(66, 76, 87, .78), rgba(25, 31, 38, .72));
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(28px) saturate(185%);
+  box-shadow:
+    0 14px 38px rgba(10, 15, 22, .24),
+    0 3px 10px rgba(10, 15, 22, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    inset 0 -1px 0 rgba(255, 255, 255, .07);
+}
+
+.ns-floating-glass::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .12), transparent 42%, rgba(255, 255, 255, .035));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-floating-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(31, 38, 46, .96);
   }
 }

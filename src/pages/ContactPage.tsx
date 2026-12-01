@@ -67,7 +67,7 @@ export default function ContactPage({ onOpenForm }: ContactPageProps) {
                 {email}
               </span>
               <span className="text-xs font-semibold text-[#0F172A] whitespace-nowrap">
-                Email ↗
+                Email
               </span>
             </a>
             <a
@@ -90,7 +90,6 @@ export default function ContactPage({ onOpenForm }: ContactPageProps) {
                   <span className="block text-xs text-[#64748B] truncate">@nathanscalesmarketing</span>
                 </span>
               </span>
-              <span className="text-sm font-semibold text-[#64748B] group-hover:text-[#0F172A] group-hover:translate-x-0.5 transition-all" aria-hidden="true">↗</span>
             </a>
           </div>
 
