@@ -1,133 +1,145 @@
-import { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface ServicesPageProps {
   onOpenForm: () => void;
 }
 
-export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
-  const [activeService, setActiveService] = useState<number | null>(0);
+const services = [
+  {
+    title: 'Websites & Digital Presences',
+    tagline: 'High-converting bespoke web design built for commercial credibility and speed.',
+    description: 'We design and build bespoke web presences tailored specifically for business outcomes. Every site is engineered from scratch for rapid load times, mobile excellence, precise brand authority, and visitor conversion.',
+    deliverables: [
+      'Custom Brand & Responsive Layout Architecture',
+      'High-Conversion Landing Page Systems',
+      'Mobile-First Performance Optimization',
+      'SEO-Structured Content & Messaging',
+      'Analytics & Form Conversion Tracking',
+    ],
+  },
+  {
+    title: 'Digital Growth & Lead Funnels',
+    tagline: 'Targeted acquisition funnels and verified client lead generation.',
+    description: 'Connecting your offer directly with high-intent decision makers. We design client research pipelines, structure targeted campaign funnels, and optimize visitor qualification so your sales team talks to qualified prospects.',
+    deliverables: [
+      'Cost-Per-Lead (CPL) Acquisition Strategy',
+      'Target B2B Industry & Company Research',
+      'Landing Page Conversion Rate Optimization (CRO)',
+      'Intent-Driven Campaign Architecture',
+      'Multi-Signal Lead Verification Workflows',
+    ],
+  },
+  {
+    title: 'Custom Software & Business Systems',
+    tagline: 'Internal operational software, client intake portals, and workflow automation.',
+    description: 'Eliminate operational friction with custom software built specifically around your internal procedures. We develop client discovery portals, automated CRM synchronization, internal dashboards, and custom API integrations.',
+    deliverables: [
+      'Custom Internal Operations Dashboards',
+      'Automated Client Intake & Discovery Overlays',
+      'CRM & Google Workspace Data Integrations',
+      'Custom API Development & Workflow Automation',
+      'Transactional Email & Notification Pipelines',
+    ],
+  },
+];
 
-  const services = [
-    {
-      id: 0,
-      number: "01",
-      title: "Websites & Digital Presences",
-      tagline: "High-converting bespoke web design built for commercial credibility and speed.",
-      description: "We design and build bespoke web presences tailored specifically for business outcomes. Every site is engineered from scratch for rapid load times, mobile excellence, precise brand authority, and visitor conversion.",
-      deliverables: [
-        "Custom Brand & Responsive Layout Architecture",
-        "High-Conversion Landing Page Systems",
-        "Mobile-First Performance Optimization",
-        "SEO-Structured Content & Messaging",
-        "Analytics & Form Conversion Tracking"
-      ]
-    },
-    {
-      id: 1,
-      number: "02",
-      title: "Digital Growth & Lead Funnels",
-      tagline: "Targeted acquisition funnels and verified client lead generation.",
-      description: "Connecting your offer directly with high-intent decision makers. We design client research pipelines, structure targeted campaign funnels, and optimize visitor qualification so your sales team talks to qualified prospects.",
-      deliverables: [
-        "Cost-Per-Lead (CPL) Acquisition Strategy",
-        "Target B2B Industry & Company Research",
-        "Landing Page Conversion Rate Optimization (CRO)",
-        "Intent-Driven Campaign Architecture",
-        "Multi-Signal Lead Verification Workflows"
-      ]
-    },
-    {
-      id: 2,
-      number: "03",
-      title: "Custom Software & Business Systems",
-      tagline: "Internal operational software, client intake portals, and workflow automation.",
-      description: "Eliminate operational friction with custom software built specifically around your internal procedures. We develop client discovery portals, automated CRM synchronization, internal dashboards, and custom API integrations.",
-      deliverables: [
-        "Custom Internal Operations Dashboards",
-        "Automated Client Intake & Discovery Overlays",
-        "CRM & Google Workspace Data Integrations",
-        "Custom API Development & Workflow Automation",
-        "Transactional Email & Notification Pipelines"
-      ]
-    }
-  ];
+export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="max-w-[1300px] mx-auto px-6 md:px-12 py-10 md:py-16 space-y-12">
-      {/* Page Header */}
-      <div className="max-w-3xl space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#64748B]">
-          Capabilities
-        </span>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#0F172A] tracking-tight">
-          Services
-        </h1>
-        <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-          Marketing and technology services designed to make your business easier to understand, trust, and scale.
-        </p>
-      </div>
+    <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
+      <section className="mx-auto max-w-[1440px] px-6 pb-16 pt-12 sm:px-10 sm:pb-20 sm:pt-16 lg:px-16 lg:pb-24">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-[850px]"
+        >
+          <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-[#52616C]">
+            Capabilities
+          </p>
+          <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-[#212529]">
+            The right tools for <span className="text-[#788B9A]">what comes next.</span>
+          </h1>
+          <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-[#4A5258] sm:text-lg">
+            Marketing and technology services designed to make your business easier to understand, trust, and scale.
+          </p>
+        </motion.div>
+      </section>
 
-      {/* Editorial Service Rows */}
-      <div className="border-t border-[#E2E8F0]">
-        {services.map((service) => (
-          <div
-            key={service.id}
-            className="py-10 border-b border-[#E2E8F0] transition-colors duration-200 hover:bg-white/50"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Service Number & Header */}
-              <div className="lg:col-span-4 space-y-3">
-                <span className="text-sm font-mono font-bold text-[#94A3B8]">{service.number}</span>
-                <h2 className="font-display text-2xl md:text-3xl font-bold text-[#0F172A]">
-                  {service.title}
-                </h2>
-                <p className="text-sm font-medium text-[#475569] leading-relaxed">
-                  {service.tagline}
-                </p>
-              </div>
+      <section className="bg-[#0B1220] text-[#F3F6FB]">
+        <div className="mx-auto max-w-[1440px] space-y-6 px-6 py-16 sm:space-y-8 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+          {services.map((service, index) => (
+            <motion.article
+              key={service.title}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={{
+                visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : index * 0.04 } },
+              }}
+              className="relative isolate overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#161F2D] p-6 shadow-[0_25px_75px_rgba(0,0,0,0.18)] sm:p-9 lg:p-12"
+            >
+              <div className="pointer-events-none absolute -right-28 -top-36 -z-10 h-96 w-96 rounded-full bg-[#4E82B9]/10 blur-3xl" />
+              <div className="grid grid-cols-1 gap-9 lg:grid-cols-12 lg:gap-12">
+                <div className="lg:col-span-5">
+                  <p className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-[#A0BDDB]">
+                    {index === 0 ? 'Web presence' : index === 1 ? 'Audience & acquisition' : 'Operations & technology'}
+                  </p>
+                  <h2 className="max-w-[17ch] font-display text-[clamp(2rem,3.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-white">
+                    {service.title}
+                  </h2>
+                  <p className="mt-5 max-w-[42ch] text-sm font-medium leading-[1.75] text-white/65 sm:text-base">
+                    {service.tagline}
+                  </p>
+                  <p className="mt-7 max-w-[52ch] text-sm leading-[1.8] text-white/55">
+                    {service.description}
+                  </p>
+                </div>
 
-              {/* Description & Deliverables */}
-              <div className="lg:col-span-8 space-y-6">
-                <p className="text-sm text-[#334155] leading-relaxed">
-                  {service.description}
-                </p>
-
-                <div className="space-y-3 pt-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                    Capabilities & Deliverables
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {service.deliverables.map((item, idx) => (
+                <div className="lg:col-span-7">
+                  <div className="mb-5 flex items-center justify-between gap-4 border-b border-white/15 pb-4">
+                    <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#A0BDDB]">
+                      Capabilities & deliverables
+                    </h3>
+                    <span className="text-[10px] font-medium text-white/35">What we can put to work</span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {service.deliverables.map((item) => (
                       <div
-                        key={idx}
-                        className="p-3 bg-white border border-[#E2E8F0] rounded-md text-xs font-medium text-[#334155] flex items-center gap-2"
+                        key={item}
+                        className="flex min-h-[76px] items-center rounded-xl border border-white/10 bg-[#0B1220]/65 px-4 py-4 text-sm font-medium leading-[1.55] text-white/80 transition-colors duration-200 hover:border-[#A0BDDB]/35 hover:bg-[#0B1220]"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0F172A] flex-shrink-0" />
-                        <span>{item}</span>
+                        {item}
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Direct CTA Block */}
-      <div className="bg-[#0F172A] text-white rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="space-y-2 max-w-xl">
-          <h2 className="font-display text-2xl font-bold text-white">Have a project that needs executing?</h2>
-          <p className="text-sm text-[#94A3B8]">Share your parameters and we will discuss scope, timeline, and requirements.</p>
+            </motion.article>
+          ))}
         </div>
-        <button
-          onClick={onOpenForm}
-          className="px-7 py-3.5 bg-white text-[#0F172A] text-xs font-semibold uppercase tracking-wider rounded-md hover:bg-[#F8FAFC] transition-colors whitespace-nowrap cursor-pointer"
-        >
-          Start a Project
-        </button>
-      </div>
+      </section>
+
+      <section className="bg-[#E8ECEE] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] bg-[#0B1220] p-7 text-[#F3F6FB] shadow-[0_35px_90px_rgba(11,18,32,.18)] sm:p-10 lg:flex-row lg:items-center lg:p-14">
+          <div className="max-w-[650px]">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#A0BDDB]">Start a conversation</p>
+            <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-white">
+              Have a project that needs executing?
+            </h2>
+            <p className="mt-5 text-sm leading-[1.75] text-white/60 sm:text-base">
+              Share your goals and we will discuss the right scope, timeline, and requirements.
+            </p>
+          </div>
+          <button
+            onClick={onOpenForm}
+            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-[#FB5607] px-7 py-3.5 text-sm font-bold text-[#212529] transition-colors hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            Start a project
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
