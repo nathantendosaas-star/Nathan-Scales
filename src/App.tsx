@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Lenis from 'lenis';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
@@ -139,6 +140,8 @@ export default function App() {
         isOpen={isFormOpen}
         onClose={() => setIsFormOpen(false)}
       />
+
+      <Analytics />
     </div>
   );
 }
