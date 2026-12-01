@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 interface HomePageProps {
   onOpenForm: () => void;
@@ -10,8 +11,142 @@ const heroReveal = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const } },
 };
 
+const serviceDetails = [
+  {
+    id: 'web',
+    number: '01',
+    label: 'Websites',
+    title: 'Make your offer impossible to misunderstand.',
+    description: 'A focused website gives people the context and confidence to take the next step. We shape the message, experience and enquiry path around your business.',
+    points: ['Brand-led web design', 'Landing pages and websites', 'Clear enquiry journeys'],
+    visualTitle: 'A website built around the next step',
+    visualSubtitle: 'A considered first impression',
+  },
+  {
+    id: 'growth',
+    number: '02',
+    label: 'Growth',
+    title: 'Turn attention into real conversations.',
+    description: 'Bring the right people to a clear offer, then make it easy for them to respond. We connect landing pages, campaigns and follow-up into one useful journey.',
+    points: ['Campaign landing pages', 'Lead capture and qualification', 'Conversion-focused journeys'],
+    visualTitle: 'From discovery to enquiry',
+    visualSubtitle: 'A clearer path for the right customer',
+  },
+  {
+    id: 'systems',
+    number: '03',
+    label: 'Business systems',
+    title: 'Make the work behind the scenes work better.',
+    description: 'Replace repetitive steps and scattered information with practical digital tools that fit the way your team already operates.',
+    points: ['Workflow automation', 'Internal dashboards and portals', 'Connected business tools'],
+    visualTitle: 'A more connected way to work',
+    visualSubtitle: 'Less repetition. More room to focus.',
+  },
+];
+
+const reveal = {
+  hidden: { opacity: 0, y: 34 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } },
+};
+
+function ServicePreview({ active }: { active: typeof serviceDetails[number] }) {
+  return (
+    <div className="relative isolate min-h-[390px] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#151D29] p-4 shadow-[0_35px_100px_rgba(3,10,20,0.35)] sm:min-h-[470px] sm:p-7">
+      <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#4E82B9]/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-[#FB5607]/10 blur-3xl" />
+      <div className="relative flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#FB5607]" />
+          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">Concept preview</span>
+        </div>
+        <span className="text-xs text-white/35">NSM / {active.number}</span>
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={active.id}
+          initial={{ opacity: 0, y: 16, filter: 'blur(5px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className="relative pt-7"
+        >
+          <div className="mb-5 flex items-center justify-between">
+            <div>
+              <p className="text-xs text-[#A0BDDB]">{active.label}</p>
+              <h3 className="mt-2 max-w-[22ch] font-display text-2xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-3xl">{active.visualTitle}</h3>
+            </div>
+            <div className="hidden h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-lg text-white/80 sm:flex">↗</div>
+          </div>
+
+          {active.id === 'web' && (
+            <div className="overflow-hidden rounded-xl border border-white/15 bg-[#F4F3EF] text-[#212529] shadow-[0_20px_55px_rgba(0,0,0,.24)]">
+              <div className="flex h-9 items-center gap-1.5 border-b border-black/10 px-4">
+                <span className="h-2 w-2 rounded-full bg-[#D3D4D0]" /><span className="h-2 w-2 rounded-full bg-[#D3D4D0]" /><span className="h-2 w-2 rounded-full bg-[#D3D4D0]" />
+                <span className="ml-3 h-1.5 w-24 rounded-full bg-black/10" />
+              </div>
+              <div className="grid min-h-[210px] grid-cols-[1.1fr_.9fr]">
+                <div className="flex flex-col justify-center p-4 sm:p-6">
+                  <span className="text-[9px] font-bold uppercase tracking-[.15em] text-[#7C858A]">A better first impression</span>
+                  <div className="mt-3 space-y-2"><div className="h-3 w-full rounded-sm bg-[#212529]" /><div className="h-3 w-4/5 rounded-sm bg-[#212529]" /><div className="h-3 w-2/3 rounded-sm bg-[#212529]" /></div>
+                  <div className="mt-4 h-1.5 w-full rounded-full bg-[#D7D9D5]" /><div className="mt-2 h-1.5 w-4/5 rounded-full bg-[#D7D9D5]" />
+                  <div className="mt-5 h-8 w-24 rounded-md bg-[#FB5607]" />
+                </div>
+                <div className="relative m-3 overflow-hidden rounded-lg bg-[#B9CBD7] sm:m-4">
+                  <div className="absolute -right-7 top-4 h-32 w-32 rounded-full bg-[#8FAEC2]" />
+                  <div className="absolute -bottom-12 -left-7 h-36 w-36 rounded-full border-[16px] border-[#212529]" />
+                  <div className="absolute bottom-6 right-5 h-12 w-12 rounded-full bg-[#FB5607]" />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {active.id === 'growth' && (
+            <div className="rounded-xl border border-white/15 bg-[#202A38] p-4 sm:p-5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4"><span className="text-xs font-medium text-white/75">Customer journey</span><span className="text-[10px] text-[#A0BDDB]">Illustrative flow</span></div>
+              <div className="grid grid-cols-3 gap-2 pt-6">
+                {['Discover', 'Explore', 'Enquire'].map((step, i) => <div key={step} className="relative">
+                  <div className={`flex aspect-square items-center justify-center rounded-xl border ${i === 2 ? 'border-[#FB5607]/70 bg-[#FB5607]/10' : 'border-white/10 bg-white/[0.04]'}`}>
+                    <span className={`text-2xl font-semibold ${i === 2 ? 'text-[#FB5607]' : 'text-[#A0BDDB]'}`}>{['◎', '◫', '↗'][i]}</span>
+                  </div>
+                  <p className="mt-3 text-center text-[11px] font-medium text-white/75">{step}</p>
+                  {i < 2 && <span className="absolute -right-2 top-1/2 z-10 h-px w-4 bg-white/35" />}
+                </div>)}
+              </div>
+              <div className="mt-6 rounded-lg border border-white/10 bg-[#111A26] p-4">
+                <div className="flex items-center justify-between"><span className="text-xs text-white/55">Enquiry received</span><span className="rounded-full bg-[#A0BDDB]/10 px-2 py-1 text-[9px] text-[#A0BDDB]">Example</span></div>
+                <div className="mt-3 h-2 w-3/4 rounded-full bg-white/65" /><div className="mt-2 h-2 w-1/2 rounded-full bg-white/20" />
+              </div>
+            </div>
+          )}
+
+          {active.id === 'systems' && (
+            <div className="rounded-xl border border-white/15 bg-[#202A38] p-4 sm:p-5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4"><span className="text-xs font-medium text-white/75">Connected workflow</span><span className="text-[10px] text-[#A0BDDB]">Concept</span></div>
+              <div className="grid grid-cols-[1fr_28px_1fr] items-center gap-2 py-6">
+                <div className="space-y-3">
+                  {['New request', 'Customer details', 'Task update'].map((item) => <div key={item} className="rounded-lg border border-white/10 bg-[#111A26] px-3 py-3 text-[10px] text-white/75 sm:text-xs">{item}</div>)}
+                </div>
+                <div className="flex flex-col items-center gap-3 text-[#A0BDDB]"><span>→</span><span>→</span><span>→</span></div>
+                <div className="rounded-xl border border-[#A0BDDB]/30 bg-[#A0BDDB]/10 p-3 text-center">
+                  <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#A0BDDB]/15 text-lg text-[#A0BDDB]">✳</div>
+                  <p className="mt-3 text-[10px] font-semibold text-white sm:text-xs">One clear workspace</p>
+                  <p className="mt-2 text-[9px] leading-relaxed text-white/45">Information in one place</p>
+                </div>
+              </div>
+            </div>
+          )}
+          <p className="mt-4 text-xs text-white/45">{active.visualSubtitle}. Illustrative interface, not a live client system.</p>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
   const shouldReduceMotion = useReducedMotion();
+  const [activeService, setActiveService] = useState('web');
+  const selectedService = serviceDetails.find((item) => item.id === activeService) ?? serviceDetails[0];
 
   const navigateTo = (tab: string, e?: React.MouseEvent) => {
     if (e && (e.ctrlKey || e.metaKey)) return;
@@ -21,8 +156,8 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
   };
 
   return (
-    <div className="bg-[#F4F3EF] text-[#212529]">
-      {/* Keep the approved hero treatment intact. */}
+    <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
+      {/* The approved hero is intentionally preserved. */}
       <section id="home-hero" className="ns-hero relative isolate flex min-h-[calc(100svh-6rem)] items-center overflow-hidden text-[#F7F8FA]">
         <div className="ns-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex min-h-[calc(100svh-6rem)] w-full max-w-[1440px] flex-col justify-center px-6 pb-16 pt-12 sm:px-10 lg:px-16">
@@ -42,192 +177,139 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
         <div className="pointer-events-none absolute bottom-0 left-0 h-px w-full bg-white/15" />
       </section>
 
-      {/* A quiet, oversized positioning statement creates a deliberate pause after the hero. */}
-      <section className="w-full bg-[#F4F3EF]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-6 py-28 sm:px-10 sm:py-36 lg:grid-cols-12 lg:gap-10 lg:px-16 lg:py-44">
+      {/* A quieter brand statement follows the dramatic hero. */}
+      <section className="relative bg-[#F4F3EF]">
+        <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal} className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-6 py-24 sm:px-10 sm:py-32 lg:grid-cols-12 lg:gap-10 lg:px-16 lg:py-40">
           <div className="lg:col-span-9 lg:col-start-3">
-            <h2 className="max-w-[1000px] font-display text-[clamp(2.25rem,4.5vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]">A good website brings in customers, not just visitors. <span className="text-[#737B80]">We build ones that do.</span></h2>
-            <p className="mt-8 max-w-[62ch] text-base leading-[1.7] text-[#4A5258]">We design and build websites, online marketing and business tools for companies in Uganda and beyond.</p>
+            <p className="mb-7 text-xs font-bold uppercase tracking-[0.18em] text-[#737B80]">Built around your business</p>
+            <h2 className="max-w-[1000px] font-display text-[clamp(2.3rem,5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">A good website brings in customers, not just visitors. <span className="text-[#858D91]">We build ones that do.</span></h2>
+            <p className="mt-8 max-w-[56ch] text-lg leading-[1.7] text-[#4A5258]">We design and build websites, online marketing and business tools for companies in Uganda and beyond.</p>
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* One clear service story per panel. Each visual is illustrative, not client work. */}
-      <section className="w-full bg-[#F4F3EF]">
-        <div className="mx-auto max-w-[1440px] px-6 pb-16 sm:px-10 sm:pb-24 lg:px-16">
-          <div className="mb-12 flex flex-col justify-between gap-5 border-b border-[#212529]/20 pb-8 sm:mb-16 sm:flex-row sm:items-end">
-            <h2 className="font-display text-[clamp(2.5rem,5vw,4.75rem)] font-semibold leading-[1] tracking-[-0.04em]">What we do</h2>
-            <p className="max-w-[44ch] text-base leading-[1.65] text-[#4A5258]">Practical digital work that helps people understand your offer, contact your business and get things done.</p>
-          </div>
-
-          <article className="grid grid-cols-1 items-center gap-10 py-10 sm:py-16 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <p className="mb-5 text-sm font-medium text-[#626A70]">Websites and landing pages</p>
-              <h3 className="max-w-[13ch] font-display text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.035em]">Make your offer easy to understand.</h3>
-              <p className="mt-6 max-w-[48ch] text-base leading-[1.7] text-[#4A5258]">Clear, responsive websites that explain what you offer and make it easier for the right people to enquire.</p>
-              <a href="/services" onClick={(e) => navigateTo('services', e)} className="mt-7 inline-flex text-base font-semibold underline decoration-[#FB5607] decoration-2 underline-offset-4 transition-colors hover:text-[#626A70]">Explore website services</a>
+      {/* Primero-inspired platform story, translated into the agency's three capabilities. */}
+      <section className="relative bg-[#111923] text-[#F3F5F7]">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(160,189,219,.13),transparent_45%)]" />
+        <div className="relative mx-auto max-w-[1440px] px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-32">
+          <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal} className="mb-12 grid grid-cols-1 gap-6 lg:mb-16 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#A0BDDB]">What we do</p>
+              <h2 className="max-w-[850px] font-display text-[clamp(2.6rem,5.5vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.045em]">One connected digital experience. Built to move business forward.</h2>
             </div>
-            <div className="relative lg:col-span-6 lg:col-start-7">
-              <div className="relative overflow-hidden rounded-[1.4rem] bg-[#E6E9E8] p-5 sm:p-8 lg:p-10">
-                <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#A0BDDB]/70" />
-                <div className="absolute -right-4 -top-8 h-44 w-44 rounded-full border border-[#A0BDDB]/70" />
-                <div className="relative overflow-hidden rounded-xl border border-[#212529]/10 bg-[#F9F8F5] shadow-[0_24px_70px_rgba(33,37,41,0.12)]">
-                  <div className="flex h-9 items-center gap-1.5 border-b border-[#212529]/10 px-4">
-                    <span className="h-2 w-2 rounded-full bg-[#C6C9C7]" />
-                    <span className="h-2 w-2 rounded-full bg-[#C6C9C7]" />
-                    <span className="h-2 w-2 rounded-full bg-[#C6C9C7]" />
-                    <div className="ml-3 h-2 w-1/3 rounded-full bg-[#E5E6E2]" />
-                  </div>
-                  <div className="grid min-h-[250px] grid-cols-2">
-                    <div className="flex flex-col justify-center p-5 sm:p-8">
-                      <span className="mb-3 h-1.5 w-9 rounded-full bg-[#FB5607]" />
-                      <div className="space-y-2">
-                        <div className="h-3 w-full rounded-sm bg-[#212529]" />
-                        <div className="h-3 w-4/5 rounded-sm bg-[#212529]" />
-                        <div className="h-3 w-2/3 rounded-sm bg-[#212529]" />
-                      </div>
-                      <div className="mt-5 h-2 w-full rounded-full bg-[#D8DAD6]" />
-                      <div className="mt-2 h-2 w-4/5 rounded-full bg-[#D8DAD6]" />
-                      <div className="mt-7 h-8 w-24 rounded-md bg-[#FB5607]" />
-                    </div>
-                    <div className="relative m-3 overflow-hidden rounded-lg bg-[#C8D8E4] sm:m-5">
-                      <div className="absolute -right-8 top-5 h-36 w-36 rounded-full bg-[#A0BDDB]" />
-                      <div className="absolute -bottom-10 -left-8 h-40 w-40 rounded-full border-[18px] border-[#212529]/80" />
-                      <div className="absolute bottom-7 right-6 h-16 w-16 rounded-full bg-[#FB5607]" />
-                    </div>
-                  </div>
-                </div>
-                <p className="relative mt-5 text-xs font-medium text-[#626A70]">A considered experience, from first impression to enquiry.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
+            <p className="max-w-[38ch] text-base leading-[1.7] text-white/60 lg:col-span-4 lg:justify-self-end">Strategy, design and technology working together—so the experience feels joined up from first impression to follow-through.</p>
+          </motion.div>
 
-      <section className="w-full bg-[#212529] text-[#F7F8FA]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-12 lg:gap-16 lg:px-16">
-          <div className="order-2 lg:order-1 lg:col-span-6">
-            <div className="relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#292F36] p-8 sm:min-h-[390px]">
-              <div className="absolute h-[270px] w-[270px] rounded-full border border-[#A0BDDB]/35" />
-              <div className="absolute h-[190px] w-[190px] rounded-full border border-[#A0BDDB]/40" />
-              <div className="absolute h-[110px] w-[110px] rounded-full border border-[#FB5607]/70" />
-              <div className="relative grid w-full max-w-[360px] grid-cols-2 gap-3">
-                <div className="rounded-lg border border-white/15 bg-[#212529] p-4">
-                  <div className="mb-5 h-1.5 w-8 rounded-full bg-[#A0BDDB]" />
-                  <div className="h-2 w-4/5 rounded-full bg-white/80" />
-                  <div className="mt-2 h-2 w-3/5 rounded-full bg-white/25" />
-                </div>
-                <div className="mt-9 rounded-lg border border-white/15 bg-[#212529] p-4">
-                  <div className="mb-5 h-1.5 w-8 rounded-full bg-[#FB5607]" />
-                  <div className="h-2 w-4/5 rounded-full bg-white/80" />
-                  <div className="mt-2 h-2 w-2/3 rounded-full bg-white/25" />
-                </div>
-                <div className="col-span-2 mx-auto flex w-2/3 items-center justify-center gap-2 rounded-full border border-[#A0BDDB]/45 bg-[#212529] px-4 py-3">
-                  <span className="h-2 w-2 rounded-full bg-[#FB5607]" />
-                  <span className="h-1.5 w-24 rounded-full bg-white/70" />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="order-1 lg:order-2 lg:col-span-5 lg:col-start-8">
-            <p className="mb-5 text-sm font-medium text-[#A0BDDB]">Online marketing</p>
-            <h3 className="max-w-[12ch] font-display text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.035em]">Put your business in front of the right people.</h3>
-            <p className="mt-6 max-w-[48ch] text-base leading-[1.7] text-white/75">Useful digital campaigns and customer journeys that connect your audience with a clear next step.</p>
-            <a href="/services" onClick={(e) => navigateTo('services', e)} className="mt-7 inline-flex text-base font-semibold text-white underline decoration-[#FB5607] decoration-2 underline-offset-4 transition-colors hover:text-[#A0BDDB]">Explore growth services</a>
-          </div>
-        </div>
-      </section>
-
-      <section className="w-full bg-[#F4F3EF]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-12 lg:gap-16 lg:px-16">
-          <div className="lg:col-span-5">
-            <p className="mb-5 text-sm font-medium text-[#626A70]">Automation and business tools</p>
-            <h3 className="max-w-[12ch] font-display text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.035em]">Give good work more room to happen.</h3>
-            <p className="mt-6 max-w-[48ch] text-base leading-[1.7] text-[#4A5258]">Simple software and automations that make repeat tasks easier to manage and give your team more time for the work that matters.</p>
-            <a href="/services" onClick={(e) => navigateTo('services', e)} className="mt-7 inline-flex text-base font-semibold underline decoration-[#FB5607] decoration-2 underline-offset-4 transition-colors hover:text-[#626A70]">Explore business systems</a>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <div className="relative overflow-hidden rounded-[1.4rem] bg-[#E8E9E5] px-6 py-12 sm:px-10 sm:py-16">
-              <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[#A0BDDB]/35 blur-3xl" />
-              <svg viewBox="0 0 560 330" className="relative w-full" fill="none" aria-hidden="true">
-                <path d="M112 165H220M340 165H448M280 105V165M280 165V225" stroke="#77838A" strokeWidth="1.5" />
-                <path d="M220 165L208 153M220 165L208 177M340 165L352 153M340 165L352 177" stroke="#77838A" strokeWidth="1.5" />
-                <rect x="34" y="116" width="130" height="98" rx="12" fill="#F4F3EF" stroke="#B9C0C0" />
-                <rect x="396" y="116" width="130" height="98" rx="12" fill="#F4F3EF" stroke="#B9C0C0" />
-                <rect x="215" y="44" width="130" height="92" rx="12" fill="#212529" />
-                <rect x="215" y="194" width="130" height="92" rx="12" fill="#A0BDDB" />
-                <path d="M58 146H139M58 160H124M58 177H108" stroke="#8A969A" strokeWidth="5" strokeLinecap="round" />
-                <path d="M420 146H501M420 160H486M420 177H470" stroke="#8A969A" strokeWidth="5" strokeLinecap="round" />
-                <path d="M239 76H320M239 91H302M239 106H287" stroke="#F4F3EF" strokeWidth="5" strokeLinecap="round" />
-                <path d="M239 226H320M239 241H302M239 256H287" stroke="#212529" strokeWidth="5" strokeLinecap="round" />
-                <circle cx="280" cy="165" r="12" fill="#FB5607" />
-              </svg>
-              <p className="relative mt-7 text-center text-sm font-medium text-[#4A5258]">Less repetition. A clearer way to work.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Deliverables are described as capabilities, never presented as client results. */}
-      <section className="w-full bg-[#E8ECEE]">
-        <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 sm:py-32 lg:px-16">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
-              <h2 className="max-w-[10ch] font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.04em]">What we build</h2>
-              <p className="mt-6 max-w-[44ch] text-base leading-[1.7] text-[#4A5258]">Digital experiences and practical tools shaped around the way your business works.</p>
+              <div className="border-y border-white/15">
+                {serviceDetails.map((item) => (
+                  <button key={item.id} onClick={() => setActiveService(item.id)} aria-pressed={activeService === item.id} className={`group flex w-full items-start gap-5 border-b border-white/10 py-6 text-left transition-colors last:border-b-0 sm:py-7 ${activeService === item.id ? 'text-white' : 'text-white/50 hover:text-white/85'}`}>
+                    <span className={`pt-1 text-xs tabular-nums ${activeService === item.id ? 'text-[#FB5607]' : 'text-white/30'}`}>{item.number}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-4">
+                        <span className="font-display text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{item.label}</span>
+                        <span className={`text-xl transition-transform duration-300 ${activeService === item.id ? 'translate-x-0 text-[#FB5607]' : '-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-70'}`}>↗</span>
+                      </span>
+                      <AnimatePresence initial={false}>
+                        {activeService === item.id && (
+                          <motion.span initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }} className="block overflow-hidden">
+                            <span className="mt-4 block max-w-[44ch] text-sm leading-[1.7] text-white/65">{item.description}</span>
+                            <span className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+                              {item.points.map((point) => <span key={point} className="text-[11px] text-[#A0BDDB]">— {point}</span>)}
+                            </span>
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <button onClick={() => navigateTo('services')} className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-[#A0BDDB] hover:bg-white/[0.06]">Explore our services <span className="text-[#FB5607]">↗</span></button>
             </div>
-            <div className="lg:col-span-6 lg:col-start-7">
-              <div className="border-t border-[#212529]/25 py-6 sm:py-8">
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">A landing page that gets to the point.</h3>
-                <p className="mt-3 max-w-[56ch] text-base leading-[1.7] text-[#4A5258]">A clear explanation of your offer, with a direct route for a visitor to enquire by email or WhatsApp.</p>
-              </div>
-              <div className="border-t border-[#212529]/25 py-6 sm:py-8">
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">A form that collects the right details.</h3>
-                <p className="mt-3 max-w-[56ch] text-base leading-[1.7] text-[#4A5258]">A booking or quote request that helps replace scattered messages with a more useful first conversation.</p>
-              </div>
-              <div className="border-y border-[#212529]/25 py-6 sm:py-8">
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">A system that takes care of repeat work.</h3>
-                <p className="mt-3 max-w-[56ch] text-base leading-[1.7] text-[#4A5258]">A simple dashboard or automation for the tasks your business handles every week.</p>
-              </div>
+            <div className="lg:col-span-7">
+              <ServicePreview active={selectedService} />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="w-full bg-[#F4F3EF]">
-        <div className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
-          <div className="mb-12 flex flex-col justify-between gap-5 sm:mb-16 sm:flex-row sm:items-end">
-            <h2 className="max-w-[10ch] font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.04em]">How a project runs</h2>
-            <p className="max-w-[42ch] text-base leading-[1.7] text-[#4A5258]">A straightforward process, with clear decisions at every stage.</p>
-          </div>
-          <div className="grid grid-cols-1 gap-9 sm:grid-cols-3 sm:gap-7">
-            <div className="border-t border-[#212529]/35 pt-6">
-              <span className="mb-8 block h-2 w-2 rounded-full bg-[#FB5607]" />
-              <h3 className="font-display text-2xl font-semibold tracking-[-0.025em]">We learn your business</h3>
-              <p className="mt-4 max-w-[36ch] text-base leading-[1.7] text-[#4A5258]">We discuss your goals, your customers and what the project needs to solve.</p>
+      {/* Show the relationship between the parts, rather than abstract capability claims. */}
+      <section className="bg-[#E8ECEE]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-16">
+          <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal} className="lg:col-span-5">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#69747A]">The bigger picture</p>
+            <h2 className="max-w-[12ch] font-display text-[clamp(2.5rem,5vw,4.7rem)] font-semibold leading-[1.02] tracking-[-0.045em]">Connected from first click to follow-through.</h2>
+            <p className="mt-6 max-w-[46ch] text-base leading-[1.75] text-[#4A5258]">A website should not sit apart from the way your business gets enquiries, follows up and delivers its service. We look at the whole journey.</p>
+          </motion.div>
+          <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal} className="relative lg:col-span-7">
+            <div className="absolute -inset-5 rounded-[2rem] bg-white/45 blur-xl" />
+            <div className="relative overflow-hidden rounded-[1.5rem] border border-white/80 bg-[#F7F8F6] p-5 shadow-[0_30px_80px_rgba(33,37,41,.10)] sm:p-8">
+              <div className="flex items-center justify-between border-b border-[#212529]/10 pb-4">
+                <span className="text-xs font-semibold text-[#212529]">A connected customer journey</span>
+                <span className="text-[10px] uppercase tracking-[.14em] text-[#899196]">Illustrative model</span>
+              </div>
+              <div className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-3 sm:gap-2">
+                {[
+                  { title: 'Attract', desc: 'A clear offer and the right audience', mark: '01' },
+                  { title: 'Capture', desc: 'A simple route to enquire', mark: '02' },
+                  { title: 'Follow through', desc: 'Useful systems behind the scenes', mark: '03' },
+                ].map((step, index) => (
+                  <div key={step.title} className="relative">
+                    <div className="min-h-[150px] rounded-xl border border-[#212529]/10 bg-white p-4 shadow-[0_8px_25px_rgba(33,37,41,.05)]">
+                      <span className="text-[10px] font-bold tracking-[.15em] text-[#A0A9AD]">{step.mark}</span>
+                      <h3 className="mt-5 font-display text-xl font-semibold tracking-[-.03em]">{step.title}</h3>
+                      <p className="mt-2 text-xs leading-relaxed text-[#657078]">{step.desc}</p>
+                    </div>
+                    {index < 2 && <span className="absolute -right-3 top-1/2 z-10 hidden h-px w-4 bg-[#FB5607] sm:block" />}
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center gap-3 rounded-lg bg-[#212529] px-4 py-4 text-white">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FB5607] text-sm font-bold text-[#212529]">↗</span>
+                <div><p className="text-sm font-semibold">One experience, working together.</p><p className="mt-1 text-[11px] text-white/55">Designed around your business—not a one-size-fits-all template.</p></div>
+              </div>
             </div>
-            <div className="border-t border-[#212529]/35 pt-6">
-              <span className="mb-8 block h-2 w-2 rounded-full bg-[#A0BDDB]" />
-              <h3 className="font-display text-2xl font-semibold tracking-[-0.025em]">We build it</h3>
-              <p className="mt-4 max-w-[36ch] text-base leading-[1.7] text-[#4A5258]">We agree on the approach, then design and develop the solution.</p>
-            </div>
-            <div className="border-t border-[#212529]/35 pt-6">
-              <span className="mb-8 block h-2 w-2 rounded-full bg-[#212529]" />
-              <h3 className="font-display text-2xl font-semibold tracking-[-0.025em]">We launch and improve it</h3>
-              <p className="mt-4 max-w-[36ch] text-base leading-[1.7] text-[#4A5258]">We test the work, prepare it for use and identify what should happen next.</p>
-            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Three-stage delivery narrative, with restrained motion. */}
+      <section className="bg-[#F4F3EF]">
+        <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 sm:py-32 lg:px-16">
+          <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal} className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7"><p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#737B80]">How we work</p><h2 className="max-w-[700px] font-display text-[clamp(2.6rem,5vw,4.8rem)] font-semibold leading-[1.02] tracking-[-.045em]">From the first conversation to work in the real world.</h2></div>
+            <p className="max-w-[38ch] text-base leading-[1.7] text-[#596268] lg:col-span-4 lg:col-start-9">A small, focused process. Clear decisions, purposeful design and a launch that is ready to be used.</p>
+          </motion.div>
+          <div className="grid grid-cols-1 gap-8 border-t border-[#212529]/20 pt-7 sm:grid-cols-3 sm:gap-7">
+            {[
+              { n: '01', title: 'Understand', body: 'We learn how your business works, who you need to reach and what the project should make easier.' },
+              { n: '02', title: 'Build', body: 'We shape the experience, develop the right tools and keep you involved in the decisions that matter.' },
+              { n: '03', title: 'Launch', body: 'We test the details, prepare the work for real use and help you decide what to improve next.' },
+            ].map((step) => (
+              <motion.article key={step.n} initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.6, delay: Number(step.n) * 0.06 }} className="group">
+                <span className="text-xs font-semibold tabular-nums text-[#FB5607]">{step.n}</span>
+                <h3 className="mt-7 font-display text-3xl font-semibold tracking-[-.04em] transition-transform duration-300 group-hover:translate-x-1">{step.title}</h3>
+                <p className="mt-4 max-w-[38ch] text-sm leading-[1.8] text-[#596268]">{step.body}</p>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="home-final-cta" className="w-full bg-[#212529] px-6 py-28 text-[#F7F8FA] sm:px-10 sm:py-36 lg:px-16">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
+      {/* Editorial close: clear invitation, no invented proof or metrics. */}
+      <section id="home-final-cta" className="relative isolate overflow-hidden bg-[#212529] px-6 py-24 text-[#F7F8FA] sm:px-10 sm:py-32 lg:px-16">
+        <div className="pointer-events-none absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full border border-[#A0BDDB]/15" />
+        <div className="pointer-events-none absolute -right-12 -top-20 h-[360px] w-[360px] rounded-full border border-[#A0BDDB]/10" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_20%,rgba(160,189,219,.13),transparent_45%)]" />
+        <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal} className="relative mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           <div className="max-w-[780px]">
-            <h2 className="max-w-[16ch] font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]">Tell us what you need. We’ll tell you what it takes.</h2>
-            <p className="mt-6 max-w-[58ch] text-base leading-[1.65] text-white/75">Share a few details about your business and your goal. We’ll reply with next steps.</p>
+            <p className="mb-6 text-xs font-bold uppercase tracking-[.18em] text-[#A0BDDB]">Start a conversation</p>
+            <h2 className="max-w-[16ch] font-display text-[clamp(2.8rem,5.5vw,5.4rem)] font-semibold leading-[1.01] tracking-[-.05em]">Tell us what you need. We’ll tell you what it takes.</h2>
+            <p className="mt-7 max-w-[58ch] text-base leading-[1.7] text-white/65">Share a few details about your business and your goal. We’ll reply with next steps.</p>
           </div>
-          <button onClick={onOpenForm} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-[#FB5607] px-6 py-3 text-base font-bold text-[#212529] transition-colors hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start a project</button>
-        </div>
+          <button onClick={onOpenForm} className="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-[#F4F3EF] px-8 py-4 text-sm font-bold text-[#212529] shadow-[0_8px_30px_rgba(255,255,255,.10)] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_14px_40px_rgba(255,255,255,.16)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A0BDDB]">Start a project <span className="ml-4 text-[#FB5607]">↗</span></button>
+        </motion.div>
       </section>
     </div>
   );
