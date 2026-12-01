@@ -201,7 +201,6 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
               <div className="border-y border-white/15">
                 {serviceDetails.map((item) => (
                   <button key={item.id} onClick={() => setActiveService(item.id)} aria-pressed={activeService === item.id} className={`group flex w-full items-start gap-5 border-b border-white/10 py-6 text-left transition-colors last:border-b-0 sm:py-7 ${activeService === item.id ? 'text-white' : 'text-white/50 hover:text-white/85'}`}>
-                    <span className={`pt-1 text-xs tabular-nums ${activeService === item.id ? 'text-[#FB5607]' : 'text-white/30'}`}>{item.number}</span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-4">
                         <span className="font-display text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{item.label}</span>
@@ -229,39 +228,41 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
         </div>
       </section>
 
-      {/* Show the relationship between the parts, rather than abstract capability claims. */}
-      <section className="bg-[#E8ECEE]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-16">
-          <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal} className="lg:col-span-5">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#69747A]">The bigger picture</p>
-            <h2 className="max-w-[12ch] font-display text-[clamp(2.5rem,5vw,4.7rem)] font-semibold leading-[1.02] tracking-[-0.045em]">Connected from first click to follow-through.</h2>
-            <p className="mt-6 max-w-[46ch] text-base leading-[1.75] text-[#4A5258]">A website should not sit apart from the way your business gets enquiries, follows up and delivers its service. We look at the whole journey.</p>
+      {/* A connected journey, expressed as one continuous experience rather than a stack of cards. */}
+      <section className="relative overflow-hidden bg-[#E8ECEE]">
+        <div className="pointer-events-none absolute -right-40 top-0 h-[560px] w-[560px] rounded-full bg-[#A0BDDB]/25 blur-[100px]" />
+        <div className="relative mx-auto max-w-[1440px] px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-32">
+          <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal} className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#52616C]">The bigger picture</p>
+              <h2 className="max-w-[13ch] font-display text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-[#111923]">A better experience at every step.</h2>
+            </div>
+            <p className="max-w-[42ch] text-base leading-[1.75] text-[#4A5258] lg:col-span-4 lg:col-start-9">Your website, marketing and business systems should work as one. We connect the moments that turn attention into a real customer relationship.</p>
           </motion.div>
-          <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal} className="relative lg:col-span-7">
-            <div className="absolute -inset-5 rounded-[2rem] bg-white/45 blur-xl" />
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-white/80 bg-[#F7F8F6] p-5 shadow-[0_30px_80px_rgba(33,37,41,.10)] sm:p-8">
-              <div className="flex items-center justify-between border-b border-[#212529]/10 pb-4">
-                <span className="text-xs font-semibold text-[#212529]">A connected customer journey</span>
-                <span className="text-[10px] uppercase tracking-[.14em] text-[#899196]">Illustrative model</span>
+          <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal} className="relative mt-16 overflow-hidden rounded-[1.5rem] bg-[#0B1220] text-[#F3F6FB] shadow-[0_35px_90px_rgba(11,18,32,.18)] sm:mt-20">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_0%,rgba(160,189,219,.16),transparent_48%)]" />
+            <div className="relative px-6 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
+                <span className="text-sm font-semibold">The customer experience</span>
+                <span className="text-[10px] font-medium uppercase tracking-[.16em] text-[#A0BDDB]">From first impression to lasting connection</span>
               </div>
-              <div className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-3 sm:gap-2">
+              <div className="grid grid-cols-1 divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {[
-                  { title: 'Attract', desc: 'A clear offer and the right audience' },
-                  { title: 'Capture', desc: 'A simple route to enquire' },
-                  { title: 'Follow through', desc: 'Useful systems behind the scenes' },
-                ].map((step, index) => (
-                  <div key={step.title} className="relative">
-                    <div className="min-h-[150px] rounded-xl border border-[#212529]/10 bg-white p-4 shadow-[0_8px_25px_rgba(33,37,41,.05)]">
-                      <h3 className="mt-5 font-display text-xl font-semibold tracking-[-.03em]">{step.title}</h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[#657078]">{step.desc}</p>
-                    </div>
-                    {index < 2 && <span className="absolute -right-3 top-1/2 z-10 hidden h-px w-4 bg-[#FB5607] sm:block" />}
+                  { title: 'Attract', kicker: 'Be discovered', body: 'A clear message and a strong first impression bring the right people closer.' },
+                  { title: 'Connect', kicker: 'Make it easy', body: 'A focused digital experience turns interest into a meaningful enquiry.' },
+                  { title: 'Follow through', kicker: 'Keep momentum', body: 'Useful tools and thoughtful follow-up help the relationship move forward.' },
+                ].map((stage, index) => (
+                  <div key={stage.title} className="relative py-8 sm:px-7 sm:py-7 lg:px-9">
+                    <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#A0BDDB]">{stage.kicker}</p>
+                    <h3 className="mt-5 font-display text-[clamp(2rem,3vw,3rem)] font-semibold leading-none tracking-[-.045em] text-white">{stage.title}</h3>
+                    <p className="mt-5 max-w-[30ch] text-sm leading-[1.8] text-white/60">{stage.body}</p>
+                    <div className="mt-8 h-[2px] w-full bg-white/10"><div className={'h-full ' + (index === 2 ? 'w-full bg-[#FB5607]' : 'w-2/3 bg-[#A0BDDB]')} /></div>
                   </div>
                 ))}
               </div>
-              <div className="flex items-center gap-3 rounded-lg bg-[#212529] px-4 py-4 text-white">
-                
-                <div><p className="text-sm font-semibold">One experience, working together.</p><p className="mt-1 text-[11px] text-white/55">Designed around your business—not a one-size-fits-all template.</p></div>
+              <div className="mt-5 flex flex-col gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <div><p className="text-sm font-semibold text-white">One connected experience.</p><p className="mt-1 text-xs leading-relaxed text-white/50">Designed around how your business actually works.</p></div>
+                <span className="inline-flex w-fit items-center rounded-full border border-[#A0BDDB]/35 px-4 py-2 text-[10px] font-semibold uppercase tracking-[.14em] text-[#A0BDDB]">Illustrative model</span>
               </div>
             </div>
           </motion.div>
