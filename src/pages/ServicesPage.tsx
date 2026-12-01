@@ -64,7 +64,7 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
           Services
         </h1>
         <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-          Digital studio capabilities designed to make your business easier to understand, trust, and scale.
+          Marketing and technology services designed to make your business easier to understand, trust, and scale.
         </p>
       </div>
 
@@ -73,7 +73,7 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
         {services.map((service) => (
           <div
             key={service.id}
-            className="py-10 border-b border-[#E2E8F0] transition-colors"
+            className="py-10 border-b border-[#E2E8F0] transition-colors duration-200 hover:bg-white/50"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Service Number & Header */}
@@ -116,7 +116,7 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
       </div>
 
       {/* Direct CTA Block */}
-      <div className="bg-[#0F172A] text-white rounded-xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-[#0F172A] text-white rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
           <h2 className="font-display text-2xl font-bold text-white">Have a project that needs executing?</h2>
           <p className="text-sm text-[#94A3B8]">Share your parameters and we will discuss scope, timeline, and requirements.</p>
