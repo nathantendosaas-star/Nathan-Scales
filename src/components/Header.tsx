@@ -27,7 +27,7 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-[#FBFBF9]/90 backdrop-blur-md border-b border-[#E2E8F0]">
-      <div className="max-w-[1300px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+      <div className="max-w-[1300px] mx-auto px-6 md:px-12 h-[76px] sm:h-20 flex items-center justify-between">
         <a
           href="/home"
           onClick={(e) => handleNavClick('home', e)}
@@ -38,18 +38,18 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
             alt="Nathan Scales Logo"
             className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
           />
-          <div className="flex items-center gap-2">
-            <span className="font-display text-lg font-bold tracking-tight text-[#0F172A] uppercase">
+          <div className="flex flex-col items-start gap-0.5 leading-none">
+            <span className="font-display text-sm sm:text-base font-extrabold tracking-[0.08em] text-[#0F172A] uppercase">
               Nathan Scales
             </span>
-            <span className="text-[10px] font-sans font-medium uppercase tracking-wider px-2 py-0.5 bg-[#F1F5F9] text-[#475569] rounded-full border border-[#E2E8F0]">
-              Studio
+            <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-[#64748B]">
+              Marketing
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-[#475569]">
+        <nav className="hidden md:flex items-center gap-7 text-[13px] font-medium tracking-wide text-[#64748B]">
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -57,7 +57,7 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
               onClick={(e) => handleNavClick(item.id, e)}
               className={`transition-colors duration-200 cursor-pointer ${
                 activeTab === item.id
-                  ? 'text-[#0F172A] font-semibold border-b-2 border-[#0F172A] pb-1'
+                  ? 'text-[#0F172A] font-semibold'
                   : 'hover:text-[#0F172A]'
               }`}
             >
@@ -80,7 +80,7 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="md:hidden p-2 text-[#334155] hover:text-[#0F172A] focus:outline-none"
-          aria-label="Toggle Menu"
+          aria-label="Toggle Menu" aria-expanded={mobileMenuOpen}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             {mobileMenuOpen ? (
