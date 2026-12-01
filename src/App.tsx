@@ -127,7 +127,7 @@ export default function App() {
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-center px-4 pb-[calc(env(safe-area-inset-bottom)+14px)]">
         <div className="pointer-events-auto flex w-full max-w-[430px] items-center gap-1 rounded-full border border-white/55 bg-[#F4F3EF]/78 p-1.5 shadow-[0_10px_40px_rgba(15,23,42,0.18)] backdrop-blur-2xl">
           <button
-            onClick={() => handleTabChange('services')}
+            onClick={() => { handleTabChange('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="flex min-h-12 flex-1 items-center justify-center rounded-full px-4 text-[13px] font-semibold text-[#212529] transition-colors hover:bg-white/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB5607]"
           >
             What we do
