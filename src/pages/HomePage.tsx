@@ -5,6 +5,11 @@ interface HomePageProps {
   setActiveTab: (tab: string) => void;
 }
 
+const reveal = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
+};
+
 export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
   const navigateTo = (tab: string, e?: React.MouseEvent) => {
     if (e && (e.ctrlKey || e.metaKey)) return;
@@ -14,358 +19,201 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
   };
 
   return (
-    <div className="space-y-16 md:space-y-24 pb-16">
-      {/* Hero Section */}
-      <section className="pt-8 md:pt-14">
-        <div className="max-w-[1300px] mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-
-            {/* Left Column Content */}
-            <div className="lg:col-span-7 space-y-6">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2 px-3 py-1 bg-[#F1F5F9] border border-[#E2E8F0] rounded-full text-xs font-semibold text-[#475569]"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#0F172A]" />
-                <span>NATHAN SCALES MARKETING</span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-[#0F172A] leading-[1.08] tracking-tight"
-              >
-                Websites, marketing, and software built around your business.
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-base sm:text-lg text-[#475569] max-w-[50ch] leading-relaxed"
-              >
-                We design high-converting web presences, structure targeted acquisition channels, and engineer custom operational software tailored to your commercial goals.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
-              >
-                <button
-                  onClick={onOpenForm}
-                  className="inline-flex items-center justify-center px-7 py-3.5 bg-[#0F172A] text-white font-semibold text-sm rounded-lg hover:bg-[#263449] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer"
-                >
-                  Start a Project
-                </button>
-                <a
-                  href="/work"
-                  onClick={(e) => navigateTo('work', e)}
-                  className="inline-flex items-center justify-center px-7 py-3.5 bg-white border border-[#E2E8F0] text-[#334155] font-medium text-sm rounded-md hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-all duration-200 cursor-pointer"
-                >
-                  View Work →
-                </a>
-              </motion.div>
-            </div>
-
-            {/* Right Column Visual: Real Featured Work Showcase */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="lg:col-span-5"
+    <div className="bg-[#F4F3EF] text-[#212529] pb-0">
+      {/* HERO — an editorial opening, not a centered template */}
+      <section className="relative isolate overflow-hidden bg-[#212529] text-[#F7F7F4]">
+        <div className="pointer-events-none absolute -right-40 top-[-18rem] h-[42rem] w-[42rem] rounded-full border border-white/10" />
+        <div className="pointer-events-none absolute -right-16 top-[-12rem] h-[30rem] w-[30rem] rounded-full border border-white/10" />
+        <div className="mx-auto grid min-h-[690px] max-w-[1440px] grid-cols-1 items-center gap-12 px-6 pb-16 pt-12 sm:px-10 lg:grid-cols-12 lg:gap-6 lg:px-16 lg:pb-20 lg:pt-16">
+          <div className="relative z-10 lg:col-span-7">
+            <motion.p initial="hidden" animate="visible" variants={reveal} className="mb-8 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#A0BDDB]">
+              <span className="h-px w-9 bg-[#FB5607]" />
+              Nathan Scales Marketing · Kampala & beyond
+            </motion.p>
+            <motion.h1
+              initial="hidden"
+              animate="visible"
+              variants={{ ...reveal, visible: { ...reveal.visible, transition: { ...reveal.visible.transition, delay: 0.08 } } }}
+              className="max-w-[900px] font-display text-[clamp(3.25rem,7.2vw,7.2rem)] font-extrabold leading-[0.94] tracking-[-0.065em] text-[#F7F7F4]"
             >
-              <div
-                onClick={() => navigateTo('work')}
-                className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden cursor-pointer hover:border-[#CBD5E1] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 group"
-              >
-                <div className="p-5 border-b border-[#F1F5F9] bg-[#F8FAFC] flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Featured Project</span>
-                    <span className="text-[#CBD5E1]">/</span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0F172A]">Commercial Web</span>
-                  </div>
-                  <span className="text-xs font-semibold text-[#0F172A] group-hover:underline">View →</span>
-                </div>
-
-                <div className="p-6 space-y-5">
-                  <div className="space-y-1">
-                    <h2 className="font-display text-xl font-bold text-[#0F172A] group-hover:text-[#1E293B]">
-                      Commercial Construction & Engineering Portal
-                    </h2>
-                    <p className="text-xs text-[#64748B]">
-                      Enterprise web presence & tender inquiry platform
-                    </p>
-                  </div>
-
-                  {/* Authentic visual preview fragment */}
-                  <div className="bg-[#0F172A] text-white rounded-lg p-5 space-y-4">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                      <span className="text-[11px] font-mono uppercase text-slate-400">Tender Inquiry Intake</span>
-                      <span className="text-[10px] px-2 py-0.5 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded font-mono">Live System</span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 text-xs">
-                      <div className="bg-slate-900/80 p-2.5 rounded border border-slate-800 space-y-0.5">
-                        <div className="text-[10px] text-slate-400">Project Type</div>
-                        <div className="font-medium text-slate-200 truncate">Enterprise Commercial</div>
-                      </div>
-                      <div className="bg-slate-900/80 p-2.5 rounded border border-slate-800 space-y-0.5">
-                        <div className="text-[10px] text-slate-400">Conversion UX</div>
-                        <div className="font-medium text-emerald-400">Direct Tender Intake</div>
-                      </div>
-                    </div>
-
-                    <div className="pt-1 flex flex-wrap gap-1.5">
-                      <span className="text-[10px] font-mono px-2 py-0.5 bg-slate-800 text-slate-300 rounded">React</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 bg-slate-800 text-slate-300 rounded">Tailwind CSS</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 bg-slate-800 text-slate-300 rounded">TypeScript</span>
-                    </div>
-                  </div>
-
-                  <div className="pt-1 flex items-center justify-between text-xs text-[#64748B] font-medium border-t border-[#F1F5F9]">
-                    <span>Client: Enterprise Contractor</span>
-                    <span className="text-[#0F172A] font-semibold">Active Production</span>
-                  </div>
-                </div>
+              Make your next
+              <span className="block text-[#A0BDDB]">move matter.</span>
+            </motion.h1>
+            <motion.div initial="hidden" animate="visible" variants={{ ...reveal, visible: { ...reveal.visible, transition: { ...reveal.visible.transition, delay: 0.2 } } }} className="mt-9 grid max-w-[660px] grid-cols-1 gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
+              <p className="max-w-[48ch] text-[15px] leading-[1.85] text-white/65 sm:text-base">
+                We build the digital presence and practical systems behind businesses ready to grow — from the first impression to the work happening behind the scenes.
+              </p>
+              <div className="flex flex-col gap-3 sm:min-w-[190px]">
+                <button onClick={onOpenForm} className="group inline-flex items-center justify-between gap-6 bg-[#FB5607] px-5 py-4 text-left text-sm font-bold text-[#171717] transition-colors hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A0BDDB]">
+                  Start a project <span className="text-lg transition-transform group-hover:translate-x-1">↗</span>
+                </button>
+                <a href="/work" onClick={(e) => navigateTo('work', e)} className="inline-flex items-center justify-between border-b border-white/25 pb-2 text-sm text-white/75 transition-colors hover:border-[#A0BDDB] hover:text-white">
+                  See what we build <span>↓</span>
+                </a>
               </div>
             </motion.div>
+            <motion.div initial="hidden" animate="visible" variants={{ ...reveal, visible: { ...reveal.visible, transition: { ...reveal.visible.transition, delay: 0.32 } } }} className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/15 pt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45">
+              <span>Strategy</span><span>Digital design</span><span>Development</span><span>Growth systems</span>
+            </motion.div>
           </div>
-        </div>
-      </section>
 
-      {/* Positioning Statement Section */}
-      <section className="bg-white border-y border-[#E2E8F0] py-10 md:py-12">
-        <div className="max-w-[1300px] mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <div className="md:col-span-3 text-xs font-bold uppercase tracking-widest text-[#64748B]">
-              Our Philosophy
-            </div>
-            <div className="md:col-span-9">
-              <blockquote className="text-lg md:text-xl text-[#1E293B] font-medium leading-relaxed">
-                "From first impression to internal workflow, design is only useful when it makes the business easier to understand, trust, and scale."
-              </blockquote>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section — Editorial Layout */}
-      <section className="max-w-[1300px] mx-auto px-6 md:px-12 space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between pb-4 border-b border-[#E2E8F0] gap-4">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#64748B]">Capabilities</span>
-            <h2 className="font-display text-2xl md:text-3xl font-bold mt-1 text-[#0F172A]">
-              Services
-            </h2>
-          </div>
-          <a
-            href="/services"
-            onClick={(e) => navigateTo('services', e)}
-            className="text-xs font-semibold text-[#0F172A] hover:underline cursor-pointer"
-          >
-            Full Capabilities Detail →
-          </a>
-        </div>
-
-        {/* Editorial Rows replacing repetitive card grid */}
-        <div className="divide-y divide-[#E2E8F0]">
-          {[
-            {
-              num: "01",
-              title: "WEBSITES",
-              summary: "Websites that make the business easier to understand, trust, and contact.",
-              capabilities: ["Web Design", "UX Strategy", "Performance Optimization", "SEO Structure", "Conversion Layouts"]
-            },
-            {
-              num: "02",
-              title: "GROWTH",
-              summary: "Digital acquisition systems built around specific audiences and offers.",
-              capabilities: ["Lead Generation", "Landing Pages", "Campaign Funnels", "Conversion Optimization", "Lead Scoring"]
-            },
-            {
-              num: "03",
-              title: "SOFTWARE",
-              summary: "Custom systems for businesses that need more than a website.",
-              capabilities: ["Internal Dashboards", "Client Portals", "Workflow Automation", "CRM Integrations", "Custom APIs"]
-            }
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              onClick={() => navigateTo('services')}
-              className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start hover:bg-white/60 transition-colors cursor-pointer group"
-            >
-              <div className="md:col-span-1 text-sm font-mono font-bold text-[#94A3B8]">
-                {item.num}
-              </div>
-              <div className="md:col-span-4 space-y-1">
-                <h3 className="font-display text-xl font-bold text-[#0F172A] tracking-tight group-hover:text-[#1E293B]">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  {item.summary}
-                </p>
-              </div>
-              <div className="md:col-span-7 flex flex-wrap gap-2 md:justify-end items-center self-center pt-2 md:pt-0">
-                {item.capabilities.map((cap, cIdx) => (
-                  <span
-                    key={cIdx}
-                    className="text-xs font-medium px-3 py-1 bg-white border border-[#E2E8F0] text-[#334155] rounded-md"
-                  >
-                    {cap}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Selected Work Section */}
-      <section className="max-w-[1300px] mx-auto px-6 md:px-12 space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between pb-4 border-b border-[#E2E8F0] gap-4">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#64748B]">Portfolio</span>
-            <h2 className="font-display text-2xl md:text-3xl font-bold mt-1 text-[#0F172A]">
-              Selected Work
-            </h2>
-          </div>
-          <a
-            href="/work"
-            onClick={(e) => navigateTo('work', e)}
-            className="text-xs font-semibold text-[#0F172A] hover:underline cursor-pointer"
-          >
-            View All Projects →
-          </a>
-        </div>
-
-        {/* Visual Scale Hierarchy: Featured Project + Secondary Projects */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Featured Dominant Project */}
-          <div
-            onClick={(e) => navigateTo('work', e)}
-            className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-8 space-y-6 cursor-pointer hover:border-[#CBD5E1] transition-all group"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                Primary Case Study
-              </span>
-              <span className="text-xs font-medium text-[#0F172A] group-hover:underline">
-                Read Details →
-              </span>
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="font-display text-2xl font-bold text-[#0F172A]">
-                Lead Research Engine & Verification Pipeline
-              </h3>
-              <p className="text-sm text-[#475569] leading-relaxed">
-                Custom commercial research pipeline designed to identify target businesses, verify operating signals, and automatically sync qualified leads directly into CRM workflows.
-              </p>
-            </div>
-
-            <div className="bg-[#0F172A] text-white p-6 rounded-lg space-y-3 font-mono text-xs">
-              <div className="flex justify-between items-center text-slate-400 text-[11px]">
-                <span>Automated Data Pipeline</span>
-                <span className="text-emerald-400">Connected & Syncing</span>
-              </div>
-              <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-                <div className="bg-slate-900 p-2.5 rounded border border-slate-800">
-                  <div className="text-[10px] text-slate-400 font-sans">Verification</div>
-                  <div className="text-slate-100 font-bold mt-0.5">Multi-Signal</div>
+          {/* Bespoke interface composition: a working-business scene, not a generic feature card */}
+          <motion.div initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.85, delay: 0.18, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto w-full max-w-[620px] lg:col-span-5 lg:ml-auto lg:mt-10">
+            <div className="relative min-h-[410px] sm:min-h-[480px]">
+              <div className="absolute right-0 top-0 h-[88%] w-[88%] overflow-hidden border border-white/15 bg-[#30383E] shadow-[0_35px_100px_rgba(0,0,0,0.32)]">
+                <div className="flex h-10 items-center justify-between border-b border-white/10 px-4">
+                  <span className="text-[9px] font-bold tracking-[0.2em] text-white/55">FIELDNOTES / DIGITAL</span>
+                  <span className="flex gap-1"><i className="h-1.5 w-1.5 rounded-full bg-white/30"/><i className="h-1.5 w-1.5 rounded-full bg-white/30"/><i className="h-1.5 w-1.5 rounded-full bg-white/30"/></span>
                 </div>
-                <div className="bg-slate-900 p-2.5 rounded border border-slate-800">
-                  <div className="text-[10px] text-slate-400 font-sans">CRM Sync</div>
-                  <div className="text-slate-100 font-bold mt-0.5">Automated</div>
-                </div>
-                <div className="bg-slate-900 p-2.5 rounded border border-slate-800">
-                  <div className="text-[10px] text-slate-400 font-sans">Filtering</div>
-                  <div className="text-slate-100 font-bold mt-0.5">Custom Rules</div>
+                <div className="relative flex h-[calc(100%-40px)] flex-col justify-between overflow-hidden p-5 sm:p-7">
+                  <div className="absolute right-[-3rem] top-10 h-64 w-64 rounded-full border border-[#A0BDDB]/30" />
+                  <div className="absolute right-[-1rem] top-24 h-44 w-44 rounded-full border border-[#A0BDDB]/20" />
+                  <div className="relative">
+                    <p className="text-[9px] uppercase tracking-[0.22em] text-[#A0BDDB]">Digital storefront / 001</p>
+                    <h2 className="mt-5 max-w-[330px] font-display text-3xl font-bold leading-[1.02] tracking-[-0.05em] text-white sm:text-4xl">A better way to meet your next customer.</h2>
+                    <p className="mt-4 max-w-[250px] text-[11px] leading-relaxed text-white/55">A considered digital experience, designed around the decisions people need to make.</p>
+                  </div>
+                  <div className="relative mt-10 grid grid-cols-[1.15fr_0.85fr] gap-2">
+                    <div className="flex min-h-[118px] flex-col justify-between bg-[#A0BDDB] p-3 text-[#212529]">
+                      <span className="text-[8px] font-bold uppercase tracking-[0.18em]">01 / Discover</span>
+                      <span className="font-display text-xl font-bold leading-none">Clear<br/>direction.</span>
+                    </div>
+                    <div className="flex min-h-[118px] flex-col justify-between border border-white/20 p-3">
+                      <span className="text-[8px] font-bold uppercase tracking-[0.18em] text-white/50">02 / Connect</span>
+                      <span className="text-2xl text-[#FB5607]">↗</span>
+                      <span className="text-[10px] text-white/70">A simpler next step.</span>
+                    </div>
+                  </div>
                 </div>
               </div>
+              <div className="absolute bottom-0 left-0 w-[52%] border border-[#212529]/15 bg-[#E5E1D9] p-4 text-[#212529] shadow-[0_24px_60px_rgba(0,0,0,0.25)] sm:p-5">
+                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#687078]">Behind the experience</p>
+                <div className="mt-5 flex items-end justify-between">
+                  <div><p className="font-display text-3xl font-bold tracking-[-0.06em]">01—03</p><p className="mt-1 text-[9px] uppercase tracking-[0.15em] text-[#687078]">Design · Build · Grow</p></div>
+                  <span className="text-2xl text-[#FB5607]">↗</span>
+                </div>
+                <div className="mt-5 h-[3px] w-full bg-[#212529]/10"><div className="h-full w-[68%] bg-[#FB5607]"/></div>
+              </div>
+              <div className="absolute -bottom-3 right-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/40">An independent digital partner</div>
             </div>
-          </div>
-
-          {/* Secondary Projects Column */}
-          <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
-            <div
-              onClick={(e) => navigateTo('work', e)}
-              className="bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-4 cursor-pointer hover:border-[#CBD5E1] transition-all group flex-1 flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
-                  Web & Enterprise
-                </span>
-                <h3 className="font-display text-xl font-bold text-[#0F172A] mt-2 mb-2">
-                  Commercial Contractors Portal
-                </h3>
-                <p className="text-xs text-[#475569] leading-relaxed">
-                  High-converting web platform engineered for enterprise commercial contractors to showcase major projects and capture tender inquiry submissions.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-[#F1F5F9] flex justify-between items-center text-xs text-[#64748B]">
-                <span>Tender Inquiry UX</span>
-                <span className="text-[#0F172A] font-semibold group-hover:underline">View →</span>
-              </div>
-            </div>
-
-            <div
-              onClick={(e) => navigateTo('work', e)}
-              className="bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-4 cursor-pointer hover:border-[#CBD5E1] transition-all group flex-1 flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
-                  Growth / Conversion UX
-                </span>
-                <h3 className="font-display text-xl font-bold text-[#0F172A] mt-2 mb-2">
-                  Client Discovery Intake System
-                </h3>
-                <p className="text-xs text-[#475569] leading-relaxed">
-                  In-page non-disruptive discovery overlay designed to qualify prospective clients and route detailed scope specifications into review queues.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-[#F1F5F9] flex justify-between items-center text-xs text-[#64748B]">
-                <span>In-Page Modal Architecture</span>
-                <span className="text-[#0F172A] font-semibold group-hover:underline">View →</span>
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
+        <div className="h-[5px] w-full bg-[#FB5607]" />
       </section>
 
-      {/* Direct CTA Section */}
-      <section className="max-w-[1300px] mx-auto px-6 md:px-12">
-        <div className="bg-[#0F172A] text-white rounded-xl p-8 md:p-14 space-y-6">
-          <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#94A3B8]">
-              Initiate Project
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold leading-tight">
-              Have something that needs building?
+      {/* Positioning — use typography and space instead of a boxed quote */}
+      <section className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 md:py-32 lg:px-16">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.35 }} variants={reveal} className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          <p className="pt-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#737B80] md:col-span-3">A more useful kind of digital</p>
+          <div className="md:col-span-9">
+            <h2 className="max-w-[1000px] font-display text-[clamp(2rem,4.3vw,4.5rem)] font-bold leading-[1.08] tracking-[-0.055em]">
+              Good design earns attention. <span className="text-[#737B80]">Good systems turn that attention into progress.</span>
             </h2>
-            <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed font-normal">
-              Tell us about your business goals. Whether it's a new website, a growth funnel, or custom internal software, we are ready to execute.
-            </p>
+            <div className="mt-9 flex flex-col gap-5 border-t border-[#212529]/15 pt-5 sm:flex-row sm:items-start sm:justify-between">
+              <p className="max-w-[47ch] text-sm leading-[1.85] text-[#626A70]">Your website, marketing and operations should work together. We bring those pieces into one connected experience, shaped around the way your business actually works.</p>
+              <a href="/about" onClick={(e) => navigateTo('about', e)} className="shrink-0 text-sm font-semibold text-[#212529] underline decoration-[#FB5607] decoration-2 underline-offset-4 hover:text-[#FB5607]">How we think about the work ↗</a>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Capabilities — three distinct editorial bands, deliberately not three cards */}
+      <section className="border-y border-[#212529]/15 bg-[#E9E7E1]">
+        <div className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 md:py-28 lg:px-16">
+          <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div><p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#737B80]">What we bring together</p><h2 className="mt-4 max-w-[620px] font-display text-4xl font-bold leading-[1.02] tracking-[-0.055em] sm:text-5xl">Three disciplines.<br/>One connected outcome.</h2></div>
+            <a href="/services" onClick={(e) => navigateTo('services', e)} className="mb-1 inline-flex items-center gap-3 border-b border-[#212529]/35 pb-2 text-sm font-semibold hover:border-[#FB5607]">Explore all services <span className="text-[#FB5607]">↗</span></a>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-            <button
-              onClick={onOpenForm}
-              className="px-7 py-3.5 bg-white text-[#0F172A] font-semibold text-sm rounded-md hover:bg-[#F8FAFC] transition-colors cursor-pointer text-center"
-            >
-              Start a Project
-            </button>
-            <a
-              href="/contact"
-              onClick={(e) => navigateTo('contact', e)}
-              className="px-7 py-3.5 border border-[#334155] text-white font-medium text-sm rounded-md hover:bg-[#1E293B] transition-colors text-center cursor-pointer"
-            >
-              Contact Details & Email
+          <div className="border-t border-[#212529]/20">
+            <a href="/services" onClick={(e) => navigateTo('services', e)} className="group grid grid-cols-1 gap-5 border-b border-[#212529]/20 py-8 transition-colors hover:bg-white/35 md:grid-cols-12 md:gap-6 md:py-10">
+              <span className="font-display text-2xl font-bold tracking-[-0.05em] text-[#FB5607] md:col-span-1">01</span>
+              <div className="md:col-span-5"><h3 className="font-display text-3xl font-bold tracking-[-0.05em] sm:text-4xl">Web experiences</h3><p className="mt-3 max-w-[42ch] text-sm leading-[1.8] text-[#626A70]">Websites and landing pages that make your value clear, build trust and turn interest into enquiries.</p></div>
+              <div className="flex flex-wrap content-start gap-x-5 gap-y-2 text-[11px] font-medium text-[#626A70] md:col-span-5 md:pt-3"><span>Strategy & structure</span><span>UX / UI design</span><span>Development</span><span>Conversion journeys</span></div>
+              <span className="text-2xl transition-transform group-hover:translate-x-1 group-hover:text-[#FB5607] md:col-span-1 md:justify-self-end">↗</span>
             </a>
+            <a href="/services" onClick={(e) => navigateTo('services', e)} className="group grid grid-cols-1 gap-5 border-b border-[#212529]/20 py-8 transition-colors hover:bg-white/35 md:grid-cols-12 md:gap-6 md:py-10">
+              <span className="font-display text-2xl font-bold tracking-[-0.05em] text-[#FB5607] md:col-span-1">02</span>
+              <div className="md:col-span-5"><h3 className="font-display text-3xl font-bold tracking-[-0.05em] sm:text-4xl">Digital growth</h3><p className="mt-3 max-w-[42ch] text-sm leading-[1.8] text-[#626A70]">Acquisition journeys that connect the right audience to the right offer, then make it easier to take action.</p></div>
+              <div className="flex flex-wrap content-start gap-x-5 gap-y-2 text-[11px] font-medium text-[#626A70] md:col-span-5 md:pt-3"><span>Lead generation</span><span>Landing pages</span><span>Campaign funnels</span><span>Follow-up workflows</span></div>
+              <span className="text-2xl transition-transform group-hover:translate-x-1 group-hover:text-[#FB5607] md:col-span-1 md:justify-self-end">↗</span>
+            </a>
+            <a href="/services" onClick={(e) => navigateTo('services', e)} className="group grid grid-cols-1 gap-5 border-b border-[#212529]/20 py-8 transition-colors hover:bg-white/35 md:grid-cols-12 md:gap-6 md:py-10">
+              <span className="font-display text-2xl font-bold tracking-[-0.05em] text-[#FB5607] md:col-span-1">03</span>
+              <div className="md:col-span-5"><h3 className="font-display text-3xl font-bold tracking-[-0.05em] sm:text-4xl">Business systems</h3><p className="mt-3 max-w-[42ch] text-sm leading-[1.8] text-[#626A70]">Practical software and automation that reduce repetitive work and give teams a clearer view of what is happening.</p></div>
+              <div className="flex flex-wrap content-start gap-x-5 gap-y-2 text-[11px] font-medium text-[#626A70] md:col-span-5 md:pt-3"><span>Internal tools</span><span>Dashboards</span><span>Workflow automation</span><span>Integrations</span></div>
+              <span className="text-2xl transition-transform group-hover:translate-x-1 group-hover:text-[#FB5607] md:col-span-1 md:justify-self-end">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Work — asymmetric visual showcase, not a uniform card collection */}
+      <section className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 md:py-32 lg:px-16">
+        <div className="mb-12 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-8"><p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#737B80]">Selected work & experiments</p><h2 className="mt-4 font-display text-4xl font-bold tracking-[-0.055em] sm:text-6xl">Built to do more<br/>than look good.</h2></div>
+          <div className="md:col-span-4 md:justify-self-end"><p className="max-w-[34ch] text-sm leading-[1.8] text-[#626A70]">A look at the digital experiences, workflows and systems behind the work.</p><a href="/work" onClick={(e) => navigateTo('work', e)} className="mt-5 inline-flex items-center gap-3 text-sm font-semibold underline decoration-[#FB5607] decoration-2 underline-offset-4">Explore the work <span>↗</span></a></div>
+        </div>
+
+        <a href="/work" onClick={(e) => navigateTo('work', e)} className="group block">
+          <div className="grid grid-cols-1 overflow-hidden bg-[#212529] text-white lg:grid-cols-12">
+            <div className="relative min-h-[330px] overflow-hidden bg-[#30383E] p-6 sm:min-h-[430px] sm:p-10 lg:col-span-7">
+              <div className="absolute -right-16 top-[-6rem] h-[28rem] w-[28rem] rounded-full border border-[#A0BDDB]/25"/>
+              <div className="absolute right-10 top-10 h-[19rem] w-[19rem] rounded-full border border-[#A0BDDB]/20"/>
+              <div className="relative flex h-full min-h-[290px] flex-col justify-between">
+                <div className="flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.2em] text-white/55"><span>Lead research / workflow design</span><span>01</span></div>
+                <div className="relative ml-auto w-[88%] border border-white/15 bg-[#212529] p-4 shadow-2xl sm:w-[78%] sm:p-6">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3 text-[9px] uppercase tracking-[0.15em] text-white/50"><span>Prospect intelligence</span><span className="text-[#A0BDDB]">Research view</span></div>
+                  <div className="mt-5 grid grid-cols-[1fr_auto] gap-4">
+                    <div><p className="text-[9px] uppercase tracking-[0.15em] text-white/40">Company profile</p><p className="mt-2 font-display text-xl font-bold">Qualified prospect</p><p className="mt-1 text-[10px] text-white/50">Signals · fit · contact path</p></div>
+                    <div className="flex h-12 w-12 items-center justify-center bg-[#A0BDDB] text-xl text-[#212529]">↗</div>
+                  </div>
+                  <div className="mt-6 space-y-2">
+                    <div className="h-1.5 w-full bg-white/10"><div className="h-full w-[82%] bg-[#FB5607]"/></div>
+                    <div className="h-1.5 w-[78%] bg-white/10"/><div className="h-1.5 w-[58%] bg-white/10"/>
+                  </div>
+                  <div className="mt-5 flex justify-between border-t border-white/10 pt-3 text-[9px] text-white/45"><span>Review signals</span><span>Route to CRM →</span></div>
+                </div>
+                <p className="text-[9px] uppercase tracking-[0.18em] text-white/40">Interface illustration · workflow concept</p>
+              </div>
+            </div>
+            <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-5 lg:p-12">
+              <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A0BDDB]">Systems & automation</p><h3 className="mt-6 font-display text-3xl font-bold leading-[1.05] tracking-[-0.05em] sm:text-4xl">Less manual chasing. More informed decisions.</h3><p className="mt-5 text-sm leading-[1.85] text-white/60">A connected research and review workflow that organises business signals, helps assess fit and moves qualified prospects into the next step.</p></div>
+              <div className="mt-12 flex items-center justify-between border-t border-white/20 pt-5 text-sm"><span className="text-white/65">Explore selected work</span><span className="text-2xl text-[#FB5607] transition-transform group-hover:translate-x-2">↗</span></div>
+            </div>
+          </div>
+        </a>
+
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <a href="/work" onClick={(e) => navigateTo('work', e)} className="group flex min-h-[190px] flex-col justify-between border-t border-[#212529]/25 py-6 transition-colors hover:border-[#FB5607]">
+            <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#737B80]">Web platform / 02</span><span className="text-xl text-[#FB5607]">↗</span></div>
+            <div><h3 className="font-display text-2xl font-bold tracking-[-0.04em]">Commercial web experiences</h3><p className="mt-2 max-w-[45ch] text-sm text-[#626A70]">A clearer online presence, structured to turn interest into meaningful enquiries.</p></div>
+          </a>
+          <a href="/work" onClick={(e) => navigateTo('work', e)} className="group flex min-h-[190px] flex-col justify-between border-t border-[#212529]/25 py-6 transition-colors hover:border-[#FB5607]">
+            <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#737B80]">Client intake / 03</span><span className="text-xl text-[#FB5607]">↗</span></div>
+            <div><h3 className="font-display text-2xl font-bold tracking-[-0.04em]">A better first conversation</h3><p className="mt-2 max-w-[45ch] text-sm text-[#626A70]">Project discovery that gathers the right context before the first call.</p></div>
+          </a>
+        </div>
+      </section>
+
+      {/* Method — human, concrete, easy to understand */}
+      <section className="bg-[#A0BDDB] text-[#212529]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-20 sm:px-10 md:py-24 lg:grid-cols-12 lg:px-16">
+          <div className="lg:col-span-5"><p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#3D5264]">How we work</p><h2 className="mt-4 max-w-[470px] font-display text-4xl font-bold leading-[1.03] tracking-[-0.055em] sm:text-5xl">Clear thinking.<br/>Careful execution.</h2><p className="mt-6 max-w-[42ch] text-sm leading-[1.85] text-[#344B5D]">No unnecessary complexity. We start with the business problem, agree on what a useful result looks like, then build towards it.</p></div>
+          <div className="lg:col-span-7">
+            <div className="grid grid-cols-[58px_1fr] gap-x-5 border-t border-[#212529]/25 py-5"><span className="font-display text-xl font-bold">01</span><div><h3 className="font-display text-xl font-bold">Understand the opportunity</h3><p className="mt-2 max-w-[52ch] text-sm leading-[1.75] text-[#344B5D]">We get clear on your audience, offer, current friction and the outcome that matters.</p></div></div>
+            <div className="grid grid-cols-[58px_1fr] gap-x-5 border-t border-[#212529]/25 py-5"><span className="font-display text-xl font-bold">02</span><div><h3 className="font-display text-xl font-bold">Shape the right solution</h3><p className="mt-2 max-w-[52ch] text-sm leading-[1.75] text-[#344B5D]">We map the experience and system before choosing the tools and details.</p></div></div>
+            <div className="grid grid-cols-[58px_1fr] gap-x-5 border-y border-[#212529]/25 py-5"><span className="font-display text-xl font-bold">03</span><div><h3 className="font-display text-xl font-bold">Build, refine and launch</h3><p className="mt-2 max-w-[52ch] text-sm leading-[1.75] text-[#344B5D]">We test the important journeys, refine the details and get the work ready to use.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA — a clear conversion moment */}
+      <section className="bg-[#212529] text-[#F7F7F4]">
+        <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 md:py-32 lg:px-16">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-8"><p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#A0BDDB]">Have a project in mind?</p><h2 className="mt-5 max-w-[900px] font-display text-[clamp(2.8rem,6vw,6rem)] font-bold leading-[0.98] tracking-[-0.06em]">Let's make the next move a good one.</h2></div>
+            <div className="md:col-span-4 md:justify-self-end"><p className="max-w-[34ch] text-sm leading-[1.8] text-white/60">Tell us what you're working towards. We'll help you work out what needs to be built.</p><button onClick={onOpenForm} className="group mt-7 inline-flex w-full items-center justify-between gap-8 bg-[#FB5607] px-6 py-5 text-left text-sm font-bold text-[#171717] transition-colors hover:bg-[#ff7130] sm:w-[260px]">Start a project <span className="text-xl transition-transform group-hover:translate-x-1">↗</span></button><a href="/contact" onClick={(e) => navigateTo('contact', e)} className="mt-5 inline-flex text-xs font-semibold text-white/65 underline decoration-white/25 underline-offset-4 hover:text-white">Prefer to talk first? Contact us.</a></div>
           </div>
         </div>
       </section>
