@@ -1,49 +1,44 @@
 # Homepage Redesign — Design Guardrails
 
 ## Scope
-This phase redesigns `src/pages/HomePage.tsx` only. Supporting pages, shared navigation, footer, project intake modal, and global design tokens remain unchanged until the homepage is reviewed.
+The active homepage iteration lives on `redesign/homepage-editorial` (PR #7). Keep this PR open for visual review. The approved hero composition is locked unless the user explicitly asks to change it.
+
+## Creative direction
+Use a 60/40 blend:
+- **60% Primero reference:** confident product-led narrative, clear section sequencing, interface demonstrations, interactive capability selector, deliberate dark/light rhythm, restrained motion and navigation polish.
+- **40% existing Nathan Scales direction:** original copy and positioning, conversion-led structure, editorial typography, asymmetric layouts, existing service offer and brand identity.
+- **Apple influence:** finishing quality only—precise spacing, typography, subtle glass, crisp edges, soft depth and restrained gloss. Do not imitate Apple's page structure.
 
 ## Brand decisions
 - Blackstone: `#212529` — primary structural color.
 - Frozen: `#A0BDDB` — selective secondary color.
-- Nitro Orange: `#FB5607` — restrained action and emphasis color.
-- Supporting neutrals: warm off-white and grey for legibility and visual rhythm.
-- Existing project type system: Syne display with Plus Jakarta Sans body. Retain it for continuity; do not add font downloads or font libraries in this phase.
+- Nitro Orange: `#FB5607` — action and emphasis color.
+- Supporting neutrals: warm off-white and cool grey for legibility and visual rhythm.
+- Existing type system: Syne display with Plus Jakarta Sans body.
 
-## Experience objective
-The homepage is a conversion-led landing page and capability showcase. Visitors should understand the agency's offer quickly, see credible demonstrations of its work, explore further, and have clear opportunities to start a project.
+## Hero lock
+- Preserve the current hero gradient, noise treatment, headline “Make digital / work harder.”, supporting line, layout and CTA.
+- Do not change hero copy, color field, typography, sizing or composition in this iteration.
 
-## Visual principles
-1. Use editorial hierarchy, asymmetric composition, and intentional negative space.
-2. Make each section visually distinct while keeping a coherent design language.
-3. Show capabilities through interface demonstrations and concrete descriptions, not generic feature-card grids.
-4. Use large, purposeful visual compositions instead of enclosing every element in a rounded card.
-5. Keep typography expressive but readable, with deliberate line breaks and restrained labels.
-6. Use motion sparingly; transitions should clarify sequence and depth, not decorate every element.
-7. Prioritize mobile usability, responsive layouts, reduced-motion preferences, and low-bandwidth performance.
-8. Keep the primary CTA visible in the hero and repeat it at meaningful decision points.
-
-## Explicit anti-patterns
-- No repeated three-card feature/service grids.
-- No glowing green status dots or fabricated live-system states.
-- No decorative double slashes, arbitrary terminal chrome, or fake technical readouts.
-- No generic gradient blobs, neon glows, or gradient headline text.
-- No emoji icons or arbitrary icon collections.
-- No repeated pill badges for ordinary content.
-- No excessive rounded cards, borders, shadows, or identical section templates.
-- No generic AI marketing copy or unsupported client/result claims.
-- No heavy video/WebGL background that harms mobile performance.
+## Experience principles
+1. Tell a connected story: offer → capabilities → practical demonstration → how the parts connect → process → project invitation.
+2. Demonstrate services through clear, labelled illustrative interfaces rather than generic decorative graphics.
+3. Interactive elements must change meaningful content and remain keyboard accessible.
+4. Use alternating light and dark sections to create narrative rhythm, not repetitive cards.
+5. Use scroll reveals and small transitions to clarify sequence; respect reduced-motion preferences.
+6. Keep mobile layouts fast, legible and usable on low-bandwidth devices.
+7. Keep the primary CTA clear and repeat it at meaningful decision points.
+8. Keep the existing brand palette and do not copy Primero's exact brand assets, copy or proprietary interface artwork.
 
 ## Content integrity
-- Distinguish interface illustrations and workflow concepts from live client systems.
-- Do not imply client outcomes, production status, or measured results unless verified.
-- Keep service descriptions commercially understandable to businesses in Uganda and international markets.
+- Mark interface previews as illustrative concepts, not live client systems.
+- Do not invent clients, testimonials, case studies, measured outcomes, production statuses or performance metrics.
+- Keep descriptions commercially understandable to businesses in Uganda and international markets.
 
 ## Review checklist
-- Does the first screen establish a clear offer, strong visual hook, and obvious CTA?
-- Do the sections feel composed rather than generated from one template?
-- Are the three services distinct in their visual and verbal treatment?
-- Does the work showcase demonstrate real capabilities without inventing proof?
-- Are navigation and project-intake interactions preserved?
+- Is the approved hero unchanged?
+- Does the homepage feel like one connected, product-led story?
+- Do the service selector and demonstrations communicate real agency capabilities?
+- Do the transitions feel polished without becoming distracting?
 - Does the layout work on narrow mobile screens without horizontal overflow?
-- Are contrast, focus states, and reduced-motion behavior respected?
+- Are navigation, project intake, focus states and reduced-motion behavior preserved?
