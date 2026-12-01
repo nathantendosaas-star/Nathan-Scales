@@ -1,131 +1,90 @@
+import { motion, useReducedMotion } from 'motion/react';
+
 interface AboutPageProps {
   onOpenForm: () => void;
 }
 
+const principles = [
+  {
+    title: 'Business-first focus',
+    description: 'We prioritize commercial clarity and performance over superficial design gimmicks. Our focus is ensuring prospective clients quickly understand your offer and act.',
+  },
+  {
+    title: 'Integrated capability',
+    description: 'Instead of managing separate agencies, marketing freelancers, and software contractors, you get a cohesive capability where design, growth, and backend systems align.',
+  },
+  {
+    title: 'Direct specialist execution',
+    description: 'Work directly with the specialist engineering your system. No unnecessary account managers, layer delays, or bloated overhead.',
+  },
+];
+
+const process = [
+  { title: 'Understand', description: 'Audit business objectives, target audience, and current digital bottlenecks.' },
+  { title: 'Structure', description: 'Define content hierarchy, layout architecture, and software parameters.' },
+  { title: 'Build', description: 'Engineer custom responsive frontends, rapid load times, and data workflows.' },
+  { title: 'Refine', description: 'Perform device quality testing, speed audits, and conversion funnel validation.' },
+  { title: 'Launch', description: 'Deploy seamlessly, configure analytics, and ensure long-term performance.' },
+];
+
 export default function AboutPage({ onOpenForm }: AboutPageProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <div className="max-w-[1300px] mx-auto px-6 md:px-12 py-10 md:py-16 space-y-12">
-      {/* Header */}
-      <div className="max-w-3xl space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#64748B]">
-          About
-        </span>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#0F172A] tracking-tight">
-          Business-First Digital Strategy & Engineering
-        </h1>
-        <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-          Combining web design, digital acquisition, and operational software systems into one connected marketing and technology capability.
-        </p>
-      </div>
+    <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
+      <section className="mx-auto max-w-[1440px] px-6 pb-16 pt-12 sm:px-10 sm:pb-20 sm:pt-16 lg:px-16 lg:pb-24">
+        <motion.div initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: shouldReduceMotion ? 0 : .55 }} className="max-w-[1000px]">
+          <p className="mb-6 text-xs font-bold uppercase tracking-[.18em] text-[#52616C]">About Nathan Scales Marketing</p>
+          <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[.98] tracking-[-.06em] text-[#212529]">Business-first digital <span className="text-[#788B9A]">strategy & engineering.</span></h1>
+          <p className="mt-8 max-w-[62ch] text-base leading-[1.75] text-[#4A5258] sm:text-lg">Combining web design, digital acquisition, and operational software systems into one connected marketing and technology capability.</p>
+        </motion.div>
+      </section>
 
-      {/* Main Narrative Editorial Layout */}
-      <div className="pt-6 border-t border-[#E2E8F0] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Left Column: Bold Philosophy Statement */}
-        <div className="lg:col-span-5 space-y-4">
-          <blockquote className="font-display text-2xl md:text-3xl font-bold text-[#0F172A] leading-snug">
-            Design is only useful when it makes the business clearer, faster to trust, and easier to scale.
-          </blockquote>
-          <p className="text-sm text-[#475569] leading-relaxed">
-            Most digital agencies treat websites as isolated visual brochures. We view your web presence as a core commercial asset connected directly to lead acquisition and operational workflows.
-          </p>
-        </div>
-
-        {/* Right Column: Editorial Principles with Rules */}
-        <div className="lg:col-span-7 divide-y divide-[#E2E8F0]">
-          {[
-            {
-              num: "01",
-              title: "BUSINESS-FIRST FOCUS",
-              desc: "We prioritize commercial clarity and performance over superficial design gimmicks. Our focus is ensuring prospective clients quickly understand your offer and act."
-            },
-            {
-              num: "02",
-              title: "INTEGRATED CAPABILITY",
-              desc: "Instead of managing separate agencies, marketing freelancers, and software contractors, you get a cohesive capability where design, growth, and backend systems align."
-            },
-            {
-              num: "03",
-              title: "DIRECT SPECIALIST EXECUTION",
-              desc: "Work directly with the specialist engineering your system. No unnecessary account managers, layer delays, or bloated overhead."
-            }
-          ].map((item, idx) => (
-            <div key={idx} className="py-6 first:pt-0 space-y-2">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-mono font-bold text-[#94A3B8]">{item.num}</span>
-                <h2 className="font-display text-base font-bold text-[#0F172A] tracking-wider">{item.title}</h2>
-              </div>
-              <p className="text-sm text-[#475569] leading-relaxed pl-7">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Process Section — Timeline Sequence */}
-      <div className="space-y-8 pt-8 border-t border-[#E2E8F0]">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#64748B]">Execution</span>
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-[#0F172A] mt-1">Process Sequence</h2>
-        </div>
-
-        {/* Desktop Connected Horizontal Timeline */}
-        <div className="hidden md:block space-y-6">
-          <div className="grid grid-cols-5 gap-4 relative">
-            {/* Connecting horizontal line */}
-            <div className="absolute top-4 left-0 w-full h-[1px] bg-[#E2E8F0] -z-0" />
-
-            {[
-              { step: "01", title: "UNDERSTAND", desc: "Audit business objectives, target audience, and current digital bottlenecks." },
-              { step: "02", title: "STRUCTURE", desc: "Define content hierarchy, layout architecture, and software parameters." },
-              { step: "03", title: "BUILD", desc: "Engineer custom responsive frontends, rapid load times, and data workflows." },
-              { step: "04", title: "REFINE", desc: "Perform device quality testing, speed audits, and conversion funnel validation." },
-              { step: "05", title: "LAUNCH", desc: "Deploy seamlessly, configure analytics, and ensure long-term performance." }
-            ].map((item, idx) => (
-              <div key={idx} className="relative z-10 space-y-3 pr-2">
-                <div className="w-8 h-8 rounded-full bg-white border border-[#CBD5E1] font-mono text-xs font-bold text-[#0F172A] flex items-center justify-center">
-                  {item.step}
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-display text-xs font-bold text-[#0F172A] tracking-wider uppercase">{item.title}</h3>
-                  <p className="text-xs text-[#64748B] leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
+      <section className="bg-[#0B1220] text-[#F3F6FB]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:px-16 lg:py-24">
+          <div className="lg:col-span-5">
+            <p className="mb-6 text-xs font-bold uppercase tracking-[.16em] text-[#D2D7DC]">The point of view</p>
+            <blockquote className="font-display text-[clamp(2rem,3.7vw,3.6rem)] font-semibold leading-[1.08] tracking-[-.045em] text-white">Design is only useful when it makes the business clearer, faster to trust, and easier to scale.</blockquote>
+            <p className="mt-7 max-w-[48ch] text-sm leading-[1.8] text-white/55">Most digital agencies treat websites as isolated visual brochures. We view your web presence as a core commercial asset connected directly to lead acquisition and operational workflows.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 lg:col-span-7">
+            {principles.map((item, index) => (
+              <motion.article key={item.title} initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }} whileInView="visible" viewport={{ once: true, amount: .2 }} variants={{ visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : .45, delay: shouldReduceMotion ? 0 : index * .04 } } }} className="rounded-[1.25rem] border border-white/20 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-6 shadow-[0_18px_50px_rgba(0,0,0,.24),inset_0_1px_0_rgba(255,255,255,.16)] sm:p-7">
+                <h2 className="font-display text-xl font-semibold tracking-[-.025em] text-white sm:text-2xl">{item.title}</h2>
+                <p className="mt-4 text-sm leading-[1.8] text-white/60">{item.description}</p>
+              </motion.article>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* Mobile Vertical Connected Sequence */}
-        <div className="md:hidden space-y-6 relative pl-6 border-l border-[#E2E8F0]">
-          {[
-            { step: "01", title: "UNDERSTAND", desc: "Audit business objectives, target audience, and current digital bottlenecks." },
-            { step: "02", title: "STRUCTURE", desc: "Define content hierarchy, layout architecture, and software parameters." },
-            { step: "03", title: "BUILD", desc: "Engineer custom responsive frontends, rapid load times, and data workflows." },
-            { step: "04", title: "REFINE", desc: "Perform device quality testing, speed audits, and conversion funnel validation." },
-            { step: "05", title: "LAUNCH", desc: "Deploy seamlessly, configure analytics, and ensure long-term performance." }
-          ].map((item, idx) => (
-            <div key={idx} className="relative space-y-1">
-              <span className="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-white border border-[#CBD5E1] text-[10px] font-mono font-bold text-[#0F172A] flex items-center justify-center">
-                {item.step}
-              </span>
-              <h3 className="font-display text-xs font-bold text-[#0F172A] tracking-wider uppercase">{item.title}</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
+      <section className="bg-[#E8ECEE] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+        <div className="mx-auto max-w-[1312px]">
+          <div className="mb-10 max-w-[720px]">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#52616C]">How the work moves</p>
+            <h2 className="font-display text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-[1.02] tracking-[-.05em] text-[#212529]">A considered process. <span className="text-[#788B9A]">From first brief to launch.</span></h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {process.map((item, index) => (
+              <motion.article key={item.title} initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} whileInView="visible" viewport={{ once: true, amount: .15 }} variants={{ visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : .45, delay: shouldReduceMotion ? 0 : index * .035 } } }} className="rounded-[1.25rem] border border-white/80 bg-[linear-gradient(145deg,#FFFFFF_0%,#E8EAEC_52%,#D9DDE0_100%)] p-5 shadow-[0_16px_36px_rgba(33,37,41,.08),inset_0_1px_0_rgba(255,255,255,.95)] sm:p-6">
+                <h3 className="font-display text-xl font-semibold tracking-[-.03em] text-[#212529]">{item.title}</h3>
+                <p className="mt-4 text-sm leading-[1.75] text-[#596268]">{item.description}</p>
+              </motion.article>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Direct Action Banner */}
-      <div className="bg-[#0F172A] text-white rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="space-y-1 max-w-xl">
-          <h2 className="font-display text-2xl font-bold text-white">Have something that needs building?</h2>
-          <p className="text-sm text-[#94A3B8]">Share your parameters and we will discuss scope and execution.</p>
+      <section className="bg-[#212529] px-6 py-20 text-[#F3F6FB] sm:px-10 sm:py-24 lg:px-16">
+        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] border border-white/20 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-7 shadow-[0_18px_50px_rgba(0,0,0,.24),inset_0_1px_0_rgba(255,255,255,.16)] sm:p-10 lg:flex-row lg:items-center lg:p-14">
+          <div className="max-w-[650px]">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#D2D7DC]">Start a conversation</p>
+            <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-.045em] text-white">Have something that needs building?</h2>
+            <p className="mt-5 text-sm leading-[1.75] text-white/60 sm:text-base">Share your goals and we will discuss scope and execution.</p>
+          </div>
+          <button onClick={onOpenForm} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-[#FB5607] px-7 py-3.5 text-sm font-bold text-[#212529] transition-colors hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start a project</button>
         </div>
-        <button
-          onClick={onOpenForm}
-          className="px-7 py-3.5 bg-white text-[#0F172A] text-xs font-semibold uppercase tracking-wider rounded-md hover:bg-[#F8FAFC] transition-colors whitespace-nowrap cursor-pointer"
-        >
-          Start a Project
-        </button>
-      </div>
+      </section>
     </div>
   );
 }
