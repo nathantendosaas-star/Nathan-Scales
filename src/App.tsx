@@ -13,8 +13,9 @@ import ContactPage from './pages/ContactPage';
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [heroOutOfView, setHeroOutOfView] = useState(false);
+  const [finalCtaInView, setFinalCtaInView] = useState(false);
 
-  // Initialize Lenis smooth scroll
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -31,13 +32,31 @@ export default function App() {
     }
 
     requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
+    return () => lenis.destroy();
   }, []);
 
-  // Sync path to active tab on mount and popstate
+  // The homepage bar appears after the hero and gets out of the way for the final CTA.
+  useEffect(() => {
+    setHeroOutOfView(false);
+    setFinalCtaInView(false);
+    if (activeTab !== 'home') return;
+
+    const hero = document.getElementById('home-hero');
+    const finalCta = document.getElementById('home-final-cta');
+    if (!hero || !finalCta || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === hero) setHeroOutOfView(!entry.isIntersecting);
+        if (entry.target === finalCta) setFinalCtaInView(entry.isIntersecting);
+      }
+    }, { threshold: 0.05 });
+
+    observer.observe(hero);
+    observer.observe(finalCta);
+    return () => observer.disconnect();
+  }, [activeTab]);
+
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname.replace(/^\/+/, '').toLowerCase();
@@ -61,11 +80,8 @@ export default function App() {
     }
   };
 
-  // Modal ESC key listener
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      setIsFormOpen(false);
-    }
+    if (e.key === 'Escape') setIsFormOpen(false);
   }, []);
 
   useEffect(() => {
@@ -74,11 +90,7 @@ export default function App() {
   }, [handleKeyDown]);
 
   useEffect(() => {
-    if (isFormOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    document.body.style.overflow = isFormOpen ? 'hidden' : 'unset';
   }, [isFormOpen]);
 
   const renderPage = () => {
@@ -97,8 +109,12 @@ export default function App() {
     }
   };
 
+  const showFloatingBar = !isFormOpen && (
+    activeTab !== 'home' || (heroOutOfView && !finalCtaInView)
+  );
+
   return (
-    <div className="min-h-screen bg-[#FBFBF9] pb-24 text-[#0F172A] font-sans selection:bg-[#0F172A] selection:text-white antialiased flex flex-col justify-between">
+    <div className="min-h-screen bg-[#FBFBF9] text-[#0F172A] font-sans selection:bg-[#0F172A] selection:text-white antialiased flex flex-col justify-between">
       <Header
         activeTab={activeTab}
         setActiveTab={handleTabChange}
@@ -119,27 +135,31 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      <Footer
-        setActiveTab={handleTabChange}
-        onOpenForm={() => setIsFormOpen(true)}
-      />
-
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-center px-4 pb-[calc(env(safe-area-inset-bottom)+14px)]">
-        <div className="pointer-events-auto flex w-full max-w-[430px] items-center gap-1 rounded-full border border-white/55 bg-[#F4F3EF]/78 p-1.5 shadow-[0_10px_40px_rgba(15,23,42,0.18)] backdrop-blur-2xl">
-          <button
-            onClick={() => { handleTabChange('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="flex min-h-12 flex-1 items-center justify-center rounded-full px-4 text-[13px] font-semibold text-[#212529] transition-colors hover:bg-white/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB5607]"
-          >
-            What we do
-          </button>
-          <button
-            onClick={() => setIsFormOpen(true)}
-            className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#212529] px-4 text-[13px] font-semibold text-[#F7F7F4] transition-colors hover:bg-[#30383E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB5607]"
-          >
-            Start a project <span className="text-[#FB5607]">↗</span>
-          </button>
-        </div>
+      <div className="pb-28">
+        <Footer
+          setActiveTab={handleTabChange}
+          onOpenForm={() => setIsFormOpen(true)}
+        />
       </div>
+
+      {showFloatingBar && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-center px-0 pb-[env(safe-area-inset-bottom)] sm:px-6 sm:pb-4">
+          <div className="pointer-events-auto flex w-full max-w-[520px] items-center justify-between gap-5 border border-white/15 bg-[#212529] px-5 py-3 sm:rounded-lg sm:px-6">
+            <button
+              onClick={() => { handleTabChange('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              className="min-h-11 text-sm font-medium text-white/75 underline decoration-white/35 underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB5607]"
+            >
+              What we do
+            </button>
+            <button
+              onClick={() => setIsFormOpen(true)}
+              className="min-h-12 rounded-md bg-[#FB5607] px-5 py-3 text-xl font-bold text-[#212529] transition-colors hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Start a project
+            </button>
+          </div>
+        </div>
+      )}
 
       <ProjectModal
         isOpen={isFormOpen}
