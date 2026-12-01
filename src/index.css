@@ -91,3 +91,37 @@ a[role="button"]:active {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
   mix-blend-mode: soft-light;
 }
+
+
+/* Floating Safari-style liquid-glass project bar */
+.ns-floating-glass {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, .30);
+  background: linear-gradient(145deg, rgba(66, 76, 87, .78), rgba(25, 31, 38, .72));
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(28px) saturate(185%);
+  box-shadow:
+    0 14px 38px rgba(10, 15, 22, .24),
+    0 3px 10px rgba(10, 15, 22, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    inset 0 -1px 0 rgba(255, 255, 255, .07);
+}
+
+.ns-floating-glass::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .12), transparent 42%, rgba(255, 255, 255, .035));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-floating-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(31, 38, 46, .96);
+  }
+}
