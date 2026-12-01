@@ -12,8 +12,27 @@ import WorkPage from './pages/WorkPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 
+type AnalyticsParams = Record<string, string | number | boolean>;
+
+function trackAnalyticsEvent(eventName: string, params: AnalyticsParams = {}) {
+  const gtag = (window as Window & {
+    gtag?: (command: 'event', eventName: string, params?: AnalyticsParams) => void;
+  }).gtag;
+
+  if (typeof gtag === 'function') {
+    gtag('event', eventName, params);
+  }
+}
+
+const validTabs = ['services', 'work', 'about', 'contact', 'home'];
+
+function getTabFromPath() {
+  const path = window.location.pathname.replace(/^\/+/, '').toLowerCase();
+  return validTabs.includes(path) ? path : 'home';
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home');
+  const [activeTab, setActiveTab] = useState(getTabFromPath);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
@@ -43,18 +62,52 @@ export default function App() {
   }, [shouldReduceMotion]);
 
   useEffect(() => {
-    const handlePopState = () => {
-      const path = window.location.pathname.replace(/^\/+/, '').toLowerCase();
-      if (['services', 'work', 'about', 'contact', 'home'].includes(path)) {
-        setActiveTab(path);
-      } else {
-        setActiveTab('home');
+    const handlePopState = () => setActiveTab(getTabFromPath());
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Track every client-side route change as a GA4 page view.
+  useEffect(() => {
+    trackAnalyticsEvent('page_view', {
+      page_title: document.title,
+      page_location: window.location.href,
+      page_path: window.location.pathname,
+    });
+  }, [activeTab]);
+
+  // Track high-value outbound contact actions without sending email addresses
+  // or full destination URLs to Google Analytics.
+  useEffect(() => {
+    const handleTrackedLinkClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const link = target.closest('a');
+      if (!link) return;
+
+      if (link.protocol === 'mailto:') {
+        trackAnalyticsEvent('email_click', { link_type: 'email' });
+        return;
+      }
+
+      const hostname = link.hostname.toLowerCase();
+      const platform = hostname.includes('instagram.com')
+        ? 'instagram'
+        : hostname.includes('facebook.com')
+          ? 'facebook'
+          : hostname === 'wa.me' || hostname.includes('whatsapp.com')
+            ? 'whatsapp'
+            : null;
+
+      if (platform) {
+        trackAnalyticsEvent('social_link_click', { platform });
       }
     };
 
-    handlePopState();
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    document.addEventListener('click', handleTrackedLinkClick);
+    return () => document.removeEventListener('click', handleTrackedLinkClick);
   }, []);
 
   const handleTabChange = (tab: string) => {
@@ -68,6 +121,13 @@ export default function App() {
   const handleContextNavigation = (tab: string) => {
     handleTabChange(tab);
     window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
+  };
+
+  const handleOpenForm = () => {
+    trackAnalyticsEvent('contact_modal_open', {
+      page_path: window.location.pathname,
+    });
+    setIsFormOpen(true);
   };
 
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
@@ -86,16 +146,16 @@ export default function App() {
   const renderPage = () => {
     switch (activeTab) {
       case 'services':
-        return <ServicesPage onOpenForm={() => setIsFormOpen(true)} />;
+        return <ServicesPage onOpenForm={handleOpenForm} />;
       case 'work':
-        return <WorkPage onOpenForm={() => setIsFormOpen(true)} />;
+        return <WorkPage onOpenForm={handleOpenForm} />;
       case 'about':
-        return <AboutPage onOpenForm={() => setIsFormOpen(true)} />;
+        return <AboutPage onOpenForm={handleOpenForm} />;
       case 'contact':
-        return <ContactPage onOpenForm={() => setIsFormOpen(true)} />;
+        return <ContactPage onOpenForm={handleOpenForm} />;
       case 'home':
       default:
-        return <HomePage onOpenForm={() => setIsFormOpen(true)} setActiveTab={handleTabChange} />;
+        return <HomePage onOpenForm={handleOpenForm} setActiveTab={handleTabChange} />;
     }
   };
 
@@ -104,7 +164,7 @@ export default function App() {
       <Header
         activeTab={activeTab}
         setActiveTab={handleTabChange}
-        onOpenForm={() => setIsFormOpen(true)}
+        onOpenForm={handleOpenForm}
       />
 
       <main className="pt-24 flex-grow">
@@ -124,7 +184,7 @@ export default function App() {
       <div className="pb-28">
         <Footer
           setActiveTab={handleTabChange}
-          onOpenForm={() => setIsFormOpen(true)}
+          onOpenForm={handleOpenForm}
         />
       </div>
 
@@ -132,7 +192,7 @@ export default function App() {
         <FloatingCTA
           activeTab={activeTab}
           onNavigate={handleContextNavigation}
-          onOpenForm={() => setIsFormOpen(true)}
+          onOpenForm={handleOpenForm}
         />
       )}
 
