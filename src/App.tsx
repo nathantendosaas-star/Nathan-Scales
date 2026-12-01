@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import Lenis from 'lenis';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
@@ -15,8 +15,11 @@ export default function App() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [heroOutOfView, setHeroOutOfView] = useState(false);
   const [finalCtaInView, setFinalCtaInView] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -26,14 +29,18 @@ export default function App() {
       touchMultiplier: 2,
     });
 
+    let frameId = 0;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      frameId = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
-    return () => lenis.destroy();
-  }, []);
+    frameId = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(frameId);
+      lenis.destroy();
+    };
+  }, [shouldReduceMotion]);
 
   // The homepage bar appears after the hero and gets out of the way for the final CTA.
   useEffect(() => {
@@ -125,10 +132,10 @@ export default function App() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 12 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: 'easeInOut' }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -12 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.25, ease: 'easeInOut' }}
           >
             {renderPage()}
           </motion.div>
