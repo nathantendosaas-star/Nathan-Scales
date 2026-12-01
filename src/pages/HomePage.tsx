@@ -10,7 +10,7 @@ const reveal = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const } },
 };
 
-export default function HomePage({ setActiveTab }: HomePageProps) {
+export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
   const navigateTo = (tab: string, e?: React.MouseEvent) => {
     if (e && (e.ctrlKey || e.metaKey)) return;
     if (e) e.preventDefault();
@@ -136,7 +136,7 @@ export default function HomePage({ setActiveTab }: HomePageProps) {
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A0BDDB]">A good place to begin</p>
           <h2 className="mt-4 max-w-[15ch] font-display text-4xl font-bold leading-[0.98] tracking-[-0.065em] sm:text-6xl">Have something worth moving forward?</h2>
           <p className="mt-5 max-w-[40ch] text-sm leading-[1.8] text-white/60">Tell us where you want to go. We’ll help shape the next step.</p>
-          <button onClick={() => window.dispatchEvent(new CustomEvent('open-project-form'))} className="mt-8 inline-flex items-center gap-3 border-b border-[#FB5607] pb-2 text-sm font-semibold text-white">Start a conversation <span className="text-[#FB5607]">↗</span></button>
+          <button onClick={onOpenForm} className="mt-8 inline-flex items-center gap-3 border-b border-[#FB5607] pb-2 text-sm font-semibold text-white">Start a conversation <span className="text-[#FB5607]">↗</span></button>
         </div>
       </section>
     </div>
