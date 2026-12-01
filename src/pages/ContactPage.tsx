@@ -15,7 +15,7 @@ export default function ContactPage({ onOpenForm }: ContactPageProps) {
   };
 
   return (
-    <div className="max-w-[1300px] mx-auto px-6 md:px-12 py-10 md:py-16 space-y-10">
+    <div className="max-w-[1300px] mx-auto px-6 md:px-12 py-12 md:py-20 space-y-12">
       {/* Header */}
       <div className="max-w-3xl space-y-3">
         <span className="text-xs font-bold uppercase tracking-widest text-[#64748B]">
@@ -31,7 +31,7 @@ export default function ContactPage({ onOpenForm }: ContactPageProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch pt-4 border-t border-[#E2E8F0]">
         {/* Primary Contact Options */}
-        <div className="md:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-8 md:p-10 space-y-6 flex flex-col justify-between">
+        <div className="md:col-span-7 bg-white border border-[#E2E8F0] rounded-2xl p-7 md:p-10 shadow-sm space-y-6 flex flex-col justify-between">
           <div className="space-y-3">
             <span className="text-xs font-semibold px-2.5 py-1 bg-[#F1F5F9] text-[#475569] rounded uppercase tracking-wider">
               Primary Intake Form
@@ -55,7 +55,7 @@ export default function ContactPage({ onOpenForm }: ContactPageProps) {
         </div>
 
         {/* Direct Email Contact */}
-        <div className="md:col-span-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-8 md:p-10 space-y-6 flex flex-col justify-between">
+        <div className="md:col-span-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-7 md:p-10 space-y-6 flex flex-col justify-between">
           <div className="space-y-3">
             <span className="text-xs font-semibold px-2.5 py-1 bg-[#E2E8F0] text-[#334155] rounded uppercase tracking-wider">
               Direct Communication
@@ -78,10 +78,32 @@ export default function ContactPage({ onOpenForm }: ContactPageProps) {
                 {copied ? "Copied!" : "Copy"}
               </button>
             </div>
+            <a
+              href="https://www.instagram.com/nathanscalesmarketing/"
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center justify-between gap-4 p-4 bg-white border border-[#E2E8F0] rounded-xl hover:border-[#CBD5E1] hover:shadow-sm transition-all duration-200"
+              aria-label="Visit Nathan Scales Marketing on Instagram"
+            >
+              <span className="flex items-center gap-3 min-w-0">
+                <span className="w-10 h-10 rounded-lg bg-[#F1F5F9] text-[#0F172A] flex items-center justify-center shrink-0">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-semibold text-[#0F172A]">Instagram</span>
+                  <span className="block text-xs text-[#64748B] truncate">@nathanscalesmarketing</span>
+                </span>
+              </span>
+              <span className="text-sm font-semibold text-[#64748B] group-hover:text-[#0F172A] group-hover:translate-x-0.5 transition-all" aria-hidden="true">↗</span>
+            </a>
           </div>
 
           <div className="pt-4 border-t border-[#E2E8F0] text-xs text-[#64748B] space-y-1">
-            <p className="font-semibold text-[#0F172A]">Studio Hours</p>
+            <p className="font-semibold text-[#0F172A]">Availability</p>
             <p>Monday – Friday, 9:00 AM – 6:00 PM</p>
             <p>Direct Email Response within 24 Hours</p>
           </div>

@@ -29,7 +29,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
                 className="inline-flex items-center gap-2 px-3 py-1 bg-[#F1F5F9] border border-[#E2E8F0] rounded-full text-xs font-semibold text-[#475569]"
               >
                 <span className="w-2 h-2 rounded-full bg-[#0F172A]" />
-                <span>DIGITAL STUDIO</span>
+                <span>NATHAN SCALES MARKETING</span>
               </motion.div>
 
               <motion.h1
@@ -58,7 +58,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
               >
                 <button
                   onClick={onOpenForm}
-                  className="inline-flex items-center justify-center px-7 py-3.5 bg-[#0F172A] text-white font-medium text-sm rounded-md hover:bg-[#1E293B] transition-all duration-200 cursor-pointer"
+                  className="inline-flex items-center justify-center px-7 py-3.5 bg-[#0F172A] text-white font-semibold text-sm rounded-lg hover:bg-[#263449] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer"
                 >
                   Start a Project
                 </button>
@@ -81,7 +81,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
             >
               <div
                 onClick={() => navigateTo('work')}
-                className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden cursor-pointer hover:border-[#CBD5E1] transition-all duration-200 group"
+                className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden cursor-pointer hover:border-[#CBD5E1] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 group"
               >
                 <div className="p-5 border-b border-[#F1F5F9] bg-[#F8FAFC] flex items-center justify-between">
                   <div className="flex items-center gap-2">

@@ -1,4 +1,4 @@
-# Nathan Scales Digital Studio & Growth Agency
+# Nathan Scales Marketing
 
 An enterprise-grade, high-converting digital platform and portfolio application for **Nathan Scales**. Built with React 19, Vite, Tailwind CSS v4, Motion (Framer Motion), and Lenis smooth scrolling.
 
@@ -6,7 +6,7 @@ An enterprise-grade, high-converting digital platform and portfolio application 
 
 ## 🚀 About Nathan Scales
 
-**Nathan Scales** is a business-first digital studio and engineering capability. We bridge the gap between design, digital acquisition, and operational software—engineering commercial web presences, targeted lead acquisition pipelines, and custom business systems built around measurable client growth.
+**Nathan Scales** is a business-first marketing and engineering capability. We bridge the gap between design, digital acquisition, and operational software—engineering commercial web presences, targeted lead acquisition pipelines, and custom business systems built around measurable client growth.
 
 ### Operating Philosophy
 > *"From first impression to internal workflow, design is only useful when it makes the business easier to understand, trust, and scale."*
@@ -109,4 +109,4 @@ This application is optimized for deployment on **Vercel**.
 
 ---
 
-© Nathan Scales Digital Studio. All rights reserved.
+© Nathan Scales Marketing. All rights reserved.

@@ -14,7 +14,7 @@ export default function AboutPage({ onOpenForm }: AboutPageProps) {
           Business-First Digital Strategy & Engineering
         </h1>
         <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-          Combining web design, digital acquisition, and operational software systems into an integrated studio capability.
+          Combining web design, digital acquisition, and operational software systems into one connected marketing and technology capability.
         </p>
       </div>
 
@@ -114,7 +114,7 @@ export default function AboutPage({ onOpenForm }: AboutPageProps) {
       </div>
 
       {/* Direct Action Banner */}
-      <div className="bg-[#0F172A] text-white rounded-xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-[#0F172A] text-white rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-1 max-w-xl">
           <h2 className="font-display text-2xl font-bold text-white">Have something that needs building?</h2>
           <p className="text-sm text-[#94A3B8]">Share your parameters and we will discuss scope and execution.</p>
