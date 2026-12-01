@@ -46,7 +46,7 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
 
         <div className="hidden md:flex">
           <button onClick={onOpenForm} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#212529] px-5 text-xs font-semibold tracking-wide text-white shadow-[0_5px_18px_rgba(33,37,41,.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#343B42] hover:shadow-[0_9px_24px_rgba(33,37,41,.18)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#FB5607]">
-            Start a project <span className="ml-3 text-[#FB5607]">↗</span>
+            Start a project
           </button>
         </div>
 
@@ -67,7 +67,7 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
             ))}
           </nav>
           <button onClick={() => { setMobileMenuOpen(false); onOpenForm(); }} className="mt-6 flex min-h-12 w-full items-center justify-center rounded-full bg-[#212529] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#343B42]">
-            Start a project <span className="ml-3 text-[#FB5607]">↗</span>
+            Start a project
           </button>
         </div>
       )}
