@@ -14,7 +14,6 @@ const heroReveal = {
 const serviceDetails = [
   {
     id: 'web',
-    number: '01',
     label: 'Websites',
     title: 'Make your offer impossible to misunderstand.',
     description: 'A focused website gives people the context and confidence to take the next step. We shape the message, experience and enquiry path around your business.',
@@ -24,7 +23,6 @@ const serviceDetails = [
   },
   {
     id: 'growth',
-    number: '02',
     label: 'Growth',
     title: 'Turn attention into real conversations.',
     description: 'Bring the right people to a clear offer, then make it easy for them to respond. We connect landing pages, campaigns and follow-up into one useful journey.',
@@ -34,7 +32,6 @@ const serviceDetails = [
   },
   {
     id: 'systems',
-    number: '03',
     label: 'Business systems',
     title: 'Make the work behind the scenes work better.',
     description: 'Replace repetitive steps and scattered information with practical digital tools that fit the way your team already operates.',
@@ -59,7 +56,7 @@ function ServicePreview({ active }: { active: typeof serviceDetails[number] }) {
           <span className="h-2 w-2 rounded-full bg-[#FB5607]" />
           <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">Concept preview</span>
         </div>
-        <span className="text-xs text-white/35">NSM / {active.number}</span>
+        <span className="text-xs text-white/35">Nathan Scales</span>
       </div>
 
       <AnimatePresence mode="wait">
@@ -76,7 +73,7 @@ function ServicePreview({ active }: { active: typeof serviceDetails[number] }) {
               <p className="text-xs text-[#A0BDDB]">{active.label}</p>
               <h3 className="mt-2 max-w-[22ch] font-display text-2xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-3xl">{active.visualTitle}</h3>
             </div>
-            <div className="hidden h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-lg text-white/80 sm:flex">↗</div>
+            
           </div>
 
           {active.id === 'web' && (
@@ -107,10 +104,9 @@ function ServicePreview({ active }: { active: typeof serviceDetails[number] }) {
               <div className="grid grid-cols-3 gap-2 pt-6">
                 {['Discover', 'Explore', 'Enquire'].map((step, i) => <div key={step} className="relative">
                   <div className={`flex aspect-square items-center justify-center rounded-xl border ${i === 2 ? 'border-[#FB5607]/70 bg-[#FB5607]/10' : 'border-white/10 bg-white/[0.04]'}`}>
-                    <span className={`text-2xl font-semibold ${i === 2 ? 'text-[#FB5607]' : 'text-[#A0BDDB]'}`}>{['◎', '◫', '↗'][i]}</span>
+                    <span className={`text-2xl font-semibold ${i === 2 ? 'text-[#FB5607]' : 'text-[#A0BDDB]'}`}>{['◎', '◫', '●'][i]}</span>
                   </div>
                   <p className="mt-3 text-center text-[11px] font-medium text-white/75">{step}</p>
-                  {i < 2 && <span className="absolute -right-2 top-1/2 z-10 h-px w-4 bg-white/35" />}
                 </div>)}
               </div>
               <div className="mt-6 rounded-lg border border-white/10 bg-[#111A26] p-4">
@@ -127,7 +123,7 @@ function ServicePreview({ active }: { active: typeof serviceDetails[number] }) {
                 <div className="space-y-3">
                   {['New request', 'Customer details', 'Task update'].map((item) => <div key={item} className="rounded-lg border border-white/10 bg-[#111A26] px-3 py-3 text-[10px] text-white/75 sm:text-xs">{item}</div>)}
                 </div>
-                <div className="flex flex-col items-center gap-3 text-[#A0BDDB]"><span>→</span><span>→</span><span>→</span></div>
+                <div className="flex items-center justify-center text-2xl text-[#A0BDDB]">•••</div>
                 <div className="rounded-xl border border-[#A0BDDB]/30 bg-[#A0BDDB]/10 p-3 text-center">
                   <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#A0BDDB]/15 text-lg text-[#A0BDDB]">✳</div>
                   <p className="mt-3 text-[10px] font-semibold text-white sm:text-xs">One clear workspace</p>
@@ -209,7 +205,6 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-4">
                         <span className="font-display text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{item.label}</span>
-                        <span className={`text-xl transition-transform duration-300 ${activeService === item.id ? 'translate-x-0 text-[#FB5607]' : '-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-70'}`}>↗</span>
                       </span>
                       <AnimatePresence initial={false}>
                         {activeService === item.id && (
@@ -225,7 +220,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
                   </button>
                 ))}
               </div>
-              <button onClick={() => navigateTo('services')} className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-[#A0BDDB] hover:bg-white/[0.06]">Explore our services <span className="text-[#FB5607]">↗</span></button>
+              <button onClick={() => navigateTo('services')} className="mt-8 inline-flex min-h-12 items-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-[#A0BDDB] hover:bg-white/[0.06]">Explore our services</button>
             </div>
             <div className="lg:col-span-7">
               <ServicePreview active={selectedService} />
@@ -251,13 +246,12 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
               </div>
               <div className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-3 sm:gap-2">
                 {[
-                  { title: 'Attract', desc: 'A clear offer and the right audience', mark: '01' },
-                  { title: 'Capture', desc: 'A simple route to enquire', mark: '02' },
-                  { title: 'Follow through', desc: 'Useful systems behind the scenes', mark: '03' },
+                  { title: 'Attract', desc: 'A clear offer and the right audience' },
+                  { title: 'Capture', desc: 'A simple route to enquire' },
+                  { title: 'Follow through', desc: 'Useful systems behind the scenes' },
                 ].map((step, index) => (
                   <div key={step.title} className="relative">
                     <div className="min-h-[150px] rounded-xl border border-[#212529]/10 bg-white p-4 shadow-[0_8px_25px_rgba(33,37,41,.05)]">
-                      <span className="text-[10px] font-bold tracking-[.15em] text-[#A0A9AD]">{step.mark}</span>
                       <h3 className="mt-5 font-display text-xl font-semibold tracking-[-.03em]">{step.title}</h3>
                       <p className="mt-2 text-xs leading-relaxed text-[#657078]">{step.desc}</p>
                     </div>
@@ -266,7 +260,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
                 ))}
               </div>
               <div className="flex items-center gap-3 rounded-lg bg-[#212529] px-4 py-4 text-white">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FB5607] text-sm font-bold text-[#212529]">↗</span>
+                
                 <div><p className="text-sm font-semibold">One experience, working together.</p><p className="mt-1 text-[11px] text-white/55">Designed around your business—not a one-size-fits-all template.</p></div>
               </div>
             </div>
@@ -283,12 +277,11 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
           </motion.div>
           <div className="grid grid-cols-1 gap-8 border-t border-[#212529]/20 pt-7 sm:grid-cols-3 sm:gap-7">
             {[
-              { n: '01', title: 'Understand', body: 'We learn how your business works, who you need to reach and what the project should make easier.' },
-              { n: '02', title: 'Build', body: 'We shape the experience, develop the right tools and keep you involved in the decisions that matter.' },
-              { n: '03', title: 'Launch', body: 'We test the details, prepare the work for real use and help you decide what to improve next.' },
+              { title: 'Understand', body: 'We learn how your business works, who you need to reach and what the project should make easier.' },
+              { title: 'Build', body: 'We shape the experience, develop the right tools and keep you involved in the decisions that matter.' },
+              { title: 'Launch', body: 'We test the details, prepare the work for real use and help you decide what to improve next.' },
             ].map((step) => (
-              <motion.article key={step.n} initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.6, delay: Number(step.n) * 0.06 }} className="group">
-                <span className="text-xs font-semibold tabular-nums text-[#FB5607]">{step.n}</span>
+              <motion.article key={step.title} initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.6 }} className="group">
                 <h3 className="mt-7 font-display text-3xl font-semibold tracking-[-.04em] transition-transform duration-300 group-hover:translate-x-1">{step.title}</h3>
                 <p className="mt-4 max-w-[38ch] text-sm leading-[1.8] text-[#596268]">{step.body}</p>
               </motion.article>
@@ -308,7 +301,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
             <h2 className="max-w-[16ch] font-display text-[clamp(2.8rem,5.5vw,5.4rem)] font-semibold leading-[1.01] tracking-[-.05em]">Tell us what you need. We’ll tell you what it takes.</h2>
             <p className="mt-7 max-w-[58ch] text-base leading-[1.7] text-white/65">Share a few details about your business and your goal. We’ll reply with next steps.</p>
           </div>
-          <button onClick={onOpenForm} className="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-[#F4F3EF] px-8 py-4 text-sm font-bold text-[#212529] shadow-[0_8px_30px_rgba(255,255,255,.10)] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_14px_40px_rgba(255,255,255,.16)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A0BDDB]">Start a project <span className="ml-4 text-[#FB5607]">↗</span></button>
+          <button onClick={onOpenForm} className="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-[#F4F3EF] px-8 py-4 text-sm font-bold text-[#212529] shadow-[0_8px_30px_rgba(255,255,255,.10)] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_14px_40px_rgba(255,255,255,.16)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A0BDDB]">Start a project</button>
         </motion.div>
       </section>
     </div>
