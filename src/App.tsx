@@ -150,17 +150,17 @@ export default function App() {
       </div>
 
       {showFloatingBar && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-center px-0 pb-[env(safe-area-inset-bottom)] sm:px-6 sm:pb-4">
-          <div className="pointer-events-auto flex w-full max-w-[520px] items-center justify-between gap-5 border border-white/15 bg-[#212529] px-5 py-3 sm:rounded-lg sm:px-6">
+        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(16px+env(safe-area-inset-bottom))] z-[60] flex justify-center px-4 sm:bottom-[calc(24px+env(safe-area-inset-bottom))] sm:px-6">
+          <div className="ns-floating-glass pointer-events-auto inline-flex w-fit max-w-full items-center gap-1.5 rounded-full p-1.5 pl-2.5">
             <button
               onClick={() => { handleTabChange('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="min-h-11 text-sm font-medium text-white/75 underline decoration-white/35 underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB5607]"
+              className="min-h-11 rounded-full px-4 text-[13px] font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB5607]"
             >
               What we do
             </button>
             <button
               onClick={() => setIsFormOpen(true)}
-              className="min-h-12 rounded-md bg-[#FB5607] px-5 py-3 text-xl font-bold text-[#212529] transition-colors hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="min-h-11 whitespace-nowrap rounded-full bg-[#FB5607] px-5 text-[13px] font-bold text-[#212529] shadow-[0_2px_10px_rgba(251,86,7,.22)] transition-all hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Start a project
             </button>
