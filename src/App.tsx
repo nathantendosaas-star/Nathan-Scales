@@ -61,13 +61,6 @@ export default function App() {
     }
   };
 
-  // Allow the homepage's understated final prompt to open the existing project modal.
-  useEffect(() => {
-    const openProjectForm = () => setIsFormOpen(true);
-    window.addEventListener('open-project-form', openProjectForm);
-    return () => window.removeEventListener('open-project-form', openProjectForm);
-  }, []);
-
   // Modal ESC key listener
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (e.key === 'Escape') {
@@ -105,7 +98,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBFBF9] text-[#0F172A] font-sans selection:bg-[#0F172A] selection:text-white antialiased flex flex-col justify-between">
+    <div className="min-h-screen bg-[#FBFBF9] pb-24 text-[#0F172A] font-sans selection:bg-[#0F172A] selection:text-white antialiased flex flex-col justify-between">
       <Header
         activeTab={activeTab}
         setActiveTab={handleTabChange}
