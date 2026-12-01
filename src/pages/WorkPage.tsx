@@ -134,7 +134,7 @@ export default function WorkPage({ onOpenForm }: WorkPageProps) {
       </section>
 
       <section className="bg-[#E8ECEE] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] border border-white/20 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-7 shadow-[0_24px_65px_rgba(0,0,0,.28),inset_0_1px_0_rgba(255,255,255,.18)] text-[#F3F6FB] shadow-[0_35px_90px_rgba(11,18,32,.18)] sm:p-10 lg:flex-row lg:items-center lg:p-14">
+        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] border border-white/20 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-7 shadow-[0_24px_65px_rgba(0,0,0,.28),inset_0_1px_0_rgba(255,255,255,.18)] text-[#F3F6FB] sm:p-10 lg:flex-row lg:items-center lg:p-14">
           <div className="max-w-[650px]">
             <p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#D2D7DC]">Have something in mind?</p>
             <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-.045em] text-white">Have a similar project in mind?</h2>
