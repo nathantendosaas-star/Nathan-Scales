@@ -174,18 +174,18 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
       </section>
 
       {/* A quieter brand statement follows the dramatic hero. */}
-      <section className="relative bg-[#F4F3EF]">
+      <section className="relative bg-[#0B1220] text-[#F3F6FB]">
         <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal} className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-6 py-24 sm:px-10 sm:py-32 lg:grid-cols-12 lg:gap-10 lg:px-16 lg:py-40">
           <div className="lg:col-span-9 lg:col-start-3">
-            <p className="mb-7 text-xs font-bold uppercase tracking-[0.18em] text-[#737B80]">Built around your business</p>
-            <h2 className="max-w-[1000px] font-display text-[clamp(2.3rem,5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">A good website brings in customers, not just visitors. <span className="text-[#858D91]">We build ones that do.</span></h2>
-            <p className="mt-8 max-w-[56ch] text-lg leading-[1.7] text-[#4A5258]">We design and build websites, online marketing and business tools for companies in Uganda and beyond.</p>
+            <p className="mb-7 text-xs font-bold uppercase tracking-[0.18em] text-[#A0BDDB]">Built around your business</p>
+            <h2 className="max-w-[1000px] font-display text-[clamp(2.3rem,5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">A good website brings in customers, not just visitors. <span className="text-white/45">We build ones that do.</span></h2>
+            <p className="mt-8 max-w-[56ch] text-lg leading-[1.7] text-white/65">We design and build websites, online marketing and business tools for companies in Uganda and beyond.</p>
           </div>
         </motion.div>
       </section>
 
       {/* Primero-inspired platform story, translated into the agency's three capabilities. */}
-      <section className="relative bg-[#111923] text-[#F3F5F7]">
+      <section className="relative bg-[#16191F] text-[#F3F6FB]">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(160,189,219,.13),transparent_45%)]" />
         <div className="relative mx-auto max-w-[1440px] px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-32">
           <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal} className="mb-12 grid grid-cols-1 gap-6 lg:mb-16 lg:grid-cols-12 lg:items-end">
@@ -269,20 +269,20 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
       </section>
 
       {/* Three-stage delivery narrative, with restrained motion. */}
-      <section className="bg-[#F4F3EF]">
+      <section className="bg-[#0B1220] text-[#F3F6FB]">
         <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 sm:py-32 lg:px-16">
           <motion.div initial={shouldReduceMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal} className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7"><p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#737B80]">How we work</p><h2 className="max-w-[700px] font-display text-[clamp(2.6rem,5vw,4.8rem)] font-semibold leading-[1.02] tracking-[-.045em]">From the first conversation to work in the real world.</h2></div>
-            <p className="max-w-[38ch] text-base leading-[1.7] text-[#596268] lg:col-span-4 lg:col-start-9">A small, focused process. Clear decisions, purposeful design and a launch that is ready to be used.</p>
+            <div className="lg:col-span-7"><p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#A0BDDB]">How we work</p><h2 className="max-w-[700px] font-display text-[clamp(2.6rem,5vw,4.8rem)] font-semibold leading-[1.02] tracking-[-.045em]">From the first conversation to work in the real world.</h2></div>
+            <p className="max-w-[38ch] text-base leading-[1.7] text-white/60 lg:col-span-4 lg:col-start-9">A small, focused process. Clear decisions, purposeful design and a launch that is ready to be used.</p>
           </motion.div>
-          <div className="grid grid-cols-1 gap-8 border-t border-[#212529]/20 pt-7 sm:grid-cols-3 sm:gap-7">
+          <div className="grid grid-cols-1 gap-8 border-t border-white/20 pt-7 sm:grid-cols-3 sm:gap-7">
             {[
               { title: 'Understand', body: 'We learn how your business works, who you need to reach and what the project should make easier.' },
               { title: 'Build', body: 'We shape the experience, develop the right tools and keep you involved in the decisions that matter.' },
               { title: 'Launch', body: 'We test the details, prepare the work for real use and help you decide what to improve next.' },
             ].map((step) => (
               <motion.article key={step.title} initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.6 }} className="group">
-                <h3 className="mt-7 font-display text-3xl font-semibold tracking-[-.04em] transition-transform duration-300 group-hover:translate-x-1">{step.title}</h3>
+                <h3 className="mt-7 font-display text-3xl font-semibold tracking-[-.04em] transition-colors duration-300 group-hover:text-[#A0BDDB]">{step.title}</h3>
                 <p className="mt-4 max-w-[38ch] text-sm leading-[1.8] text-[#596268]">{step.body}</p>
               </motion.article>
             ))}
