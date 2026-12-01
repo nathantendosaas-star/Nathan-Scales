@@ -78,7 +78,7 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
               variants={{
                 visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : index * 0.04 } },
               }}
-              className="relative isolate overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-6 shadow-[0_25px_75px_rgba(0,0,0,0.18)] sm:p-9 lg:p-12"
+              className="relative isolate overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-6 shadow-[0_25px_75px_rgba(0,0,0,.30),inset_0_1px_0_rgba(255,255,255,.18),inset_0_-1px_0_rgba(0,0,0,.24)] sm:p-9 lg:p-12"
             >
               <div className="pointer-events-none absolute -right-28 -top-36 -z-10 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
               <div className="grid grid-cols-1 gap-9 lg:grid-cols-12 lg:gap-12">
@@ -108,7 +108,7 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
                     {service.deliverables.map((item) => (
                       <div
                         key={item}
-                        className="flex min-h-[76px] items-center rounded-xl border border-white/10 bg-[#252B31]/80 px-4 py-4 text-sm font-medium leading-[1.55] text-white/80 transition-colors duration-200 hover:border-white/35 hover:bg-[#0B1220]"
+                        className="flex min-h-[76px] items-center rounded-xl border border-white/10 bg-[#252B31]/80 px-4 py-4 text-sm font-medium leading-[1.55] text-white/80 transition-colors duration-200 hover:border-white/35 hover:bg-[#20262C]"
                       >
                         {item}
                       </div>
@@ -122,7 +122,7 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
       </section>
 
       <section className="bg-[#E8ECEE] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] border border-white/20 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-7 shadow-[0_24px_65px_rgba(0,0,0,.28),inset_0_1px_0_rgba(255,255,255,.18)] text-[#F3F6FB] shadow-[0_35px_90px_rgba(11,18,32,.18)] sm:p-10 lg:flex-row lg:items-center lg:p-14">
+        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] border border-white/20 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-7 shadow-[0_24px_65px_rgba(0,0,0,.28),inset_0_1px_0_rgba(255,255,255,.18)] text-[#F3F6FB] sm:p-10 lg:flex-row lg:items-center lg:p-14">
           <div className="max-w-[650px]">
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#D2D7DC]">Start a conversation</p>
             <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-white">
