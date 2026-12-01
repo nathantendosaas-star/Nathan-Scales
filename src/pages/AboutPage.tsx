@@ -43,13 +43,13 @@ export default function AboutPage({ onOpenForm }: AboutPageProps) {
       <section className="bg-[#0B1220] text-[#F3F6FB]">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:px-16 lg:py-24">
           <div className="lg:col-span-5">
-            <p className="mb-6 text-xs font-bold uppercase tracking-[.16em] text-[#A0BDDB]">The point of view</p>
+            <p className="mb-6 text-xs font-bold uppercase tracking-[.16em] text-[#D2D7DC]">The point of view</p>
             <blockquote className="font-display text-[clamp(2rem,3.7vw,3.6rem)] font-semibold leading-[1.08] tracking-[-.045em] text-white">Design is only useful when it makes the business clearer, faster to trust, and easier to scale.</blockquote>
             <p className="mt-7 max-w-[48ch] text-sm leading-[1.8] text-white/55">Most digital agencies treat websites as isolated visual brochures. We view your web presence as a core commercial asset connected directly to lead acquisition and operational workflows.</p>
           </div>
           <div className="grid grid-cols-1 gap-4 lg:col-span-7">
             {principles.map((item, index) => (
-              <motion.article key={item.title} initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }} whileInView="visible" viewport={{ once: true, amount: .2 }} variants={{ visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : .45, delay: shouldReduceMotion ? 0 : index * .04 } } }} className="rounded-[1.25rem] border border-white/10 bg-[#161F2D] p-6 sm:p-7">
+              <motion.article key={item.title} initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }} whileInView="visible" viewport={{ once: true, amount: .2 }} variants={{ visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : .45, delay: shouldReduceMotion ? 0 : index * .04 } } }} className="rounded-[1.25rem] border border-white/20 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-6 shadow-[0_18px_50px_rgba(0,0,0,.24),inset_0_1px_0_rgba(255,255,255,.16)] sm:p-7">
                 <h2 className="font-display text-xl font-semibold tracking-[-.025em] text-white sm:text-2xl">{item.title}</h2>
                 <p className="mt-4 text-sm leading-[1.8] text-white/60">{item.description}</p>
               </motion.article>
@@ -66,7 +66,7 @@ export default function AboutPage({ onOpenForm }: AboutPageProps) {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {process.map((item, index) => (
-              <motion.article key={item.title} initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} whileInView="visible" viewport={{ once: true, amount: .15 }} variants={{ visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : .45, delay: shouldReduceMotion ? 0 : index * .035 } } }} className="rounded-[1.25rem] border border-[#D3DCE0] bg-[#F4F3EF] p-5 sm:p-6">
+              <motion.article key={item.title} initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} whileInView="visible" viewport={{ once: true, amount: .15 }} variants={{ visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : .45, delay: shouldReduceMotion ? 0 : index * .035 } } }} className="rounded-[1.25rem] border border-white/80 bg-[linear-gradient(145deg,#FFFFFF_0%,#E8EAEC_52%,#D9DDE0_100%)] p-5 shadow-[0_16px_36px_rgba(33,37,41,.08),inset_0_1px_0_rgba(255,255,255,.95)] sm:p-6">
                 <h3 className="font-display text-xl font-semibold tracking-[-.03em] text-[#212529]">{item.title}</h3>
                 <p className="mt-4 text-sm leading-[1.75] text-[#596268]">{item.description}</p>
               </motion.article>
@@ -76,9 +76,9 @@ export default function AboutPage({ onOpenForm }: AboutPageProps) {
       </section>
 
       <section className="bg-[#212529] px-6 py-20 text-[#F3F6FB] sm:px-10 sm:py-24 lg:px-16">
-        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] border border-white/10 bg-[#161F2D] p-7 sm:p-10 lg:flex-row lg:items-center lg:p-14">
+        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] border border-white/20 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-7 shadow-[0_18px_50px_rgba(0,0,0,.24),inset_0_1px_0_rgba(255,255,255,.16)] sm:p-10 lg:flex-row lg:items-center lg:p-14">
           <div className="max-w-[650px]">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#A0BDDB]">Start a conversation</p>
+            <p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#D2D7DC]">Start a conversation</p>
             <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-.045em] text-white">Have something that needs building?</h2>
             <p className="mt-5 text-sm leading-[1.75] text-white/60 sm:text-base">Share your goals and we will discuss scope and execution.</p>
           </div>
