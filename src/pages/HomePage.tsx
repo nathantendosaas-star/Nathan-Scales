@@ -19,42 +19,29 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
   };
 
   return (
-    <div className="bg-[#F4F3EF] pb-24 text-[#212529] sm:pb-28">
-      {/* A quieter hero: one message, one visual, one invitation to scroll */}
-      <section className="relative isolate overflow-hidden bg-[#212529] text-[#F7F7F4]">
-        <div className="mx-auto grid min-h-[calc(88svh-6rem)] max-w-[1440px] grid-cols-1 items-center gap-8 px-6 pb-12 pt-12 sm:px-10 lg:min-h-[690px] lg:grid-cols-12 lg:gap-8 lg:px-16 lg:py-16">
-          <div className="relative z-10 lg:col-span-6">
-            <p className="mb-7 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A0BDDB]">Nathan Scales Marketing · Kampala & beyond</p>
-            <motion.h1 initial="hidden" animate="visible" variants={reveal} className="max-w-[720px] font-display text-[clamp(3.35rem,10vw,7.4rem)] font-extrabold leading-[0.9] tracking-[-0.075em]">
-              Make your<br/>next move<br/><span className="text-[#A0BDDB]">matter.</span>
-            </motion.h1>
-            <p className="mt-7 max-w-[34ch] text-sm leading-[1.75] text-white/65 sm:text-base">Digital experiences and systems for businesses ready to move forward.</p>
-            <div className="mt-12 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-[#A0BDDB]">↓</span>
-              Scroll to explore
-            </div>
+    <div className="bg-[#E9EEF1] pb-24 text-[#212529] sm:pb-28">
+      {/* Atmospheric hero: restrained type over a softly blended colour field */}
+      <section className="ns-hero relative isolate flex min-h-[calc(100svh-6rem)] items-center overflow-hidden text-[#F7F8FA]">
+        <div className="ns-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-6rem)] w-full max-w-[1440px] flex-col justify-center px-6 pb-16 pt-12 sm:px-10 lg:px-16">
+          <p className="mb-8 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C0D8EC]/80">Nathan Scales Marketing</p>
+          <motion.h1 initial="hidden" animate="visible" variants={reveal} className="max-w-[850px] font-display text-[clamp(3.15rem,8.2vw,7rem)] font-semibold leading-[0.98] tracking-[-0.065em]">
+            Make digital<br/><span className="text-[#D2DCE8]">work harder.</span>
+          </motion.h1>
+          <div className="mt-9 flex items-center gap-4">
+            <span className="h-px w-12 bg-[#FB5607]" />
+            <p className="text-sm text-white/70 sm:text-base">Strategy, design and systems that move business forward.</p>
           </div>
-
-          {/* One quiet visual anchor, deliberately simplified for small screens */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.12 }} className="relative mx-auto w-full max-w-[520px] lg:col-span-6 lg:ml-auto">
-            <div className="relative aspect-[1.08/1] overflow-hidden bg-[#30383E]">
-              <div className="absolute inset-0 opacity-70" style={{ background: 'radial-gradient(ellipse at 72% 38%, rgba(160,189,219,.28), transparent 42%)' }} />
-              <div className="absolute -right-[18%] top-[9%] h-[78%] w-[78%] rounded-full border border-[#A0BDDB]/35" />
-              <div className="absolute -right-[7%] top-[20%] h-[58%] w-[58%] rounded-full border border-[#A0BDDB]/25" />
-              <div className="absolute bottom-0 left-0 w-[74%] bg-[#F4F3EF] p-5 text-[#212529] sm:p-7">
-                <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#69747D]">Digital, made useful</p>
-                <p className="mt-4 max-w-[13ch] font-display text-2xl font-bold leading-[1.02] tracking-[-0.055em] sm:text-3xl">Built around the way people move.</p>
-                <div className="mt-6 h-[3px] w-14 bg-[#FB5607]" />
-              </div>
-              <span className="absolute right-5 top-5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/55">Design / Build / Grow</span>
-            </div>
-          </motion.div>
+          <div className="mt-20 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55 sm:mt-24">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-[#D2DCE8]">↓</span>
+            Explore what we do
+          </div>
         </div>
-        <div className="h-[3px] w-full bg-[#FB5607]" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-px w-full bg-white/15" />
       </section>
 
       {/* Positioning: one clear thought, no extra decorative metadata */}
-      <section className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
+      <section className="mx-auto max-w-[1440px] bg-[#DCE7ED] px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.35 }} variants={reveal} className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-10">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#737B80] lg:col-span-3">The bigger picture</p>
           <div className="lg:col-span-9">
@@ -65,8 +52,8 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
       </section>
 
       {/* Capabilities: three spacious editorial chapters, not cards */}
-      <section className="bg-[#E9E7E1]">
-        <div className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
+      <section className="bg-[#E8E3DE]">
+        <div className="mx-auto max-w-[1440px] bg-[#F0E9E3] px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
           <div className="mb-10 flex items-end justify-between gap-5 sm:mb-14">
             <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#737B80]">What we do</p><h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.06em] sm:text-5xl">Built to work together.</h2></div>
             <a href="/services" onClick={(e) => navigateTo('services', e)} className="mb-1 hidden shrink-0 text-sm font-semibold underline decoration-[#FB5607] decoration-2 underline-offset-4 sm:inline">All services ↗</a>
@@ -120,7 +107,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
       </section>
 
       {/* Process: concise and low-noise */}
-      <section className="bg-[#A0BDDB] text-[#212529]">
+      <section className="bg-[#C8D8E4] text-[#212529]">
         <div className="mx-auto grid max-w-[1440px] gap-10 px-6 py-20 sm:px-10 sm:py-24 lg:grid-cols-12 lg:gap-16 lg:px-16">
           <div className="lg:col-span-4"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#3D5264]">How we work</p><h2 className="mt-3 max-w-[12ch] font-display text-3xl font-bold leading-[1.02] tracking-[-0.06em] sm:text-5xl">Thoughtful from start to finish.</h2></div>
           <div className="lg:col-span-8">
@@ -131,7 +118,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
         </div>
       </section>
 
-      <section className="bg-[#212529] px-6 py-20 text-[#F7F7F4] sm:px-10 sm:py-28 lg:px-16">
+      <section className="bg-[#30343B] px-6 py-20 text-[#F7F7F4] sm:px-10 sm:py-28 lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A0BDDB]">A good place to begin</p>
           <h2 className="mt-4 max-w-[15ch] font-display text-4xl font-bold leading-[0.98] tracking-[-0.065em] sm:text-6xl">Have something worth moving forward?</h2>
