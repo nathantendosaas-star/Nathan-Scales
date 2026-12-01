@@ -44,21 +44,21 @@ const filters = [
 
 function ProjectCard({ project, featured = false }: { project: typeof projects[number]; featured?: boolean }) {
   return (
-    <article className={`group relative isolate flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#161F2D] text-[#F3F6FB] shadow-[0_25px_75px_rgba(0,0,0,.18)] transition-colors duration-300 hover:border-[#A0BDDB]/35 ${featured ? 'p-6 sm:p-9 lg:p-12' : 'p-6 sm:p-8'}`}>
-      <div className="pointer-events-none absolute -right-28 -top-36 -z-10 h-96 w-96 rounded-full bg-[#4E82B9]/10 blur-3xl transition-opacity duration-500 group-hover:bg-[#4E82B9]/15" />
+    <article className={`group relative isolate flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] text-[#F3F6FB] shadow-[0_25px_75px_rgba(0,0,0,.30),inset_0_1px_0_rgba(255,255,255,.18),inset_0_-1px_0_rgba(0,0,0,.24)] transition-colors duration-300 hover:border-white/35 ${featured ? 'p-6 sm:p-9 lg:p-12' : 'p-6 sm:p-8'}`}>
+      <div className="pointer-events-none absolute -right-28 -top-36 -z-10 h-96 w-96 rounded-full bg-white/10 blur-3xl transition-opacity duration-500 group-hover:bg-white/15" />
       <div className="relative flex h-full flex-col">
         <div className="mb-5 flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-[#A0BDDB]/25 bg-[#A0BDDB]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#A0BDDB]">{project.categoryLabel}</span>
+          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#D2D7DC]">{project.categoryLabel}</span>
           {featured && <span className="text-[10px] font-semibold uppercase tracking-[.14em] text-white/40">Featured case study</span>}
         </div>
         <h2 className={`max-w-[22ch] font-display font-semibold leading-[1.06] tracking-[-.045em] text-white ${featured ? 'text-[clamp(2rem,3.6vw,3.5rem)]' : 'text-2xl'}`}>{project.title}</h2>
         <p className="mt-5 max-w-[62ch] text-sm leading-[1.8] text-white/60">{project.description}</p>
 
         {featured && (
-          <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#0B1220]/80 p-5 sm:p-7">
+          <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#252B31]/90 p-5 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
               <span className="text-sm font-semibold text-white">Lead Research Engine</span>
-              <span className="rounded-full border border-[#A0BDDB]/25 bg-[#A0BDDB]/10 px-3 py-1 text-[10px] font-semibold text-[#A0BDDB]">Illustrative interface</span>
+              <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold text-[#D2D7DC]">Illustrative interface</span>
             </div>
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {[
@@ -66,7 +66,7 @@ function ProjectCard({ project, featured = false }: { project: typeof projects[n
                 { label: 'Digital ad signal', value: 'Campaign research' },
                 { label: 'Routing target', value: 'CRM workflow' },
               ].map((signal) => (
-                <div key={signal.label} className="rounded-xl border border-white/10 bg-white/[.035] p-4">
+                <div key={signal.label} className="rounded-xl border border-white/10 bg-white/[.08] p-4">
                   <p className="text-[10px] uppercase tracking-[.12em] text-white/40">{signal.label}</p>
                   <p className="mt-3 text-sm font-semibold text-white/85">{signal.value}</p>
                 </div>
@@ -77,10 +77,10 @@ function ProjectCard({ project, featured = false }: { project: typeof projects[n
         )}
 
         <div className="mt-8">
-          <h3 className="mb-4 text-[10px] font-bold uppercase tracking-[.16em] text-[#A0BDDB]">Deliverables</h3>
+          <h3 className="mb-4 text-[10px] font-bold uppercase tracking-[.16em] text-[#D2D7DC]">Deliverables</h3>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {project.deliverables.map((item) => (
-              <div key={item} className="flex min-h-[62px] items-center rounded-xl border border-white/10 bg-[#0B1220]/55 px-4 py-3 text-xs font-medium leading-[1.6] text-white/75">{item}</div>
+              <div key={item} className="flex min-h-[62px] items-center rounded-xl border border-white/10 bg-[#252B31]/75 px-4 py-3 text-xs font-medium leading-[1.6] text-white/75">{item}</div>
             ))}
           </div>
         </div>
@@ -113,10 +113,10 @@ export default function WorkPage({ onOpenForm }: WorkPageProps) {
       <section className="bg-[#0B1220] text-[#F3F6FB]">
         <div className="mx-auto max-w-[1440px] px-6 py-14 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
           <div className="mb-9 flex flex-wrap items-center justify-between gap-5">
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-[#A0BDDB]">Explore the work</p>
+            <p className="text-xs font-bold uppercase tracking-[.16em] text-[#D2D7DC]">Explore the work</p>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
               {filters.map((tab) => (
-                <button key={tab.id} onClick={() => setFilter(tab.id)} aria-pressed={filter === tab.id} className={`min-h-10 rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A0BDDB] ${filter === tab.id ? 'border-[#A0BDDB] bg-[#A0BDDB] text-[#0B1220]' : 'border-white/15 bg-white/[.04] text-white/65 hover:border-white/35 hover:text-white'}`}>
+                <button key={tab.id} onClick={() => setFilter(tab.id)} aria-pressed={filter === tab.id} className={`min-h-10 rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D2D7DC] ${filter === tab.id ? 'border-[#D2D7DC] bg-[#D2D7DC] text-[#252B31]' : 'border-white/15 bg-white/[.04] text-white/65 hover:border-white/35 hover:text-white'}`}>
                   {tab.label}
                 </button>
               ))}
@@ -134,9 +134,9 @@ export default function WorkPage({ onOpenForm }: WorkPageProps) {
       </section>
 
       <section className="bg-[#E8ECEE] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] bg-[#0B1220] p-7 text-[#F3F6FB] shadow-[0_35px_90px_rgba(11,18,32,.18)] sm:p-10 lg:flex-row lg:items-center lg:p-14">
+        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] border border-white/20 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-7 shadow-[0_24px_65px_rgba(0,0,0,.28),inset_0_1px_0_rgba(255,255,255,.18)] text-[#F3F6FB] shadow-[0_35px_90px_rgba(11,18,32,.18)] sm:p-10 lg:flex-row lg:items-center lg:p-14">
           <div className="max-w-[650px]">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#A0BDDB]">Have something in mind?</p>
+            <p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#D2D7DC]">Have something in mind?</p>
             <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-.045em] text-white">Have a similar project in mind?</h2>
             <p className="mt-5 text-sm leading-[1.75] text-white/60 sm:text-base">We turn technical and commercial requirements into high-performing digital assets.</p>
           </div>
