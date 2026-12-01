@@ -4,9 +4,9 @@
 The active homepage iteration lives on `redesign/homepage-editorial` (PR #7). Keep this PR open for visual review. The approved hero composition is locked unless the user explicitly asks to change it.
 
 ## Creative direction
-Use a 60/40 blend:
-- **60% Primero reference:** confident product-led narrative, clear section sequencing, interface demonstrations, interactive capability selector, deliberate dark/light rhythm, restrained motion and navigation polish.
-- **40% existing Nathan Scales direction:** original copy and positioning, conversion-led structure, editorial typography, asymmetric layouts, existing service offer and brand identity.
+Use an 80/20 blend:
+- **80% Primero reference:** closely follow Primero's product-led storytelling, section sequence, immersive interface demonstrations, feature storytelling, dark/light rhythm, navigation behaviour, transitions and interaction patterns. Translate the patterns into original layouts and content.
+- **20% existing Nathan Scales direction:** Nathan Scales identity, approved hero, original copy and positioning, actual service offer and project conversion.
 - **Apple influence:** finishing quality only—precise spacing, typography, subtle glass, crisp edges, soft depth and restrained gloss. Do not imitate Apple's page structure.
 
 ## Brand decisions
@@ -21,6 +21,7 @@ Use a 60/40 blend:
 - Do not change hero copy, color field, typography, sizing or composition in this iteration.
 
 ## Experience principles
+- Remove decorative corner arrows, arrow glyphs, forward-slash motifs and numeric section or card labels. Avoid template-like numbering.
 1. Tell a connected story: offer → capabilities → practical demonstration → how the parts connect → process → project invitation.
 2. Demonstrate services through clear, labelled illustrative interfaces rather than generic decorative graphics.
 3. Interactive elements must change meaningful content and remain keyboard accessible.
