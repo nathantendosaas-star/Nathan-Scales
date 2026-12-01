@@ -1,105 +1,57 @@
+import { motion, useReducedMotion } from 'motion/react';
+
 interface ContactPageProps {
   onOpenForm: () => void;
 }
 
 export default function ContactPage({ onOpenForm }: ContactPageProps) {
-  const email = "nathanscales.marketing@gmail.com";
+  const email = 'nathanscales.marketing@gmail.com';
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="max-w-[1300px] mx-auto px-6 md:px-12 py-12 md:py-20 space-y-12">
-      {/* Header */}
-      <div className="max-w-3xl space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#64748B]">
-          Contact
-        </span>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#0F172A] tracking-tight">
-          Get in Touch
-        </h1>
-        <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-          Have a project in mind, an existing site to upgrade, or custom operational software to build? We'd love to discuss requirements.
-        </p>
-      </div>
+    <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
+      <section className="mx-auto max-w-[1440px] px-6 pb-14 pt-12 sm:px-10 sm:pb-20 sm:pt-16 lg:px-16">
+        <motion.div initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: shouldReduceMotion ? 0 : .55 }} className="max-w-[900px]">
+          <p className="mb-6 text-xs font-bold uppercase tracking-[.18em] text-[#52616C]">Contact</p>
+          <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[.98] tracking-[-.06em] text-[#212529]">Let’s make something <span className="text-[#788B9A]">work harder.</span></h1>
+          <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-[#4A5258] sm:text-lg">Have a project in mind, an existing site to upgrade, or custom operational software to build? We’d love to discuss the requirements.</p>
+        </motion.div>
+      </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch pt-4 border-t border-[#E2E8F0]">
-        {/* Primary Contact Options */}
-        <div className="md:col-span-7 bg-white border border-[#E2E8F0] rounded-2xl p-7 md:p-10 shadow-sm space-y-6 flex flex-col justify-between">
-          <div className="space-y-3">
-            <span className="text-xs font-semibold px-2.5 py-1 bg-[#F1F5F9] text-[#475569] rounded uppercase tracking-wider">
-              Primary Intake Form
-            </span>
-            <h2 className="font-display text-2xl font-bold text-[#0F172A]">
-              Start a Project Intake
-            </h2>
-            <p className="text-sm text-[#475569] leading-relaxed">
-              Fill out our structured client discovery form to share your goals, timeline, and scope parameters. We will review your details and respond within 24 hours.
-            </p>
-          </div>
+      <section className="bg-[#0B1220] px-6 py-14 text-[#F3F6FB] sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+        <div className="mx-auto grid max-w-[1312px] grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+          <motion.article initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} whileInView="visible" viewport={{ once: true, amount: .15 }} variants={{ visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : .5 } } }} className="relative isolate flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#161F2D] p-7 shadow-[0_25px_75px_rgba(0,0,0,.18)] sm:p-10 lg:col-span-7 lg:p-12">
+            <div className="pointer-events-none absolute -right-28 -top-36 -z-10 h-96 w-96 rounded-full bg-[#4E82B9]/10 blur-3xl" />
+            <div>
+              <p className="mb-5 text-xs font-bold uppercase tracking-[.16em] text-[#A0BDDB]">Project enquiries</p>
+              <h2 className="max-w-[15ch] font-display text-[clamp(2rem,3.5vw,3.4rem)] font-semibold leading-[1.05] tracking-[-.045em] text-white">Tell us what you’re looking to build.</h2>
+              <p className="mt-6 max-w-[54ch] text-sm leading-[1.8] text-white/60">Fill out our structured client discovery form to share your goals, timeline, and scope. We’ll review your details and respond within 24 hours.</p>
+            </div>
+            <div className="mt-10">
+              <button onClick={onOpenForm} className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#FB5607] px-7 py-3.5 text-sm font-bold text-[#212529] transition-colors hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start a project</button>
+            </div>
+          </motion.article>
 
-          <div className="pt-2">
-            <button
-              onClick={onOpenForm}
-              className="w-full sm:w-auto px-7 py-3.5 bg-[#0F172A] text-white font-medium text-xs uppercase tracking-wider rounded-md hover:bg-[#1E293B] transition-colors cursor-pointer text-center"
-            >
-              Start a Project
-            </button>
-          </div>
+          <motion.article initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} whileInView="visible" viewport={{ once: true, amount: .15 }} variants={{ visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : .5, delay: shouldReduceMotion ? 0 : .06 } } }} className="flex flex-col justify-between rounded-[1.5rem] border border-white/10 bg-[#161F2D] p-7 sm:p-10 lg:col-span-5 lg:p-10">
+            <div>
+              <p className="mb-5 text-xs font-bold uppercase tracking-[.16em] text-[#A0BDDB]">Direct communication</p>
+              <h2 className="font-display text-2xl font-semibold tracking-[-.035em] text-white">Prefer to reach out directly?</h2>
+              <p className="mt-4 text-sm leading-[1.8] text-white/60">Contact us by email or connect with Nathan Scales Marketing on Instagram.</p>
+              <a href={`mailto:${email}`} aria-label={`Send an email to ${email}`} className="mt-7 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0B1220]/65 px-4 py-3 text-sm font-medium text-white/85 transition-colors hover:border-[#A0BDDB]/40 hover:bg-[#0B1220]">
+                <span className="truncate">{email}</span><span className="shrink-0 text-xs font-semibold text-[#A0BDDB]">Email</span>
+              </a>
+              <a href="https://www.instagram.com/nathanscalesmarketing/" target="_blank" rel="noreferrer" aria-label="Visit Nathan Scales Marketing on Instagram" className="mt-3 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0B1220]/65 px-4 py-3 transition-colors hover:border-[#A0BDDB]/40 hover:bg-[#0B1220]">
+                <span><span className="block text-sm font-semibold text-white">Instagram</span><span className="mt-1 block text-xs text-white/45">@nathanscalesmarketing</span></span><span className="text-xs font-semibold text-[#A0BDDB]">Visit profile</span>
+              </a>
+            </div>
+            <div className="mt-9 border-t border-white/10 pt-6">
+              <p className="text-xs font-bold uppercase tracking-[.14em] text-[#A0BDDB]">Availability</p>
+              <p className="mt-3 text-sm text-white/75">Monday – Friday, 9:00 AM – 6:00 PM</p>
+              <p className="mt-2 text-xs text-white/45">Direct email response within 24 hours.</p>
+            </div>
+          </motion.article>
         </div>
-
-        {/* Direct Email Contact */}
-        <div className="md:col-span-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-7 md:p-10 space-y-6 flex flex-col justify-between">
-          <div className="space-y-3">
-            <span className="text-xs font-semibold px-2.5 py-1 bg-[#E2E8F0] text-[#334155] rounded uppercase tracking-wider">
-              Direct Communication
-            </span>
-            <h2 className="font-display text-xl font-bold text-[#0F172A]">
-              Send an Email
-            </h2>
-            <p className="text-xs text-[#475569] leading-relaxed">
-              Prefer traditional email? Contact us directly anytime regarding project scope or technical inquiries.
-            </p>
-
-            <a
-              href={`mailto:${email}`}
-              className="p-3.5 bg-white border border-[#E2E8F0] rounded-md flex items-center justify-between gap-2 hover:border-[#94A3B8] hover:shadow-sm transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A]"
-              aria-label={`Send an email to ${email}`}
-            >
-              <span className="text-xs font-mono font-medium text-[#0F172A] truncate">
-                {email}
-              </span>
-              <span className="text-xs font-semibold text-[#0F172A] whitespace-nowrap">
-                Email
-              </span>
-            </a>
-            <a
-              href="https://www.instagram.com/nathanscalesmarketing/"
-              target="_blank"
-              rel="noreferrer"
-              className="group flex items-center justify-between gap-4 p-4 bg-white border border-[#E2E8F0] rounded-xl hover:border-[#CBD5E1] hover:shadow-sm transition-all duration-200"
-              aria-label="Visit Nathan Scales Marketing on Instagram"
-            >
-              <span className="flex items-center gap-3 min-w-0">
-                <span className="w-10 h-10 rounded-lg bg-[#F1F5F9] text-[#0F172A] flex items-center justify-center shrink-0">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-                  </svg>
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-xs font-semibold text-[#0F172A]">Instagram</span>
-                  <span className="block text-xs text-[#64748B] truncate">@nathanscalesmarketing</span>
-                </span>
-              </span>
-            </a>
-          </div>
-
-          <div className="pt-4 border-t border-[#E2E8F0] text-xs text-[#64748B] space-y-1">
-            <p className="font-semibold text-[#0F172A]">Availability</p>
-            <p>Monday – Friday, 9:00 AM – 6:00 PM</p>
-            <p>Direct Email Response within 24 Hours</p>
-          </div>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
