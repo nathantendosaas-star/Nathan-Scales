@@ -25,11 +25,11 @@ Use an 80/20 blend:
 1. Tell a connected story: offer → capabilities → practical demonstration → how the parts connect → process → project invitation.
 2. Demonstrate services through clear, labelled illustrative interfaces rather than generic decorative graphics.
 3. Interactive elements must change meaningful content and remain keyboard accessible.
-4. Use alternating light and dark sections to create narrative rhythm, not repetitive cards.
+4. Use Primero-inspired immersive dark storytelling, crisp light product panels and alternating contrast to create narrative rhythm.
 5. Use scroll reveals and small transitions to clarify sequence; respect reduced-motion preferences.
 6. Keep mobile layouts fast, legible and usable on low-bandwidth devices.
 7. Keep the primary CTA clear and repeat it at meaningful decision points.
-8. Keep the existing brand palette and do not copy Primero's exact brand assets, copy or proprietary interface artwork.
+8. Use Primero-inspired dark surfaces, blue-tinted light, interface-led storytelling and transitions while retaining the Nathan Scales logo, approved hero, orange CTA accent and original copy. Do not copy Primero's exact brand assets, copy or proprietary interface artwork.
 
 ## Content integrity
 - Mark interface previews as illustrative concepts, not live client systems.
