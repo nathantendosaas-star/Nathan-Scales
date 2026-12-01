@@ -37,10 +37,10 @@ export default function ContactPage({ onOpenForm }: ContactPageProps) {
               <p className="mb-5 text-xs font-bold uppercase tracking-[.16em] text-[#D2D7DC]">Direct communication</p>
               <h2 className="font-display text-2xl font-semibold tracking-[-.035em] text-white">Prefer to reach out directly?</h2>
               <p className="mt-4 text-sm leading-[1.8] text-white/60">Contact us by email or connect with Nathan Scales Marketing on Instagram.</p>
-              <a href={`mailto:${email}`} aria-label={`Send an email to ${email}`} className="mt-7 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#252B31]/80 px-4 py-3 text-sm font-medium text-white/85 transition-colors hover:border-white/40 hover:bg-[#0B1220]">
+              <a href={`mailto:${email}`} aria-label={`Send an email to ${email}`} className="mt-7 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#252B31]/80 px-4 py-3 text-sm font-medium text-white/85 transition-colors hover:border-white/40 hover:bg-[#20262C]">
                 <span className="truncate">{email}</span><span className="shrink-0 text-xs font-semibold text-[#D2D7DC]">Email</span>
               </a>
-              <a href="https://www.instagram.com/nathanscalesmarketing/" target="_blank" rel="noreferrer" aria-label="Visit Nathan Scales Marketing on Instagram" className="mt-3 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#252B31]/80 px-4 py-3 transition-colors hover:border-white/40 hover:bg-[#0B1220]">
+              <a href="https://www.instagram.com/nathanscalesmarketing/" target="_blank" rel="noreferrer" aria-label="Visit Nathan Scales Marketing on Instagram" className="mt-3 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#252B31]/80 px-4 py-3 transition-colors hover:border-white/40 hover:bg-[#20262C]">
                 <span><span className="block text-sm font-semibold text-white">Instagram</span><span className="mt-1 block text-xs text-white/45">@nathanscalesmarketing</span></span><span className="text-xs font-semibold text-[#D2D7DC]">Visit profile</span>
               </a>
             </div>
