@@ -85,6 +85,15 @@ export default function AboutPage({ onOpenForm }: AboutPageProps) {
           <button onClick={onOpenForm} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-[#FB5607] px-7 py-3.5 text-sm font-bold text-[#212529] transition-colors hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start a project</button>
         </div>
       </section>
+
+      <div className="bg-[#212529] px-6 pb-10 text-center sm:px-10 lg:px-16">
+        <a
+          href="https://nathanscales.vercel.app/who-is-nathan-tendo"
+          className="text-sm font-medium text-white/65 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          Who Is Nathan Tendo?
+        </a>
+      </div>
     </div>
   );
 }
