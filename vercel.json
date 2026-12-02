@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/who-is-nathan-tendo",
+      "destination": "/who-is-nathan-tendo.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
