@@ -57,11 +57,13 @@ export default async function handler(req: any, res: any) {
   const since = sinceDate.toISOString().slice(0, 10);
 
   try {
-    const [daily, pages, referrers, sources] = await Promise.all([
+    const [daily, pages, referrers, sources, mediums, campaigns] = await Promise.all([
       aggregate(token, teamId, projectId, since, until, 'day'),
       aggregate(token, teamId, projectId, since, until, 'requestPath'),
       aggregate(token, teamId, projectId, since, until, 'referrerHostname'),
       aggregate(token, teamId, projectId, since, until, 'utmSource').catch(() => null),
+      aggregate(token, teamId, projectId, since, until, 'utmMedium').catch(() => null),
+      aggregate(token, teamId, projectId, since, until, 'utmCampaign').catch(() => null),
     ]);
     const dailyVisitors = daily
       .map((row) => ({ date: String(row.timestamp || ''), visitors: count(row.visitors) }))
@@ -75,7 +77,9 @@ export default async function handler(req: any, res: any) {
       pages: topRows(pages, 'requestPath'),
       referrers: topRows(referrers, 'referrerHostname'),
       utmSources: sources ? topRows(sources, 'utmSource') : [],
-      utmAvailable: sources !== null,
+      utmMediums: mediums ? topRows(mediums, 'utmMedium') : [],
+      utmCampaigns: campaigns ? topRows(campaigns, 'utmCampaign') : [],
+      utmAvailable: sources !== null && mediums !== null && campaigns !== null,
       visitorMetric: 'Vercel daily unique visitors (privacy-preserving visitor hashes; not raw IP addresses)',
     });
   } catch (error) {
