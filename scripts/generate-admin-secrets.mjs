@@ -1,4 +1,4 @@
-import { randomBytes, scryptSync } from 'node:crypto';
+import { pbkdf2Sync, randomBytes } from 'node:crypto';
 import { stdin, stdout } from 'node:process';
 
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -10,6 +10,10 @@ function base32(buffer) {
     output += alphabet[parseInt(bits.slice(index, index + 5).padEnd(5, '0'), 2)];
   }
   return output;
+}
+
+function base64Url(buffer) {
+  return buffer.toString('base64url');
 }
 
 function hiddenPrompt(question) {
@@ -42,8 +46,9 @@ if (password.length < 12 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) |
   process.exit(1);
 }
 
+const iterations = 310000;
 const salt = randomBytes(16);
-const hash = scryptSync(password, salt, 64);
+const hash = pbkdf2Sync(password, salt, iterations, 64, 'sha256');
 const totpSecret = base32(randomBytes(20));
 const sessionSecret = randomBytes(48).toString('base64url');
 const issuer = 'Nathan Scales Marketing';
@@ -52,7 +57,7 @@ const otpauth = 'otpauth://totp/' + encodeURIComponent(issuer + ':' + account)
   + '?secret=' + totpSecret + '&issuer=' + encodeURIComponent(issuer) + '&algorithm=SHA1&digits=6&period=30';
 
 console.log('\nAdd these as Vercel Production environment variables (and Preview only if you need preview testing):\n');
-console.log('ADMIN_PASSWORD_HASH=scrypt$' + salt.toString('hex') + '$' + hash.toString('hex'));
+console.log('ADMIN_PASSWORD_HASH=pbkdf2$' + iterations + '$' + base64Url(salt) + '$' + base64Url(hash));
 console.log('ADMIN_TOTP_SECRET=' + totpSecret);
 console.log('ADMIN_SESSION_SECRET=' + sessionSecret);
 console.log('\nAdd the authenticator account by entering this secret manually in Google Authenticator:');
