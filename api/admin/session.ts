@@ -1,4 +1,4 @@
-import { hasAdminSession } from '../_lib/admin-auth';
+import { hasAdminSession } from '../_lib/admin-auth.ts';
 
 export default function handler(req: any, res: any) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
