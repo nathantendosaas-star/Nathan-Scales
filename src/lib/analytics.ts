@@ -60,7 +60,8 @@ export function setAnalyticsConsent(accepted: boolean): void {
 }
 
 export function trackAnalyticsEvent(eventName: string, params: AnalyticsParams = {}): void {
-  if (typeof window !== 'undefined' && window.gtag && getAnalyticsConsent() === 'granted') {
-    window.gtag('event', eventName, params);
+  if (typeof window !== 'undefined' && getAnalyticsConsent() === 'granted') {
+    initializeGoogleAnalytics();
+    window.gtag?.('event', eventName, params);
   }
 }
