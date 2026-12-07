@@ -1,5 +1,7 @@
 import { hasAdminSession } from '../_lib/admin-auth.ts';
 
+export const config = { runtime: 'edge' };
+
 const API_BASE = 'https://api.vercel.com/v1/query/web-analytics/visits/aggregate';
 
 async function aggregate(token: string, teamId: string, projectId: string, since: string, until: string, dimension: string) {
@@ -36,20 +38,20 @@ function topRows(rows: Record<string, unknown>[], key: string) {
     .slice(0, 12);
 }
 
-export default async function handler(req: any, res: any) {
-  res.setHeader('Cache-Control', 'private, no-store, max-age=0');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed.' });
-  if (!hasAdminSession(req)) return res.status(401).json({ error: 'Authentication required.' });
+export default async function handler(request: Request): Promise<Response> {
+  const headers = { 'Cache-Control': 'private, no-store, max-age=0', 'X-Content-Type-Options': 'nosniff' };
+  if (request.method !== 'GET') return Response.json({ error: 'Method not allowed.' }, { status: 405, headers });
+  if (!await hasAdminSession(request)) return Response.json({ error: 'Authentication required.' }, { status: 401, headers });
 
   const token = process.env.VERCEL_ACCESS_TOKEN || '';
   const teamId = process.env.VERCEL_TEAM_ID || '';
   const projectId = process.env.VERCEL_PROJECT_ID || '';
   if (!token || !teamId || !projectId) {
-    return res.status(503).json({ error: 'Add VERCEL_ACCESS_TOKEN, VERCEL_TEAM_ID and VERCEL_PROJECT_ID to the Vercel project environment.' });
+    return Response.json({ error: 'Add VERCEL_ACCESS_TOKEN, VERCEL_TEAM_ID and VERCEL_PROJECT_ID to the Vercel project environment.' }, { status: 503, headers });
   }
 
-  const requestedRange = String(req.query?.range || '30');
+  const url = new URL(request.url);
+  const requestedRange = url.searchParams.get('range') || '30';
   const days = ['7', '30', '90'].includes(requestedRange) ? Number(requestedRange) : 30;
   const untilDate = new Date();
   const sinceDate = new Date(untilDate.getTime() - (days - 1) * 24 * 60 * 60 * 1000);
@@ -69,7 +71,7 @@ export default async function handler(req: any, res: any) {
       .map((row) => ({ date: String(row.timestamp || ''), visitors: count(row.visitors) }))
       .sort((a, b) => a.date.localeCompare(b.date));
 
-    return res.status(200).json({
+    return Response.json({
       range: days,
       since,
       until,
@@ -81,10 +83,10 @@ export default async function handler(req: any, res: any) {
       utmCampaigns: campaigns ? topRows(campaigns, 'utmCampaign') : [],
       utmAvailable: sources !== null && mediums !== null && campaigns !== null,
       visitorMetric: 'Vercel daily unique visitors (privacy-preserving visitor hashes; not raw IP addresses)',
-    });
+    }, { headers });
   } catch (error) {
-    return res.status(502).json({
+    return Response.json({
       error: error instanceof Error ? error.message : 'Unable to load Vercel Web Analytics.',
-    });
+    }, { status: 502, headers });
   }
 }
