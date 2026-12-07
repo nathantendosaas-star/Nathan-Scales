@@ -1,4 +1,4 @@
-import { hasAdminSession } from '../_lib/admin-auth';
+import { hasAdminSession } from '../_lib/admin-auth.ts';
 
 const API_BASE = 'https://api.vercel.com/v1/query/web-analytics/visits/aggregate';
 
