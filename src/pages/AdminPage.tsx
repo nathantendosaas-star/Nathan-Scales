@@ -10,6 +10,8 @@ type AnalyticsData = {
   pages: Row[];
   referrers: Row[];
   utmSources: Row[];
+  utmMediums: Row[];
+  utmCampaigns: Row[];
   utmAvailable: boolean;
   visitorMetric: string;
 };
@@ -218,6 +220,15 @@ export default function AdminPage() {
               <Panel title="UTM source attribution" icon={<ArrowUpRight size={15} />}>
                 <Ranking rows={data.utmSources} empty={data.utmAvailable ? 'No UTM-tagged traffic recorded for this period.' : 'UTM breakdown is unavailable on the current Vercel Analytics entitlement or API response.'} />
                 {!data.utmAvailable && <p className="mt-4 text-[11px] leading-5 text-amber-200/70">Vercel documents UTM panels for Web Analytics Plus and Enterprise. Tagged traffic can still appear in the standard Vercel dashboard only when the plan supports it.</p>}
+              </Panel>
+            </div>
+
+            <div className="mt-5 grid gap-5 lg:grid-cols-2">
+              <Panel title="UTM medium" icon={<ArrowUpRight size={15} />}>
+                <Ranking rows={data.utmMediums} empty={data.utmAvailable ? 'No UTM medium data recorded.' : 'UTM dimensions are unavailable on the current analytics entitlement.'} />
+              </Panel>
+              <Panel title="UTM campaign" icon={<ArrowUpRight size={15} />}>
+                <Ranking rows={data.utmCampaigns} empty={data.utmAvailable ? 'No UTM campaign data recorded.' : 'UTM dimensions are unavailable on the current analytics entitlement.'} />
               </Panel>
             </div>
 
