@@ -25,7 +25,6 @@ export default function Footer({ setActiveTab, onOpenForm }: FooterProps) {
             <p className="mt-5 max-w-[42ch] text-sm leading-[1.8] text-white/55">Websites, digital growth and business systems built to move your business forward.</p>
             <button onClick={onOpenForm} className="mt-8 inline-flex min-h-12 items-center rounded-md bg-[#FB5607] px-6 py-3 text-sm font-bold text-[#111923] transition-colors hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start a project</button>
           </div>
-
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5 lg:col-start-8 lg:pt-2">
             <div>
               <p className="mb-5 text-[10px] font-semibold uppercase tracking-[.16em] text-[#A0BDDB]">Explore</p>
@@ -40,6 +39,7 @@ export default function Footer({ setActiveTab, onOpenForm }: FooterProps) {
               <nav className="flex flex-col items-start gap-4 text-sm text-white/65">
                 <a href="/about" onClick={(e) => handleNavClick('about', e)} className="transition-colors hover:text-white">About</a>
                 <a href="/contact" onClick={(e) => handleNavClick('contact', e)} className="transition-colors hover:text-white">Contact</a>
+                <a href="/privacy" onClick={(e) => handleNavClick('privacy', e)} className="transition-colors hover:text-white">Privacy policy</a>
               </nav>
             </div>
             <div className="col-span-2 sm:col-span-1">
