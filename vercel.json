@@ -5,7 +5,19 @@
       "destination": "/who-is-nathan-tendo.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/services",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
       "destination": "/index.html"
     }
   ]
