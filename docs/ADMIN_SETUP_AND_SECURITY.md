@@ -12,11 +12,11 @@ Run the setup helper from a trusted local checkout:
 
     node scripts/generate-admin-secrets.mjs
 
-The helper prompts for a password without echoing it. It enforces at least 12 characters, uppercase and lowercase letters, a number, and a special character. It generates a scrypt password hash, a random TOTP secret, and a random session-signing secret.
+The helper prompts for a password without echoing it. It enforces at least 12 characters, uppercase and lowercase letters, a number, and a special character. It generates a PBKDF2 password hash, a random TOTP secret, and a random session-signing secret.
 
 Add the generated values to the Vercel project's Production environment (and Preview only if you deliberately want to test the protected panel in previews):
 
-- ADMIN_PASSWORD_HASH — generated scrypt hash; never use or store the plain password in Vercel.
+- ADMIN_PASSWORD_HASH — generated PBKDF2 hash; never use or store the plain password in Vercel.
 - ADMIN_TOTP_SECRET — add this secret to Google Authenticator as a time-based one-time password account.
 - ADMIN_SESSION_SECRET — random signing secret; keep it private.
 - VERCEL_ACCESS_TOKEN — Vercel token with read access to Web Analytics for this project.
@@ -36,7 +36,7 @@ The current Google Form is embedded as a fixed iframe URL. The website's analyti
 ## Security controls implemented
 
 - Password plus TOTP verification on the server.
-- Scrypt password verification; no plaintext password stored in code.
+- PBKDF2 password verification; no plaintext password stored in code.
 - HMAC-signed, four-hour session cookie with HttpOnly, Secure, and SameSite=Strict.
 - Same-origin checks for login and logout requests.
 - Authenticated analytics endpoint; no Vercel token exposed to the browser.
