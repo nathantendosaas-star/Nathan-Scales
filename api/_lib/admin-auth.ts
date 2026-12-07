@@ -1,13 +1,27 @@
-import { createHmac, scryptSync, timingSafeEqual } from 'node:crypto';
-
 const COOKIE_NAME = 'nsm_admin_session';
 const SESSION_SECONDS = 4 * 60 * 60;
+const encoder = new TextEncoder();
 
-type RequestLike = { headers: Record<string, string | string[] | undefined> };
+type RequestLike = { headers: Headers };
 
-function getHeader(req: RequestLike, name: string): string {
-  const value = req.headers[name.toLowerCase()];
-  return Array.isArray(value) ? value[0] || '' : value || '';
+function base64UrlEncode(bytes: Uint8Array): string {
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+function base64UrlDecode(value: string): Uint8Array {
+  const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
+  const binary = atob(padded);
+  return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+}
+
+function safeEqual(left: Uint8Array, right: Uint8Array): boolean {
+  if (left.length !== right.length) return false;
+  let difference = 0;
+  for (let index = 0; index < left.length; index += 1) difference |= left[index] ^ right[index];
+  return difference === 0;
 }
 
 function getSecret(name: string, minimumLength = 32): string {
@@ -16,11 +30,7 @@ function getSecret(name: string, minimumLength = 32): string {
   return value;
 }
 
-function safeEqual(left: Buffer, right: Buffer): boolean {
-  return left.length === right.length && timingSafeEqual(left, right);
-}
-
-function decodeBase32(input: string): Buffer {
+function decodeBase32(input: string): Uint8Array {
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
   const clean = input.toUpperCase().replace(/=+$/g, '').replace(/[^A-Z2-7]/g, '');
   let bits = '';
@@ -30,86 +40,103 @@ function decodeBase32(input: string): Buffer {
     bits += value.toString(2).padStart(5, '0');
   }
   const bytes: number[] = [];
-  for (let i = 0; i + 8 <= bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8), 2));
-  return Buffer.from(bytes);
+  for (let index = 0; index + 8 <= bits.length; index += 8) bytes.push(parseInt(bits.slice(index, index + 8), 2));
+  return Uint8Array.from(bytes);
 }
 
-function verifyTotp(secret: string, token: string): boolean {
+async function verifyTotp(secret: string, token: string): Promise<boolean> {
   if (!/^\d{6}$/.test(token)) return false;
-  const key = decodeBase32(secret);
-  const now = Math.floor(Date.now() / 1000 / 30);
+  const key = await crypto.subtle.importKey('raw', decodeBase32(secret), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+  const current = Math.floor(Date.now() / 1000 / 30);
   for (let offset = -1; offset <= 1; offset += 1) {
-    const message = Buffer.alloc(8);
-    message.writeBigUInt64BE(BigInt(now + offset));
-    const digest = createHmac('sha1', key).update(message).digest();
-    const index = digest[digest.length - 1] & 0x0f;
-    const binary = ((digest[index] & 0x7f) << 24)
-      | ((digest[index + 1] & 0xff) << 16)
-      | ((digest[index + 2] & 0xff) << 8)
-      | (digest[index + 3] & 0xff);
+    const message = new Uint8Array(8);
+    new DataView(message.buffer).setBigUint64(0, BigInt(current + offset), false);
+    const digest = new Uint8Array(await crypto.subtle.sign('HMAC', key, message));
+    const position = digest[digest.length - 1] & 0x0f;
+    const binary = ((digest[position] & 0x7f) << 24)
+      | ((digest[position + 1] & 0xff) << 16)
+      | ((digest[position + 2] & 0xff) << 8)
+      | (digest[position + 3] & 0xff);
     const expected = String(binary % 1_000_000).padStart(6, '0');
-    if (safeEqual(Buffer.from(expected), Buffer.from(token))) return true;
+    if (safeEqual(encoder.encode(expected), encoder.encode(token))) return true;
   }
   return false;
 }
 
-export function verifyAdminCredentials(password: string, code: string): boolean {
+async function verifyPassword(password: string): Promise<boolean> {
   const parts = (process.env.ADMIN_PASSWORD_HASH || '').split('$');
-  if (parts.length !== 3 || parts[0] !== 'scrypt') throw new Error('ADMIN_PASSWORD_HASH is not configured.');
-  const salt = Buffer.from(parts[1], 'hex');
-  const expected = Buffer.from(parts[2], 'hex');
+  if (parts.length !== 4 || parts[0] !== 'pbkdf2') throw new Error('ADMIN_PASSWORD_HASH is not configured.');
+  const iterations = Number(parts[1]);
+  if (!Number.isInteger(iterations) || iterations < 200000 || iterations > 1000000) throw new Error('ADMIN_PASSWORD_HASH has an invalid work factor.');
+  const salt = base64UrlDecode(parts[2]);
+  const expected = base64UrlDecode(parts[3]);
   if (salt.length < 16 || expected.length < 32) throw new Error('ADMIN_PASSWORD_HASH is invalid.');
-  const actual = scryptSync(password, salt, expected.length);
-  const passwordValid = safeEqual(actual, expected);
+  const material = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const derived = new Uint8Array(await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+    material,
+    expected.length * 8,
+  ));
+  return safeEqual(derived, expected);
+}
+
+export async function verifyAdminCredentials(password: string, code: string): Promise<boolean> {
+  const passwordValid = await verifyPassword(password);
   const totpSecret = process.env.ADMIN_TOTP_SECRET || '';
   if (!totpSecret) throw new Error('ADMIN_TOTP_SECRET is not configured.');
-  const codeValid = verifyTotp(totpSecret, code);
+  const codeValid = await verifyTotp(totpSecret, code);
   return passwordValid && codeValid;
 }
 
-export function assertSameOrigin(req: RequestLike): boolean {
-  const origin = getHeader(req, 'origin');
-  const host = getHeader(req, 'x-forwarded-host') || getHeader(req, 'host');
-  if (!origin || !host) return false;
+export function assertSameOrigin(request: Request): boolean {
+  const origin = request.headers.get('origin');
+  if (!origin) return false;
   try {
-    return new URL(origin).host.toLowerCase() === host.toLowerCase();
+    return new URL(origin).origin === new URL(request.url).origin;
   } catch {
     return false;
   }
 }
 
-function sign(value: string): string {
-  return createHmac('sha256', getSecret('ADMIN_SESSION_SECRET')).update(value).digest('base64url');
+async function sign(value: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(getSecret('ADMIN_SESSION_SECRET')),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  return base64UrlEncode(new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(value))));
 }
 
-export function createAdminSession(): string {
-  const payload = Buffer.from(JSON.stringify({
+export async function createAdminSession(): Promise<string> {
+  const payload = base64UrlEncode(encoder.encode(JSON.stringify({
     role: 'admin',
     exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS,
-  })).toString('base64url');
-  return payload + '.' + sign(payload);
+  })));
+  return payload + '.' + await sign(payload);
 }
 
-export function hasAdminSession(req: RequestLike): boolean {
-  const cookie = getHeader(req, 'cookie');
+export async function hasAdminSession(request: RequestLike): Promise<boolean> {
+  const cookie = request.headers.get('cookie') || '';
   const entry = cookie.split(';').map((part) => part.trim()).find((part) => part.startsWith(COOKIE_NAME + '='));
   if (!entry) return false;
   const token = entry.slice(COOKIE_NAME.length + 1);
   const [payload, signature] = token.split('.');
   if (!payload || !signature) return false;
   try {
-    if (!safeEqual(Buffer.from(sign(payload)), Buffer.from(signature))) return false;
-    const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as { role?: string; exp?: number };
+    if (!safeEqual(encoder.encode(await sign(payload)), encoder.encode(signature))) return false;
+    const data = JSON.parse(new TextDecoder().decode(base64UrlDecode(payload))) as { role?: string; exp?: number };
     return data.role === 'admin' && typeof data.exp === 'number' && data.exp > Math.floor(Date.now() / 1000);
   } catch {
     return false;
   }
 }
 
-export function setAdminCookie(res: { setHeader: (name: string, value: string) => void }, token: string): void {
-  res.setHeader('Set-Cookie', COOKIE_NAME + '=' + token + '; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=' + SESSION_SECONDS);
+export function adminCookie(token: string): string {
+  return COOKIE_NAME + '=' + token + '; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=' + SESSION_SECONDS;
 }
 
-export function clearAdminCookie(res: { setHeader: (name: string, value: string) => void }): void {
-  res.setHeader('Set-Cookie', COOKIE_NAME + '=; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=0');
+export function clearedAdminCookie(): string {
+  return COOKIE_NAME + '=; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=0';
 }
