@@ -51,3 +51,29 @@ function installDailyRetentionTrigger() {
     .atHour(3)
     .create();
 }
+
+
+/**
+ * Add a required privacy acknowledgement to the form.
+ * Safe to run more than once: it checks for an existing item with the same title.
+ * The privacy policy URL is shown in the help text so respondents can open it.
+ */
+function addRequiredPrivacyAcknowledgement() {
+  const form = FormApp.getActiveForm();
+  if (!form) throw new Error('This script must be bound to the Nathan Scales Google Form.');
+
+  const title = 'Privacy acknowledgement';
+  const existing = form.getItems(FormApp.ItemType.CHECKBOX)
+    .some((item) => item.asCheckboxItem().getTitle() === title);
+
+  if (existing) {
+    console.log('Privacy acknowledgement already exists; no duplicate was added.');
+    return;
+  }
+
+  form.addCheckboxItem()
+    .setTitle(title)
+    .setHelpText('Please read our Privacy Policy before submitting: https://nathanscales.vercel.app/privacy. Enquiry information is normally retained for 12 months from submission, subject to applicable legal requirements.')
+    .setChoiceValues(['I have read and understood the Nathan Scales Marketing Privacy Policy.'])
+    .setRequired(true);
+}
