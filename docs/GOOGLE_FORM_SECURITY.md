@@ -12,7 +12,7 @@ The Nathan Scales public enquiry form is embedded from Google Forms. The public 
 6. Enable 2-Step Verification on the Google account that owns the form and Sheet.
 7. Add a required checkbox acknowledgement with a link to https://nathanscales.vercel.app/privacy. Suggested text:
 
-   “I have read the Nathan Scales Marketing Privacy Policy and understand that the information I submit will be used to assess and respond to my project enquiry, and that enquiry information is normally retained for up to 12 months after the last meaningful communication, subject to applicable legal or contractual requirements.”
+   “I have read the Nathan Scales Marketing Privacy Policy and understand that the information I submit will be used to assess and respond to my project enquiry, and that enquiry information is normally retained for for 12 months from submission, subject to applicable legal or contractual requirements.”
 
 ## One-year automatic deletion
 
