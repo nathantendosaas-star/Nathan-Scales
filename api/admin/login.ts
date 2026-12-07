@@ -1,26 +1,36 @@
-import { assertSameOrigin, createAdminSession, setAdminCookie, verifyAdminCredentials } from '../_lib/admin-auth.ts';
+import { adminCookie, assertSameOrigin, createAdminSession, verifyAdminCredentials } from '../_lib/admin-auth.ts';
 
-export default async function handler(req: any, res: any) {
-  res.setHeader('Cache-Control', 'no-store, max-age=0');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
-  if (!assertSameOrigin(req)) return res.status(403).json({ error: 'Request origin rejected.' });
+export const config = { runtime: 'edge' };
 
-  const password = typeof req.body?.password === 'string' ? req.body.password : '';
-  const code = typeof req.body?.code === 'string' ? req.body.code.trim() : '';
+export default async function handler(request: Request): Promise<Response> {
+  const headers = { 'Cache-Control': 'no-store, max-age=0', 'X-Content-Type-Options': 'nosniff' };
+  if (request.method !== 'POST') return Response.json({ error: 'Method not allowed.' }, { status: 405, headers });
+  if (!assertSameOrigin(request)) return Response.json({ error: 'Request origin rejected.' }, { status: 403, headers });
+
+  let body: { password?: unknown; code?: unknown };
+  try {
+    body = await request.json() as { password?: unknown; code?: unknown };
+  } catch {
+    return Response.json({ error: 'Invalid request body.' }, { status: 400, headers });
+  }
+  const password = typeof body.password === 'string' ? body.password : '';
+  const code = typeof body.code === 'string' ? body.code.trim() : '';
   if (!password || password.length > 256 || !/^\d{6}$/.test(code)) {
-    return res.status(400).json({ error: 'Enter your password and current six-digit authenticator code.' });
+    return Response.json({ error: 'Enter your password and current six-digit authenticator code.' }, { status: 400, headers });
   }
 
   try {
-    if (!verifyAdminCredentials(password, code)) {
-      return res.status(401).json({ error: 'The credentials were not accepted.' });
+    if (!await verifyAdminCredentials(password, code)) {
+      return Response.json({ error: 'The credentials were not accepted.' }, { status: 401, headers });
     }
-    setAdminCookie(res, createAdminSession());
-    return res.status(200).json({ authenticated: true });
-  } catch (error) {
-    return res.status(503).json({
-      error: error instanceof Error ? error.message : 'Admin authentication is not configured.',
+    const token = await createAdminSession();
+    return new Response(JSON.stringify({ authenticated: true }), {
+      status: 200,
+      headers: { ...headers, 'Content-Type': 'application/json', 'Set-Cookie': adminCookie(token) },
     });
+  } catch (error) {
+    return Response.json({
+      error: error instanceof Error ? error.message : 'Admin authentication is not configured.',
+    }, { status: 503, headers });
   }
 }
