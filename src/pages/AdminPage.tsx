@@ -219,7 +219,7 @@ export default function AdminPage() {
               </Panel>
               <Panel title="UTM source attribution" icon={<ArrowUpRight size={15} />}>
                 <Ranking rows={data.utmSources} empty={data.utmAvailable ? 'No UTM-tagged traffic recorded for this period.' : 'UTM breakdown is unavailable on the current Vercel Analytics entitlement or API response.'} />
-                {!data.utmAvailable && <p className="mt-4 text-[11px] leading-5 text-amber-200/70">Vercel documents UTM panels for Web Analytics Plus and Enterprise. Tagged traffic can still appear in the standard Vercel dashboard only when the plan supports it.</p>}
+                {!data.utmAvailable && <p className="mt-4 text-[11px] leading-5 text-amber-200/70">Your Vercel team is currently on Hobby. UTM breakdowns require Web Analytics Plus on an eligible paid plan, so these panels will remain unavailable until that entitlement is enabled.</p>}
               </Panel>
             </div>
 
