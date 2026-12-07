@@ -1,72 +1,98 @@
-# Private admin dashboard: setup and security notes
+# Private admin, analytics and security setup
 
-## Private route
+## Admin route
 
-The admin interface is served at /studio-console-6f2b9d81.
+The private dashboard is available at:
 
-This non-obvious path is only a discovery barrier. It is not an authentication control. The dashboard requires both the password and a current TOTP code from Google Authenticator. The sitemap is intentionally unchanged and does not list this route.
+    /studio-console-admin-jinja
 
-## Required Vercel environment variables
+The route is not linked from public navigation or included in the sitemap. It returns \`X-Robots-Tag: noindex, nofollow, noarchive, nosnippet\` and the page also sets a matching robots meta tag. Admin API responses carry the same noindex policy and no-store caching headers.
 
-Run the setup helper from a trusted local checkout:
+The route name is a convenience, not a secret. Authentication and firewall controls are the security boundary. The previous \`/studio-console-6f2b9d81\` route is removed from Vercel rewrites so it falls through to the site's 404.
 
-    node scripts/generate-admin-secrets.mjs
+## Set up credentials from a phone
 
-The helper prompts for a password without echoing it. It enforces at least 12 characters, uppercase and lowercase letters, a number, and a special character. It generates a PBKDF2 password hash, a random TOTP secret, and a random session-signing secret.
+Open:
 
-Add the generated values to the Vercel project's Production environment (and Preview only if you deliberately want to test the protected panel in previews):
+    /admin-password-setup.html
 
-- ADMIN_PASSWORD_HASH — generated PBKDF2 hash; never use or store the plain password in Vercel.
-- ADMIN_TOTP_SECRET — add this secret to Google Authenticator as a time-based one-time password account.
-- ADMIN_SESSION_SECRET — random signing secret; keep it private.
-- VERCEL_ACCESS_TOKEN — Vercel token with read access to Web Analytics for this project.
-- VERCEL_TEAM_ID — team_mzhOyxAVhDVWkfY1O644C4Jl.
-- VERCEL_PROJECT_ID — prj_J5EHI25vZy2vy5skjcDYU0s37NOx.
+This standalone page uses the browser's Web Crypto API to generate:
+- \`ADMIN_PASSWORD_HASH\` — PBKDF2-HMAC-SHA-256, 310,000 iterations, random 16-byte salt, 32-byte derived key.
+- \`ADMIN_TOTP_SECRET\` — random 160-bit Base32 key for Google Authenticator.
+- \`ADMIN_SESSION_SECRET\` — random 256-bit base64url signing secret.
 
-Do not paste any generated secret into GitHub, source code, chat, or a public issue. Use Vercel's Environment Variables interface. Redeploy after adding or changing environment variables.
+The password is processed locally in the browser and is not sent to the site. The page does not load GA4, external scripts, fonts, images or other remote resources.
 
-## Analytics behaviour and limits
+In Vercel → project \`nathan.scales\` → Settings → Environment Variables, add the three generated values and the Vercel API token below to the **Production** environment:
+- \`ADMIN_PASSWORD_HASH\`
+- \`ADMIN_TOTP_SECRET\`
+- \`ADMIN_SESSION_SECRET\`
+- \`VERCEL_ACCESS_TOKEN\`
 
-The dashboard queries the Vercel Web Analytics API from server-side Vercel Functions. The Vercel token never reaches the browser. It displays daily unique visitor counts, top pages, referrer hosts, and UTM source, medium and campaign breakdowns.
+Create the Vercel token at https://vercel.com/account/tokens, scoped to the Nathan Scales workspace and with the shortest useful expiry. The token is used only by the server-side analytics endpoint. Never paste any of these secrets into GitHub or ChatGPT. After adding them, redeploy Production.
 
-Vercel's visitor metric is a privacy-preserving daily identifier derived from an incoming request. It is not a list of raw IP addresses and it resets daily. The dashboard intentionally does not collect, display or persist raw IP addresses. UTM dimensions require Vercel Web Analytics Plus or Enterprise. This project's Vercel team is currently on the Hobby plan, so expect the UTM panels to remain unavailable unless the team moves to an eligible paid plan and enables Web Analytics Plus. Existing GA4 is left in place and no Google Cloud project is required for this Vercel-backed dashboard.
+The team and project IDs are supplied as non-secret defaults in the analytics API, so they do not need separate environment variables.
 
-The current Google Form is embedded as a fixed iframe URL. The website's analytics can attribute visits to UTM campaigns where Vercel makes those dimensions available, but the form does not currently forward UTM values into individual form responses. To connect a specific enquiry to its campaign, add campaign/source/medium fields to the Google Form and configure prefilled URL parameters using that form's actual entry IDs.
+## Authentication and session protections
 
-## Security controls implemented
-
-- Password plus TOTP verification on the server.
-- PBKDF2 password verification; no plaintext password stored in code.
-- HMAC-signed, four-hour session cookie with HttpOnly, Secure, and SameSite=Strict.
-- Same-origin checks for login and logout requests.
-- Authenticated analytics endpoint; no Vercel token exposed to the browser.
+- Password plus six-digit Google Authenticator TOTP.
+- Minimum password length 12 with uppercase, lowercase, number and special character.
+- PBKDF2 password hash; no plaintext password stored by the application.
+- HMAC-SHA-256 signed four-hour session.
+- HttpOnly, Secure and SameSite=Strict session cookie.
+- Same-origin checks for login and logout.
+- Authenticated analytics endpoint; the Vercel token stays server-side.
 - No-store response headers on authentication and analytics APIs.
-- Security headers for MIME sniffing, framing, referrer leakage, browser permissions and HTTPS.
-- Admin route excluded from the dashboard's own analytics aggregates and marked noindex.
 
-## Required before production use
+## Vercel Firewall
 
-1. Add Vercel WAF rate limiting for POST /api/admin/login (for example, a small per-IP request budget with a challenge or deny action). The repository has no durable shared rate-limit store, and serverless in-memory throttling would not be reliable. The project's active Vercel Firewall configuration was inspected and currently has no custom rules. Do not treat the obscure URL as protection against brute force.
-2. Add the environment variables above, then verify password and authenticator login on the production deployment.
-3. Review the Google Form's sharing settings and restrict response access to the authorised account(s).
-4. Add a required privacy acknowledgement/consent question to the Google Form itself. The notice on the website is not a substitute for an in-form confirmation.
-5. Configure the Google Form response destination (and any linked Sheet/export) to follow the retention schedule published in the privacy policy. Deletion is not automated by this code.
-6. Confirm the stated 24-month enquiry and up-to-7-year client-record retention periods match actual business practice and any applicable legal/accounting obligations. Update the policy if the real schedule differs. Uganda's Data Protection and Privacy Act, 2019, section 18, requires retention only as long as necessary and deletion or de-identification at the end of the period.
-7. Add a cookie/analytics consent flow if required for the processing you undertake; GA4 may use cookies and is currently loaded independently of any consent choice.
-8. Complete the Google Form notice with which fields are mandatory, the consequences of not providing them, and the full responsible-person/business address required for the notice.
-7. Verify the correct business/legal address and data-controller details before treating the policy as final legal advice.
+The project's active WAF now has one custom rate-limit rule for \`POST /api/admin/login\`:
+- Counting key: source IP
+- Fixed window: 60 seconds
+- Limit: 5 requests
+- Mitigation: deny (HTTP 429/rate-limit response)
 
-## Static review findings (not a penetration test)
+Vercel documents WAF rate limiting as available on all plans, including Hobby. Hobby allows one rate-limit rule per project; this project uses that rule for the admin login endpoint. The rule is live and does not require a redeployment.
 
-- High — login endpoint has no distributed rate limiter yet. Configure Vercel WAF rate limiting before exposing the route. TOTP and password both help, but rate limiting is still necessary.
-- High — Google Form response access and retention are outside this repository. A person with access to the Google account or response Sheet may access submitted client details. Review account MFA, sharing, recovery methods, linked Sheet permissions and retention.
-- Medium — UTM attribution is not currently attached to individual Google Form responses. The embedded form URL is static; the campaign can be visible in aggregate analytics but is not carried into a specific lead response.
-- Medium — analytics plan entitlement may limit UTM reporting. Vercel documents UTM breakdowns for Web Analytics Plus and Enterprise. Confirm the project's entitlement; the admin page gracefully reports unavailable UTM data.
-- Medium — Firebase client configuration is committed in firebase-applet-config.json. A Firebase web API key is normally a public client identifier, not a server secret. However, the repository contains no Firebase security rules or usage evidence. Confirm API-key restrictions, authorised domains, Firestore/Realtime Database rules and Storage rules in the Firebase console. Do not rely on the key being hidden.
-- Medium — GA4 and Vercel Analytics both collect website usage information. The privacy policy now describes both, but there is no cookie/consent interface that gates GA4. Review the lawful basis and implement consent controls where required.
-- Medium — the privacy page currently identifies Kampala, Uganda and an email address, but a full responsible-person/business address and final mandatory-field notice for the Google Form still need to be confirmed.
-- Low — the LinkedIn profile URL in the standalone Nathan Tendo profile page still contains a YOUR-LINKEDIN placeholder. This is a content/SEO defect, not an access-control vulnerability.
+## Analytics
 
-This repository currently contains no website code that sends Google Form responses to an AI service. If a separate external workflow later processes enquiry data using automated or AI services, update the privacy notice before routing personal data there.
+The dashboard uses Vercel Web Analytics for daily unique visitors, top pages and referrers. The metric is privacy-preserving daily unique visitors, not a raw IP address list. The dashboard intentionally does not collect, display or store raw IP addresses.
 
-This review is a source/configuration inspection of the repository and available Vercel project settings. It is not a live penetration test, a review of the Google account or Google Form permissions, or a legal opinion.
+UTM breakdowns require Web Analytics Plus / Enterprise. The team is on Hobby and will not be upgraded; the UTM panels therefore remain unavailable. GA4 remains installed as an optional, consent-gated client-side analytics source, but it is not connected to the admin dashboard's server-side data API.
+
+The site loads GA4 only after the visitor accepts optional analytics in the consent banner. Rejecting optional analytics prevents the Google tag from loading. Visitors can reopen Cookie settings and change their choice. Vercel Web Analytics remains active because it is designed to operate without cookies.
+
+## Google Form security and one-year retention
+
+The public form is intentionally available to prospective clients. The public embed URL currently loads successfully. This repository cannot manage the form owner's Google sharing settings because the Google Drive connector is not available to this workspace.
+
+The form owner must:
+1. Keep the form public for client submissions if you do not want clients forced to sign in, but restrict form-editor access to the owner's Google account and explicitly authorised collaborators only.
+2. In Google Forms settings, turn off public response summaries/results, and disable response editing unless it is needed.
+3. Open the linked response spreadsheet in Google Drive and restrict it to the owner and authorised staff. Do not enable “Anyone with the link” access or public publishing.
+4. Enable 2-Step Verification and strong account recovery on the Google account that owns the form and response spreadsheet.
+5. Add a required acknowledgement checkbox to the form that links to \`/privacy\` and states that the person has read the privacy notice and understands the stated use and one-year retention of enquiry information.
+6. Install \`scripts/google-form-retention.gs\` in the form-bound Apps Script project (Google Forms editor → Extensions → Apps Script). Run \`installDailyRetentionTrigger()\` once and approve the requested Forms/Sheets permissions. The daily trigger deletes Form responses older than 365 days and matching timestamped rows from the linked response spreadsheet. Verify the first run and trigger in Apps Script before relying on it.
+7. Keep a documented process for handling access, correction and deletion requests.
+
+The form script is provided but has not been installed or run; it requires the form owner's Google authorisation. The linked spreadsheet's actual sharing permissions have not been inspected.
+
+## Privacy policy
+
+The website policy now lists GAVA Road, Kampala, Uganda as the business address and sets a standard 12-month retention period from the last meaningful communication (or project closure for an active engagement), subject to longer retention only where necessary for legal, tax, accounting, contractual or dispute obligations.
+
+This reflects section 18 of Uganda's Data Protection and Privacy Act, 2019: personal data should not be kept longer than necessary, and must be destroyed, deleted or de-identified at the end of the applicable retention period. The Act also requires deletion to prevent reconstruction in intelligible form.
+
+## Firebase review
+
+The repository contained a standalone \`firebase-applet-config.json\`, but no Firebase SDK import, database call, authentication integration, Firestore/Realtime Database rule file or Firebase Storage usage was found in the website source. The unused config file has been removed. The site uses GA4 for Google analytics; it does not use Firebase as a database or file store.
+
+## Remaining checks
+
+- Add the four Production environment variables and redeploy.
+- Complete one successful production login with password and Google Authenticator.
+- Add the required acknowledgement and verify Google Form/Sheet sharing permissions.
+- Install and verify the one-year retention trigger.
+- Confirm the exact legal business/controller identity and whether any additional registered address or data-controller registration details should appear in the policy.
+
+This is a repository and available Vercel configuration review, not a live penetration test or legal opinion.
