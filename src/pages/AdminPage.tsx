@@ -1,0 +1,245 @@
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { Activity, ArrowUpRight, BarChart3, Globe2, LogOut, LockKeyhole, RefreshCw, ShieldCheck, Users } from 'lucide-react';
+
+type Row = { label: string; visitors: number };
+type AnalyticsData = {
+  range: number;
+  since: string;
+  until: string;
+  dailyVisitors: { date: string; visitors: number }[];
+  pages: Row[];
+  referrers: Row[];
+  utmSources: Row[];
+  utmAvailable: boolean;
+  visitorMetric: string;
+};
+
+function Panel({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section className="rounded-2xl border border-white/10 bg-[#17212c] p-5 shadow-[0_18px_45px_rgba(0,0,0,.18)] sm:p-6">
+      <div className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-[#A0BDDB]">{icon}<span>{title}</span></div>
+      {children}
+    </section>
+  );
+}
+
+function Ranking({ rows, empty }: { rows: Row[]; empty: string }) {
+  if (!rows.length) return <p className="py-4 text-sm text-white/45">{empty}</p>;
+  const max = Math.max(...rows.map((row) => row.visitors), 1);
+  return (
+    <div className="space-y-4">
+      {rows.map((row) => (
+        <div key={row.label}>
+          <div className="mb-2 flex items-center justify-between gap-4 text-sm">
+            <span className="min-w-0 truncate text-white/80">{row.label}</span>
+            <span className="shrink-0 font-semibold tabular-nums text-white">{row.visitors.toLocaleString()}</span>
+          </div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div className="h-full rounded-full bg-[#FB5607]" style={{ width: ((row.visitors / max) * 100) + '%' }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function AdminPage() {
+  const [authenticated, setAuthenticated] = useState<boolean | null>(null);
+  const [password, setPassword] = useState('');
+  const [code, setCode] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [range, setRange] = useState(30);
+  const [data, setData] = useState<AnalyticsData | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [updatedAt, setUpdatedAt] = useState('');
+
+  const loadAnalytics = useCallback(async (days: number) => {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await fetch('/api/admin/analytics?range=' + days, { credentials: 'same-origin' });
+      const payload = await response.json();
+      if (response.status === 401) {
+        setAuthenticated(false);
+        setData(null);
+        return;
+      }
+      if (!response.ok) throw new Error(payload.error || 'Analytics could not be loaded.');
+      setData(payload as AnalyticsData);
+      setUpdatedAt(new Date().toLocaleTimeString());
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Analytics could not be loaded.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    document.title = 'Private dashboard | Nathan Scales Marketing';
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex, nofollow');
+    fetch('/api/admin/session', { credentials: 'same-origin' })
+      .then((response) => response.json())
+      .then((payload) => {
+        setAuthenticated(Boolean(payload.authenticated));
+        if (payload.authenticated) void loadAnalytics(30);
+      })
+      .catch(() => setAuthenticated(false));
+  }, [loadAnalytics]);
+
+  const totalDailyVisitors = useMemo(
+    () => data?.dailyVisitors.reduce((sum, item) => sum + item.visitors, 0) || 0,
+    [data],
+  );
+  const peak = useMemo(
+    () => Math.max(1, ...(data?.dailyVisitors.map((item) => item.visitors) || [1])),
+    [data],
+  );
+
+  async function handleLogin(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      const response = await fetch('/api/admin/login', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password, code }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'Sign-in failed.');
+      setAuthenticated(true);
+      setPassword('');
+      setCode('');
+      await loadAnalytics(range);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Sign-in failed.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleLogout() {
+    await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+    setAuthenticated(false);
+    setData(null);
+  }
+
+  if (authenticated === null) {
+    return <div className="grid min-h-screen place-items-center bg-[#101820] text-white"><RefreshCw className="animate-spin text-[#A0BDDB]" /></div>;
+  }
+
+  if (!authenticated) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-[#101820] px-5 py-12 text-white">
+        <div className="w-full max-w-md">
+          <a href="/" className="text-xs font-bold uppercase tracking-[.18em] text-white/50">Nathan Scales Marketing</a>
+          <div className="mt-10 rounded-3xl border border-white/10 bg-[#17212c] p-7 shadow-2xl sm:p-9">
+            <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-xl bg-[#A0BDDB]/10 text-[#A0BDDB]"><LockKeyhole size={22} /></div>
+            <p className="text-xs font-bold uppercase tracking-[.16em] text-[#A0BDDB]">Restricted access</p>
+            <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight">Private dashboard</h1>
+            <p className="mt-3 text-sm leading-6 text-white/55">Sign in with your admin password and current Google Authenticator code.</p>
+            <form onSubmit={handleLogin} className="mt-8 space-y-5">
+              <label className="block text-xs font-semibold text-white/70">Admin password
+                <input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-[#0f1821] px-4 text-sm text-white outline-none focus:border-[#A0BDDB]" />
+              </label>
+              <label className="block text-xs font-semibold text-white/70">6-digit authenticator code
+                <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-[#0f1821] px-4 text-sm tracking-[.35em] text-white outline-none focus:border-[#A0BDDB]" />
+              </label>
+              {error && <p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/10 p-3 text-xs leading-5 text-red-200">{error}</p>}
+              <button disabled={busy} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FB5607] text-sm font-bold text-[#101820] transition hover:bg-[#ff7130] disabled:opacity-60">
+                {busy ? 'Verifying…' : 'Unlock dashboard'} <ArrowUpRight size={16} />
+              </button>
+            </form>
+            <p className="mt-6 text-center text-[11px] leading-5 text-white/35">Two-factor verification · Session expires automatically after four hours</p>
+          </div>
+          <a href="/" className="mt-6 block text-center text-xs text-white/40 hover:text-white">Return to website</a>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="min-h-screen bg-[#101820] px-4 py-7 text-white sm:px-7 lg:px-10">
+      <div className="mx-auto max-w-[1440px]">
+        <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-7">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#A0BDDB]">Nathan Scales Marketing</p>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Traffic overview</h1>
+            <p className="mt-2 text-sm text-white/45">Private analytics · Vercel Web Analytics</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <select value={range} onChange={(event) => { const next = Number(event.target.value); setRange(next); void loadAnalytics(next); }} className="h-10 rounded-lg border border-white/10 bg-[#17212c] px-3 text-xs text-white">
+              <option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option>
+            </select>
+            <button onClick={() => void loadAnalytics(range)} disabled={loading} aria-label="Refresh analytics" className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-[#17212c] text-white/70 hover:text-white disabled:opacity-50"><RefreshCw size={15} className={loading ? 'animate-spin' : ''} /></button>
+            <button onClick={handleLogout} className="flex h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-xs font-semibold text-white/65 hover:text-white"><LogOut size={15} /> Sign out</button>
+          </div>
+        </header>
+
+        {error && <div role="alert" className="mt-6 rounded-xl border border-amber-400/20 bg-amber-400/10 p-4 text-sm text-amber-100">{error}</div>}
+
+        {data ? (
+          <>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <section className="rounded-2xl border border-white/10 bg-[#17212c] p-6">
+                <div className="flex items-center justify-between text-xs font-semibold text-white/45"><span>Daily unique visitors</span><Users size={17} className="text-[#A0BDDB]" /></div>
+                <p className="mt-5 text-4xl font-semibold tabular-nums">{totalDailyVisitors.toLocaleString()}</p>
+                <p className="mt-2 text-xs text-white/35">Sum of daily unique visitors across {data.range} days</p>
+              </section>
+              <section className="rounded-2xl border border-white/10 bg-[#17212c] p-6">
+                <div className="flex items-center justify-between text-xs font-semibold text-white/45"><span>Top landing page</span><BarChart3 size={17} className="text-[#A0BDDB]" /></div>
+                <p className="mt-5 truncate text-2xl font-semibold">{data.pages[0]?.label || 'No data yet'}</p>
+                <p className="mt-2 text-xs text-white/35">{data.pages[0]?.visitors.toLocaleString() || '0'} unique visitors</p>
+              </section>
+              <section className="rounded-2xl border border-white/10 bg-[#17212c] p-6">
+                <div className="flex items-center justify-between text-xs font-semibold text-white/45"><span>Top acquisition source</span><Globe2 size={17} className="text-[#A0BDDB]" /></div>
+                <p className="mt-5 truncate text-2xl font-semibold">{data.utmSources[0]?.label || 'Not available'}</p>
+                <p className="mt-2 text-xs text-white/35">{data.utmSources[0]?.visitors.toLocaleString() || '0'} unique visitors</p>
+              </section>
+            </div>
+
+            <div className="mt-5 grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+              <Panel title="Unique visitors per day" icon={<Activity size={15} />}>
+                {data.dailyVisitors.length ? (
+                  <div className="flex h-52 items-end gap-1.5 border-b border-white/10 pb-2 sm:gap-2">
+                    {data.dailyVisitors.map((item, index) => (
+                      <div key={item.date} className="group relative flex h-full min-w-0 flex-1 flex-col justify-end">
+                        <div className="mb-1 hidden text-center text-[9px] text-white/55 group-hover:block">{item.visitors}</div>
+                        <div title={new Date(item.date).toLocaleDateString() + ': ' + item.visitors + ' visitors'} className="w-full rounded-t-sm bg-[#A0BDDB]/80 transition-colors hover:bg-[#FB5607]" style={{ height: Math.max(3, (item.visitors / peak) * 85) + '%' }} />
+                        {(index === 0 || index === data.dailyVisitors.length - 1 || index % Math.max(1, Math.floor(data.dailyVisitors.length / 6)) === 0) && <span className="mt-2 truncate text-center text-[9px] text-white/35">{new Date(item.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>}
+                      </div>
+                    ))}
+                  </div>
+                ) : <p className="py-8 text-sm text-white/40">No visitor data for this period.</p>}
+                <p className="mt-4 text-[11px] text-white/35">Each bar counts distinct daily visitors, not page loads.</p>
+              </Panel>
+              <Panel title="UTM source attribution" icon={<ArrowUpRight size={15} />}>
+                <Ranking rows={data.utmSources} empty={data.utmAvailable ? 'No UTM-tagged traffic recorded for this period.' : 'UTM breakdown is unavailable on the current Vercel Analytics entitlement or API response.'} />
+                {!data.utmAvailable && <p className="mt-4 text-[11px] leading-5 text-amber-200/70">Vercel documents UTM panels for Web Analytics Plus and Enterprise. Tagged traffic can still appear in the standard Vercel dashboard only when the plan supports it.</p>}
+              </Panel>
+            </div>
+
+            <div className="mt-5 grid gap-5 lg:grid-cols-2">
+              <Panel title="Pages attracting visitors" icon={<BarChart3 size={15} />}>
+                <Ranking rows={data.pages} empty="No page data recorded yet." />
+              </Panel>
+              <Panel title="Where visitors came from" icon={<Globe2 size={15} />}>
+                <Ranking rows={data.referrers} empty="No referrer data recorded yet. Direct visits may not include a referrer." />
+              </Panel>
+            </div>
+            <div className="mt-5 flex flex-wrap items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/[.03] p-4 text-[11px] leading-5 text-white/40">
+              <span><ShieldCheck size={14} className="mr-2 inline text-[#A0BDDB]" />{data.visitorMetric}. This dashboard does not expose or store visitors' raw IP addresses.</span>
+              <span>{updatedAt ? 'Updated ' + updatedAt : ''} · {data.since} to {data.until}</span>
+            </div>
+          </>
+        ) : (
+          <div className="mt-8 rounded-2xl border border-white/10 bg-[#17212c] p-8 text-sm text-white/55">
+            {loading ? 'Loading analytics…' : 'No analytics data loaded. Check the Vercel API token and project permissions.'}
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
