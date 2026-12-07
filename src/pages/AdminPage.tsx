@@ -79,7 +79,9 @@ export default function AdminPage() {
 
   useEffect(() => {
     document.title = 'Private dashboard | Nathan Scales Marketing';
-    document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex, nofollow');
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!robots) { robots = document.createElement('meta'); robots.setAttribute('name', 'robots'); document.head.appendChild(robots); }
+    robots.setAttribute('content', 'noindex, nofollow, noarchive, nosnippet');
     fetch('/api/admin/session', { credentials: 'same-origin' })
       .then((response) => response.json())
       .then((payload) => {
@@ -142,6 +144,7 @@ export default function AdminPage() {
             <p className="text-xs font-bold uppercase tracking-[.16em] text-[#A0BDDB]">Restricted access</p>
             <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight">Private dashboard</h1>
             <p className="mt-3 text-sm leading-6 text-white/55">Sign in with your admin password and current Google Authenticator code.</p>
+            <a href="/admin-password-setup.html" className="mt-3 inline-block text-xs font-semibold text-[#A0BDDB] underline underline-offset-4">First-time setup · Generate credentials on this device</a>
             <form onSubmit={handleLogin} className="mt-8 space-y-5">
               <label className="block text-xs font-semibold text-white/70">Admin password
                 <input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-[#0f1821] px-4 text-sm text-white outline-none focus:border-[#A0BDDB]" />

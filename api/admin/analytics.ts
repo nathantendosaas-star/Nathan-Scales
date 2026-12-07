@@ -20,7 +20,7 @@ const API_BASE = 'https://api.vercel.com/v1/query/web-analytics/visits/aggregate
 async function aggregate(token: string, teamId: string, projectId: string, since: string, until: string, dimension: string) {
   const params = new URLSearchParams({
     teamId, projectId, since, until, by: dimension, limit: '100',
-    filter: "requestPath ne '/studio-console-6f2b9d81'",
+    filter: "requestPath ne '/studio-console-admin-jinja'",
   });
   const response = await fetch(API_BASE + '?' + params.toString(), { headers: { Authorization: 'Bearer ' + token, Accept: 'application/json' } });
   if (!response.ok) {
@@ -45,8 +45,8 @@ export default async function handler(req: any, res: any) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed.' });
   if (!hasSession(req)) return res.status(401).json({ error: 'Authentication required.' });
   const token = process.env.VERCEL_ACCESS_TOKEN || '';
-  const teamId = process.env.VERCEL_TEAM_ID || '';
-  const projectId = process.env.VERCEL_PROJECT_ID || '';
+  const teamId = process.env.VERCEL_TEAM_ID || 'team_mzhOyxAVhDVWkfY1O644C4Jl';
+  const projectId = process.env.VERCEL_PROJECT_ID || 'prj_J5EHI25vZy2vy5skjcDYU0s37NOx';
   if (!token || !teamId || !projectId) {
     return res.status(503).json({ error: 'Add VERCEL_ACCESS_TOKEN, VERCEL_TEAM_ID and VERCEL_PROJECT_ID to the Vercel project environment.' });
   }

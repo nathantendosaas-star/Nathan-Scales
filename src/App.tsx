@@ -13,16 +13,10 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPage from './pages/PrivacyPage';
 import AdminPage from './pages/AdminPage';
+import AnalyticsConsent from './components/AnalyticsConsent';
+import { trackAnalyticsEvent } from './lib/analytics';
 
-type AnalyticsParams = Record<string, string | number | boolean>;
-const ADMIN_PATH = '/studio-console-6f2b9d81';
-
-function trackAnalyticsEvent(eventName: string, params: AnalyticsParams = {}) {
-  const gtag = (window as Window & {
-    gtag?: (command: 'event', eventName: string, params?: AnalyticsParams) => void;
-  }).gtag;
-  if (typeof gtag === 'function') gtag('event', eventName, params);
-}
+const ADMIN_PATH = '/studio-console-admin-jinja';
 
 const validTabs = ['services', 'work', 'about', 'contact', 'home', 'privacy'];
 
@@ -140,7 +134,7 @@ export default function App() {
     }
   };
 
-  if (activeTab === 'admin') return <><AdminPage /><Analytics /></>;
+  if (activeTab === 'admin') return <AdminPage />;
 
   return (
     <div className="min-h-screen bg-[#FBFBF9] text-[#0F172A] font-sans selection:bg-[#0F172A] selection:text-white antialiased flex flex-col justify-between">
@@ -163,6 +157,7 @@ export default function App() {
       </div>
       {!isFormOpen && <FloatingCTA activeTab={activeTab} onNavigate={handleContextNavigation} onOpenForm={handleOpenForm} />}
       <ProjectModal isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
+      <AnalyticsConsent />
       <Analytics />
     </div>
   );
