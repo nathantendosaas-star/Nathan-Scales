@@ -1,9 +1,10 @@
-import { assertSameOrigin, clearAdminCookie } from '../_lib/admin-auth.ts';
+import { assertSameOrigin, clearedAdminCookie } from '../_lib/admin-auth.ts';
 
-export default function handler(req: any, res: any) {
-  res.setHeader('Cache-Control', 'no-store, max-age=0');
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
-  if (!assertSameOrigin(req)) return res.status(403).json({ error: 'Request origin rejected.' });
-  clearAdminCookie(res);
-  return res.status(200).json({ authenticated: false });
+export const config = { runtime: 'edge' };
+
+export default function handler(request: Request): Response {
+  const headers = { 'Cache-Control': 'no-store, max-age=0', 'Set-Cookie': clearedAdminCookie() };
+  if (request.method !== 'POST') return Response.json({ error: 'Method not allowed.' }, { status: 405, headers });
+  if (!assertSameOrigin(request)) return Response.json({ error: 'Request origin rejected.' }, { status: 403, headers });
+  return Response.json({ authenticated: false }, { headers });
 }
