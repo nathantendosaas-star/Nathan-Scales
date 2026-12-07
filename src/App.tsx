@@ -11,23 +11,25 @@ import ServicesPage from './pages/ServicesPage';
 import WorkPage from './pages/WorkPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import PrivacyPage from './pages/PrivacyPage';
+import AdminPage from './pages/AdminPage';
 
 type AnalyticsParams = Record<string, string | number | boolean>;
+const ADMIN_PATH = '/studio-console-6f2b9d81';
 
 function trackAnalyticsEvent(eventName: string, params: AnalyticsParams = {}) {
   const gtag = (window as Window & {
     gtag?: (command: 'event', eventName: string, params?: AnalyticsParams) => void;
   }).gtag;
-
-  if (typeof gtag === 'function') {
-    gtag('event', eventName, params);
-  }
+  if (typeof gtag === 'function') gtag('event', eventName, params);
 }
 
-const validTabs = ['services', 'work', 'about', 'contact', 'home'];
+const validTabs = ['services', 'work', 'about', 'contact', 'home', 'privacy'];
 
 function getTabFromPath() {
-  const path = window.location.pathname.replace(/^\/+/, '').toLowerCase();
+  const pathname = window.location.pathname.toLowerCase();
+  if (pathname === ADMIN_PATH) return 'admin';
+  const path = pathname.replace(/^\/+/, '');
   return validTabs.includes(path) ? path : 'home';
 }
 
@@ -38,7 +40,6 @@ export default function App() {
 
   useEffect(() => {
     if (shouldReduceMotion) return;
-
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -47,13 +48,11 @@ export default function App() {
       wheelMultiplier: 1,
       touchMultiplier: 2,
     });
-
     let frameId = 0;
     function raf(time: number) {
       lenis.raf(time);
       frameId = requestAnimationFrame(raf);
     }
-
     frameId = requestAnimationFrame(raf);
     return () => {
       cancelAnimationFrame(frameId);
@@ -63,13 +62,12 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => setActiveTab(getTabFromPath());
-
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Track every client-side route change as a GA4 page view.
   useEffect(() => {
+    if (activeTab === 'admin') return;
     trackAnalyticsEvent('page_view', {
       page_title: document.title,
       page_location: window.location.href,
@@ -77,21 +75,16 @@ export default function App() {
     });
   }, [activeTab]);
 
-  // Track high-value outbound contact actions without sending email addresses
-  // or full destination URLs to Google Analytics.
   useEffect(() => {
     const handleTrackedLinkClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
-
       const link = target.closest('a');
       if (!link) return;
-
       if (link.protocol === 'mailto:') {
         trackAnalyticsEvent('email_click', { link_type: 'email' });
         return;
       }
-
       const hostname = link.hostname.toLowerCase();
       const platform = hostname.includes('instagram.com')
         ? 'instagram'
@@ -100,22 +93,16 @@ export default function App() {
           : hostname === 'wa.me' || hostname.includes('whatsapp.com')
             ? 'whatsapp'
             : null;
-
-      if (platform) {
-        trackAnalyticsEvent('social_link_click', { platform });
-      }
+      if (platform) trackAnalyticsEvent('social_link_click', { platform });
     };
-
     document.addEventListener('click', handleTrackedLinkClick);
     return () => document.removeEventListener('click', handleTrackedLinkClick);
   }, []);
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
-    const targetPath = `/${tab}`;
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', targetPath);
-    }
+    const targetPath = '/' + tab;
+    if (window.location.pathname !== targetPath) window.history.pushState({}, '', targetPath);
   };
 
   const handleContextNavigation = (tab: string) => {
@@ -124,9 +111,7 @@ export default function App() {
   };
 
   const handleOpenForm = () => {
-    trackAnalyticsEvent('contact_modal_open', {
-      page_path: window.location.pathname,
-    });
+    trackAnalyticsEvent('contact_modal_open', { page_path: window.location.pathname });
     setIsFormOpen(true);
   };
 
@@ -145,28 +130,21 @@ export default function App() {
 
   const renderPage = () => {
     switch (activeTab) {
-      case 'services':
-        return <ServicesPage onOpenForm={handleOpenForm} />;
-      case 'work':
-        return <WorkPage onOpenForm={handleOpenForm} />;
-      case 'about':
-        return <AboutPage onOpenForm={handleOpenForm} />;
-      case 'contact':
-        return <ContactPage onOpenForm={handleOpenForm} />;
+      case 'services': return <ServicesPage onOpenForm={handleOpenForm} />;
+      case 'work': return <WorkPage onOpenForm={handleOpenForm} />;
+      case 'about': return <AboutPage onOpenForm={handleOpenForm} />;
+      case 'contact': return <ContactPage onOpenForm={handleOpenForm} />;
+      case 'privacy': return <PrivacyPage />;
       case 'home':
-      default:
-        return <HomePage onOpenForm={handleOpenForm} setActiveTab={handleTabChange} />;
+      default: return <HomePage onOpenForm={handleOpenForm} setActiveTab={handleTabChange} />;
     }
   };
 
+  if (activeTab === 'admin') return <><AdminPage /><Analytics /></>;
+
   return (
     <div className="min-h-screen bg-[#FBFBF9] text-[#0F172A] font-sans selection:bg-[#0F172A] selection:text-white antialiased flex flex-col justify-between">
-      <Header
-        activeTab={activeTab}
-        setActiveTab={handleTabChange}
-        onOpenForm={handleOpenForm}
-      />
-
+      <Header activeTab={activeTab} setActiveTab={handleTabChange} onOpenForm={handleOpenForm} />
       <main className="pt-24 flex-grow">
         <AnimatePresence mode="wait">
           <motion.div
@@ -180,27 +158,11 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </main>
-
       <div className="pb-28">
-        <Footer
-          setActiveTab={handleTabChange}
-          onOpenForm={handleOpenForm}
-        />
+        <Footer setActiveTab={handleTabChange} onOpenForm={handleOpenForm} />
       </div>
-
-      {!isFormOpen && (
-        <FloatingCTA
-          activeTab={activeTab}
-          onNavigate={handleContextNavigation}
-          onOpenForm={handleOpenForm}
-        />
-      )}
-
-      <ProjectModal
-        isOpen={isFormOpen}
-        onClose={() => setIsFormOpen(false)}
-      />
-
+      {!isFormOpen && <FloatingCTA activeTab={activeTab} onNavigate={handleContextNavigation} onOpenForm={handleOpenForm} />}
+      <ProjectModal isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
       <Analytics />
     </div>
   );

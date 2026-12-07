@@ -23,40 +23,26 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
         className="bg-white border border-[#E2E8F0] w-full max-w-4xl h-full max-h-[90vh] flex flex-col rounded-xl overflow-hidden shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Top Bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] bg-[#F8FAFC]">
           <div>
-            <h3 className="text-sm font-semibold text-[#0F172A]">
-              Start a Project
-            </h3>
-            <p className="text-xs text-[#64748B] mt-0.5">
-              Client Discovery & Project Scope Intake
-            </p>
+            <h3 className="text-sm font-semibold text-[#0F172A]">Start a Project</h3>
+            <p className="text-xs text-[#64748B] mt-0.5">Client Discovery & Project Scope Intake</p>
           </div>
-          <button
-            onClick={onClose}
-            className="p-2 text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]/60 rounded-lg transition-colors cursor-pointer"
-            aria-label="Close form"
-          >
+          <button onClick={onClose} className="p-2 text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]/60 rounded-lg transition-colors cursor-pointer" aria-label="Close form">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="6" y1="18" x2="18" y2="6" />
             </svg>
           </button>
         </div>
-
-        {/* Embedded Google Form Container */}
+        <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-3 text-xs leading-5 text-[#64748B]">
+          By submitting an enquiry, you acknowledge our <a href="/privacy" target="_blank" rel="noreferrer" className="font-semibold text-[#0F172A] underline underline-offset-2">Privacy Policy</a>. Please do not include passwords, payment-card details or other sensitive information.
+        </div>
         <div className="flex-1 w-full bg-white relative">
-          <iframe
-            src={GOOGLE_FORM_URL}
-            className="w-full h-full border-0"
-            title="Nathan Scales Client Discovery Form"
-          >
+          <iframe src={GOOGLE_FORM_URL} className="w-full h-full border-0" title="Nathan Scales Client Discovery Form">
             Loading client intake form...
           </iframe>
         </div>
-
-        {/* Modal Footer Bar */}
         <div className="px-6 py-3 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-between items-center text-xs text-[#64748B]">
           <span>Press ESC to close</span>
           <span>Nathan Scales Direct Intake</span>
