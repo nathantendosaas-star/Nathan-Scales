@@ -62,8 +62,8 @@ export default function handler(req: any, res: any) {
   if (!sameOrigin(req)) return res.status(403).json({ error: 'Request origin rejected.' });
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
   const code = typeof req.body?.code === 'string' ? req.body.code.trim() : '';
-  if (!password || password.length > 256 || !/^\d{6}$/.test(code)) {
-    return res.status(400).json({ error: 'Enter your password and current six-digit authenticator code.' });
+  if (password.length < 12 || password.length > 256 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password) || !/[^A-Za-z0-9]/.test(password) || !/^\d{6}$/.test(code)) {
+    return res.status(400).json({ error: 'Use a password with at least 12 characters, uppercase and lowercase letters, a number and a special character, plus your current six-digit authenticator code.' });
   }
   try {
     const passwordValid = verifyPassword(password);
