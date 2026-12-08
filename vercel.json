@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/Sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/studio-console-admin-jinja",
