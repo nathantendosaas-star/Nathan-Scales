@@ -50,7 +50,6 @@ function AuditPreview() {
 
 export default function AuditLandingPage() {
   const reduceMotion = useReducedMotion();
-  const [showIntake, setShowIntake] = useState(false);
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
   const [business, setBusiness] = useState('');
@@ -58,7 +57,7 @@ export default function AuditLandingPage() {
   const [industry, setIndustry] = useState('');
   const [notice, setNotice] = useState(false);
   const reveal = reduceMotion ? {} : { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.18 }, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] as const } };
-  const openIntake = () => { setShowIntake(true); window.setTimeout(() => document.getElementById('audit-intake')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 30); };
+  const openIntake = () => window.setTimeout(() => document.getElementById('audit-intake')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 30);
 
   return (
     <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
@@ -121,7 +120,7 @@ export default function AuditLandingPage() {
                 <label className="block"><span className="mb-2 block text-xs font-semibold">Website URL</span><input type="url" value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="https://yourwebsite.com" className="h-12 w-full rounded-md border border-[#212529]/15 bg-[#FBFBF9] px-4 text-sm outline-none transition focus:border-[#536F84] focus:ring-2 focus:ring-[#A0BDDB]/35"/></label>
                 <label className="block"><span className="mb-2 block text-xs font-semibold">Social media URL <span className="font-normal text-[#8B969C]">(optional)</span></span><input value={social} onChange={(e) => setSocial(e.target.value)} placeholder="Instagram, Facebook or LinkedIn" className="h-12 w-full rounded-md border border-[#212529]/15 bg-[#FBFBF9] px-4 text-sm outline-none transition focus:border-[#536F84] focus:ring-2 focus:ring-[#A0BDDB]/35"/></label>
                 <label className="block"><span className="mb-2 block text-xs font-semibold">Industry</span><select value={industry} onChange={(e) => setIndustry(e.target.value)} className="h-12 w-full rounded-md border border-[#212529]/15 bg-[#FBFBF9] px-4 text-sm text-[#39434A] outline-none transition focus:border-[#536F84] focus:ring-2 focus:ring-[#A0BDDB]/35"><option value="">Select your industry</option>{['Professional services','Real estate','Healthcare','Hospitality','Retail & ecommerce','Construction','Education','Other'].map((x) => <option key={x}>{x}</option>)}</select></label>
-                <button type="button" disabled={!showIntake} onClick={() => setNotice(true)} className="flex min-h-13 w-full items-center justify-center gap-3 rounded-md bg-[#212529] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#343B42] disabled:cursor-not-allowed disabled:opacity-45">Continue to free audit <ArrowRight size={16}/></button>
+                <button type="button" onClick={() => setNotice(true)} className="flex min-h-13 w-full items-center justify-center gap-3 rounded-md bg-[#212529] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#343B42] disabled:cursor-not-allowed disabled:opacity-45">Continue to free audit <ArrowRight size={16}/></button>
                 <p className="text-center text-[10px] leading-relaxed text-[#8B969C]">The form is a visual preview. Audit submission and data handling will be connected in the next build phase.</p>
                 {notice && <p role="status" className="rounded-md bg-[#A0BDDB]/20 px-4 py-3 text-xs leading-relaxed text-[#334B5D]">The audit service is not connected yet. Your details have not been submitted or stored.</p>}
               </div>
