@@ -1,5 +1,5 @@
-import test from "node:test";
-import assert from "node:assert/strict";
+import { test } from "node:test";
+import * as assert from "node:assert/strict";
 import { buildAuditReport } from "../src/lib/audit-engine";
 
 test("missing provider data is never replaced with illustrative scores", () => {
