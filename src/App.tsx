@@ -7,6 +7,7 @@ import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import FloatingCTA from './components/FloatingCTA';
 import HomePage from './pages/HomePage';
+import AuditLandingPage from './pages/AuditLandingPage';
 import ServicesPage from './pages/ServicesPage';
 import WorkPage from './pages/WorkPage';
 import AboutPage from './pages/AboutPage';
@@ -17,13 +18,12 @@ import AnalyticsConsent from './components/AnalyticsConsent';
 import { trackAnalyticsEvent } from './lib/analytics';
 
 const ADMIN_PATH = '/studio-console-admin-jinja';
-
-const validTabs = ['services', 'work', 'about', 'contact', 'home', 'privacy'];
+const validTabs = ['services', 'work', 'about', 'contact', 'home', 'privacy', 'audit'];
 
 function getTabFromPath() {
   const pathname = window.location.pathname.toLowerCase();
   if (pathname === ADMIN_PATH) return 'admin';
-  const path = pathname.replace(/^\/+/, '');
+  const path = pathname.replace(/^\\/+/, '');
   return validTabs.includes(path) ? path : 'home';
 }
 
@@ -129,6 +129,7 @@ export default function App() {
       case 'about': return <AboutPage onOpenForm={handleOpenForm} />;
       case 'contact': return <ContactPage onOpenForm={handleOpenForm} />;
       case 'privacy': return <PrivacyPage />;
+      case 'audit': return <AuditLandingPage />;
       case 'home':
       default: return <HomePage onOpenForm={handleOpenForm} setActiveTab={handleTabChange} />;
     }
