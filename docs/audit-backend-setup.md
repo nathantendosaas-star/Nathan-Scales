@@ -22,6 +22,7 @@ A separate Supabase project for Nathan Scales is required. Do not point this fea
    - AUDIT_HASH_SECRET — a random secret of at least 32 characters, used only to hash rate-limit identifiers.
    - DECODO_API_KEY — Decodo Web Data API key. Without it, acquisition checks are reported as not assessed.
    - PAGESPEED_API_KEY — optional Google PageSpeed Insights API key. The API can be called without it, but a key is recommended for reliable quota.
+   - CRON_SECRET — a random secret used by the daily expired-audit cleanup route.
 5. Redeploy the Preview after adding variables. Test the full audit with a public website you control before enabling the flow on Production.
 
 ## API routes
@@ -46,4 +47,4 @@ Each audit makes up to two PageSpeed requests (mobile and desktop) and one Decod
 - Email and IP rate-limit keys are HMAC-hashed before storage.
 - Website URLs are restricted to public HTTP/HTTPS hosts; local/private IP ranges are rejected.
 - Submitted email, business details and optional WhatsApp/social details are stored in Supabase to produce and retain the requested report. The form therefore requires an explicit processing acknowledgement.
-- Define the agency's final data-retention and deletion procedure before public launch. No automatic purge job is included in this first backend increment.
+- Define the agency's final data-retention and deletion procedure before public launch. Audit records expire after 12 months. A daily Vercel Cron route removes expired audit records and old rate-limit buckets; configure CRON_SECRET before enabling the scheduled cleanup.
