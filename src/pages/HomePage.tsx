@@ -184,6 +184,23 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
         </motion.div>
       </section>
 
+      {/* Free audit entry point: a new acquisition route that complements the existing project CTA. */}
+      <section className="relative overflow-hidden bg-[#E8ECEE] px-6 py-20 sm:px-10 sm:py-24 lg:px-16">
+        <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full bg-[#A0BDDB]/30 blur-[90px]" />
+        <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.18em] text-[#68737A]"><span className="h-px w-8 bg-[#FB5607]"/>A clearer starting point</p>
+            <h2 className="max-w-[760px] font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-.05em]">Find out what's holding your digital presence back.</h2>
+            <p className="mt-6 max-w-[54ch] text-sm leading-[1.8] text-[#626B70]">Get a structured look at your website, search foundations and client acquisition journey — then decide what to improve next.</p>
+          </div>
+          <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:col-start-9 lg:items-start">
+            <div className="flex flex-wrap gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#52616C]"><span className="rounded-full border border-[#212529]/15 px-3 py-2">Website</span><span className="rounded-full border border-[#212529]/15 px-3 py-2">SEO</span><span className="rounded-full border border-[#212529]/15 px-3 py-2">Enquiries</span></div>
+            <a href="/audit" onClick={(e) => navigateTo('audit', e)} className="inline-flex min-h-14 items-center gap-3 rounded-md bg-[#212529] px-6 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#343B42] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FB5607]">Get your free audit <span aria-hidden="true">↗</span></a>
+            <p className="text-[10px] text-[#68737A]">A practical assessment from Nathan Scales Marketing.</p>
+          </div>
+        </div>
+      </section>
+
       {/* Primero-inspired platform story, translated into the agency's three capabilities. */}
       <section className="relative bg-[#16191F] text-[#F3F6FB]">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(160,189,219,.13),transparent_45%)]" />
