@@ -23,7 +23,7 @@ const validTabs = ['services', 'work', 'about', 'contact', 'home', 'privacy', 'a
 function getTabFromPath() {
   const pathname = window.location.pathname.toLowerCase();
   if (pathname === ADMIN_PATH) return 'admin';
-  const path = pathname.replace(/^\\/+/, '');
+  const path = pathname.replace(/^\/+/, '');
   return validTabs.includes(path) ? path : 'home';
 }
 
