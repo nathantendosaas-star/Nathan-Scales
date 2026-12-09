@@ -182,7 +182,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
             <p className="mt-8 max-w-[56ch] text-lg leading-[1.7] text-white/65">We design and build websites, online marketing and business tools for companies in Uganda and beyond.</p>
           </div>
         </motion.div>
-
+      </section>
 
       {/* Free audit entry point: a new acquisition route that complements the existing project CTA. */}
       <section className="relative overflow-hidden bg-[#E8ECEE] px-6 py-20 sm:px-10 sm:py-24 lg:px-16">
