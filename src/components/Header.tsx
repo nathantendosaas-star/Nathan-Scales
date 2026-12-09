@@ -14,7 +14,8 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
     { id: 'services', label: 'What we do', path: '/services' },
     { id: 'work', label: 'Work', path: '/work' },
     { id: 'about', label: 'About', path: '/about' },
-    { id: 'contact', label: 'Contact', path: '/contact' }
+    { id: 'contact', label: 'Contact', path: '/contact' },
+    { id: 'audit', label: 'Free audit', path: '/audit' }
   ];
 
   const handleNavClick = (id: string, e?: React.MouseEvent) => {
@@ -45,10 +46,11 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <a href="/audit" onClick={(e) => handleNavClick('audit', e)} className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#212529]/15 px-4 text-xs font-semibold text-[#212529] transition-colors hover:border-[#FB5607] hover:text-[#B9440B]">Free audit</a>
+          <a href="/audit" onClick={(e) => handleNavClick('audit', e)} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#FB5607] px-5 text-xs font-bold text-[#212529] shadow-[0_5px_18px_rgba(251,86,7,.16)] transition-colors hover:bg-[#ff7130]">Free audit</a>
           <button onClick={onOpenForm} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#212529] px-5 text-xs font-semibold tracking-wide text-white shadow-[0_5px_18px_rgba(33,37,41,.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#343B42] hover:shadow-[0_9px_24px_rgba(33,37,41,.18)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#FB5607]">Start a project</button>
         </div>
 
+        <a href="/audit" onClick={(e) => handleNavClick('audit', e)} className="mr-2 inline-flex min-h-10 items-center justify-center rounded-full bg-[#FB5607] px-3 text-[11px] font-bold text-[#212529] md:hidden">Free audit</a>
         <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#212529]/10 bg-white/60 text-[#212529] transition-colors hover:bg-white md:hidden" aria-label="Toggle Menu" aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             {mobileMenuOpen ? <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /> : <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />}
