@@ -19,6 +19,7 @@ create table if not exists public.audit_requests (
   report jsonb,
   discovery jsonb,
   failure_reason text,
+  expires_at timestamptz not null default (now() + interval '12 months'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
