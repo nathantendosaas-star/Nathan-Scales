@@ -8,116 +8,57 @@ interface HomePageProps {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const capabilities = [
-  {
-    number: '01',
-    title: 'Digital experiences',
-    short: 'Make the value clear.',
-    body: 'Websites and digital products that give people a reason to trust, understand and choose your business.',
-    items: ['Brand-led websites', 'Landing pages', 'Digital product design'],
-    tab: 'services',
-  },
-  {
-    number: '02',
-    title: 'Growth systems',
-    short: 'Turn attention into action.',
-    body: 'Connected acquisition journeys that bring the right people to a clear offer and make the next step easier.',
-    items: ['Campaign strategy', 'Lead capture', 'Search and discoverability'],
-    tab: 'services',
-  },
-  {
-    number: '03',
-    title: 'Business technology',
-    short: 'Make the work work better.',
-    body: 'Practical software, automation and connected tools shaped around the way your organisation operates.',
-    items: ['Workflow automation', 'Internal platforms', 'Custom business systems'],
-    tab: 'services',
-  },
-];
-
-const principles = [
-  { word: 'Context', copy: 'Understand the world around the problem.' },
-  { word: 'Interpretation', copy: 'Find the opportunity inside the noise.' },
-  { word: 'Evidence', copy: 'Make decisions with something behind them.' },
-  { word: 'Experience', copy: 'Turn the thinking into something useful.' },
-  { word: 'Trust', copy: 'Build relationships that hold up over time.' },
-];
-
-const projects = [
-  {
-    index: '01',
-    name: 'Lead intelligence',
-    category: 'Research · Automation · CRM',
-    description: 'A multi-signal research workflow for finding, evaluating and organising potential business opportunities.',
-    visual: 'intelligence',
-    note: 'Internal system',
-  },
-  {
-    index: '02',
-    name: 'Commercial portal',
-    category: 'Digital experience · Enquiry',
-    description: 'A considered digital front door for complex services, with information architecture built around confident enquiries.',
-    visual: 'portal',
-    note: 'Concept direction',
-  },
-  {
-    index: '03',
-    name: 'Client discovery',
-    category: 'Product design · Qualification',
-    description: 'A guided intake experience that turns an open-ended project conversation into useful context.',
-    visual: 'discovery',
-    note: 'Internal system',
-  },
+  { n: '01', title: 'Digital experiences', sub: 'Make the value unmistakable.', copy: 'Websites and digital products that turn complexity into clarity.', tags: 'Websites / Landing pages / Product design' },
+  { n: '02', title: 'Growth systems', sub: 'Give attention somewhere to go.', copy: 'Connected journeys that help the right people discover, understand and choose.', tags: 'Strategy / Lead capture / Discoverability' },
+  { n: '03', title: 'Business technology', sub: 'Make better work possible.', copy: 'Practical software and automation shaped around how your organisation works.', tags: 'Automation / Platforms / Custom systems' },
 ];
 
 function Reveal({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
+  return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduce ? 0 : 0.8, delay: reduce ? 0 : delay, ease }}>{children}</motion.div>;
+}
+
+function HeroObject() {
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: reduce ? 0 : 0.75, delay: reduce ? 0 : delay, ease }}
-    >
-      {children}
-    </motion.div>
+    <div className="ns-hero-art" aria-hidden="true">
+      <div className="ns-hero-art-grid" />
+      <div className="ns-orbit ns-orbit-one" /><div className="ns-orbit ns-orbit-two" />
+      <div className="ns-sculpture">
+        <div className="ns-sculpture-core" />
+        <div className="ns-sculpture-ring ns-ring-a" /><div className="ns-sculpture-ring ns-ring-b" />
+        <div className="ns-sculpture-plane" /><div className="ns-sculpture-shard" />
+      </div>
+      <div className="ns-hero-art-label ns-label-top">THOUGHT / FORM / FUNCTION</div>
+      <div className="ns-hero-art-label ns-label-bottom">NS—001 <span>INDEPENDENT BY DESIGN</span></div>
+      <div className="ns-hero-glass"><span>01</span><b>Make the<br/>next move<br/><i>matter.</i></b><small>STRATEGY × DESIGN × TECHNOLOGY</small></div>
+    </div>
   );
 }
 
-function ProjectVisual({ type }: { type: string }) {
-  if (type === 'intelligence') {
-    return (
-      <div className="ns-project-visual ns-visual-intelligence" aria-hidden="true">
-        <div className="ns-visual-top"><span>RESEARCH / 001</span><span>LIVE WORKFLOW</span></div>
-        <div className="ns-visual-grid">
-          <div className="ns-visual-sidebar"><i /><i /><i /><i /></div>
-          <div className="ns-visual-main">
-            <div className="ns-visual-line long" /><div className="ns-visual-line medium" />
-            <div className="ns-visual-metrics"><b /><b /><b /></div>
-            <div className="ns-visual-table"><i /><i /><i /><i /></div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-  if (type === 'portal') {
-    return (
-      <div className="ns-project-visual ns-visual-portal" aria-hidden="true">
-        <div className="ns-portal-caption">BUILT FOR COMPLEX WORK</div>
-        <div className="ns-portal-title">Clarity<br />in every<br /><em>detail.</em></div>
-        <div className="ns-portal-orbit"><span /><span /><span /></div>
-        <div className="ns-portal-foot"><span>ENGINEERING / INFRASTRUCTURE</span><span>↗</span></div>
-      </div>
-    );
-  }
-  return (
-    <div className="ns-project-visual ns-visual-discovery" aria-hidden="true">
-      <div className="ns-discovery-head"><span>PROJECT DISCOVERY</span><span>01 — 04</span></div>
-      <div className="ns-discovery-question">What are you<br />looking to make?</div>
-      <div className="ns-discovery-options"><span>Website</span><span>Digital product</span><span>Business system</span></div>
-      <div className="ns-discovery-progress"><i /></div>
+function IntelligenceVisual() {
+  return <div className="ns-artwork ns-artwork-intel" aria-hidden="true">
+    <div className="ns-art-top"><span>FIELD NOTES / 001</span><span>NSM SYSTEMS</span></div>
+    <div className="ns-intel-orbit"><i/><i/><i/><b/></div>
+    <div className="ns-intel-title">Signal<br/><em>over noise.</em></div>
+    <div className="ns-intel-bottom"><span>RESEARCH ENGINE</span><span>01 — 03</span></div>
+  </div>;
+}
+function PortalVisual() {
+  return <div className="ns-artwork ns-artwork-portal" aria-hidden="true">
+    <div className="ns-portal-window">
+      <div className="ns-window-bar"><span/><span/><span/><small>FIELD / PLATFORM</small></div>
+      <div className="ns-window-body"><div className="ns-window-side"><b/><i/><i/><i/><i/></div><div className="ns-window-content"><small>YOUR BUSINESS, IN VIEW</small><strong>Everything<br/>in its place.</strong><div className="ns-window-cards"><i/><i/><i/></div><div className="ns-window-lines"><i/><i/><i/></div></div></div>
     </div>
-  );
+    <div className="ns-portal-disc"/>
+    <span className="ns-portal-stamp">DIGITAL<br/>EXPERIENCE</span>
+  </div>;
+}
+function DiscoveryVisual() {
+  return <div className="ns-artwork ns-artwork-discovery" aria-hidden="true">
+    <div className="ns-discovery-rings"><i/><i/><i/><b/></div>
+    <div className="ns-discovery-copy"><small>THE FIRST QUESTION</small><strong>What are<br/>we really<br/><em>solving?</em></strong></div>
+    <div className="ns-discovery-tags"><span>CONTEXT</span><span>CLARITY</span><span>INTENT</span></div>
+  </div>;
 }
 
 export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
@@ -129,142 +70,71 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  return (
-    <div className="ns-home">
-      <section className="ns-opening" aria-labelledby="ns-opening-title">
-        <div className="ns-opening-grain" aria-hidden="true" />
-        <div className="ns-opening-inner">
-          <div className="ns-opening-meta">
-            <span>INDEPENDENT DIGITAL STUDIO</span>
-            <span>KAMPALA · WORKING EVERYWHERE</span>
+  return <div className="ns-home ns-home-v2">
+    <section className="ns-opening-v2">
+      <div className="ns-opening-v2-inner">
+        <div className="ns-opening-meta-v2"><span>INDEPENDENT DIGITAL STUDIO</span><span>KAMPALA / EVERYWHERE</span></div>
+        <div className="ns-opening-layout">
+          <div className="ns-opening-copy-v2">
+            <motion.p className="ns-eyebrow" initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>A studio for what comes next.</motion.p>
+            <motion.h1 initial={reduce ? false : { opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .12, ease }}>Question<br/>the <em>default.</em></motion.h1>
+            <motion.p className="ns-opening-desc" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .8, delay: .45 }}>We bring strategy, design and technology together to make ambitious ideas useful in the real world.</motion.p>
+            <button className="ns-clean-link ns-clean-link-light" onClick={onOpenForm}>Start a project</button>
           </div>
-          <div className="ns-opening-copy">
-            <motion.p
-              className="ns-eyebrow ns-opening-eyebrow"
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduce ? 0 : 0.6, delay: 0.1 }}
-            >A studio for what comes next.</motion.p>
-            <motion.h1
-              id="ns-opening-title"
-              initial={reduce ? false : { opacity: 0, y: 34 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduce ? 0 : 0.9, delay: 0.18, ease }}
-            >
-              Question<br />the <span>default.</span>
-            </motion.h1>
-            <div className="ns-opening-bottom">
-              <p>We bring strategy, design and technology together to make ambitious ideas useful in the real world.</p>
-              <button className="ns-link-button ns-link-light" onClick={onOpenForm}>Start a project <span>↗</span></button>
-            </div>
-          </div>
-          <div className="ns-opening-index"><span>01 / 05</span><span>SCROLL TO EXPLORE ↓</span></div>
+          <HeroObject/>
         </div>
-        <div className="ns-opening-sideword" aria-hidden="true">NATHAN SCALES</div>
-      </section>
+        <div className="ns-opening-foot-v2"><span>01 / 05</span><span>SCROLL TO EXPLORE</span><span>QUESTION BY DEFAULT. BUILD WITH INTENT.</span></div>
+      </div>
+    </section>
 
-      <section className="ns-manifesto">
-        <div className="ns-section-head">
-          <span className="ns-eyebrow">A point of view</span>
-          <span className="ns-section-count">01 — THE THINKING</span>
-        </div>
-        <Reveal className="ns-manifesto-content">
-          <h2>Good work begins<br />with a better <span>question.</span></h2>
-          <div className="ns-manifesto-aside">
-            <p>We believe the most interesting work starts when you look beyond the obvious answer. Not to be different for the sake of it, but to find a more meaningful way forward.</p>
-            <p className="ns-manifesto-signature">Question by default.<br />Challenge with reason.<br />Build with intent.</p>
-          </div>
-        </Reveal>
-        <div className="ns-principles">
-          {principles.map((item, index) => (
-            <Reveal key={item.word} delay={index * 0.045} className="ns-principle">
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <strong>{item.word}</strong>
-              <p>{item.copy}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+    <section className="ns-manifesto-v2">
+      <div className="ns-v2-kicker"><span>THE POINT OF VIEW</span><span>01 — THE THINKING</span></div>
+      <Reveal className="ns-manifesto-v2-layout">
+        <h2>Better questions<br/>make <em>better things.</em></h2>
+        <div className="ns-manifesto-v2-aside"><div className="ns-manifesto-mark">“</div><p>We look beyond the obvious answer. Not to be different for its own sake, but to find a more meaningful way forward.</p><span>CONTEXT / INTERPRETATION / EVIDENCE / EXPERIENCE / TRUST</span></div>
+      </Reveal>
+      <div className="ns-principle-strip"><span>01&nbsp; CONTEXT</span><span>02&nbsp; INTERPRETATION</span><span>03&nbsp; EVIDENCE</span><span>04&nbsp; EXPERIENCE</span><span>05&nbsp; TRUST</span></div>
+    </section>
 
-      <section className="ns-capabilities">
-        <div className="ns-section-head">
-          <span className="ns-eyebrow">The studio</span>
-          <span className="ns-section-count">02 — WHAT WE MAKE</span>
-        </div>
-        <Reveal className="ns-capabilities-intro">
-          <h2>Different disciplines.<br /><span>One connected intent.</span></h2>
-          <p>We work across the moments that shape how a business is discovered, experienced and run. Each discipline has its own craft. The real value is in how they work together.</p>
+    <section className="ns-work-v2">
+      <div className="ns-v2-kicker"><span>SELECTED EXPLORATIONS</span><span>02 — WORK & SYSTEMS</span></div>
+      <Reveal className="ns-work-v2-heading"><h2>Thinking,<br/><em>made tangible.</em></h2><p>A closer look at the systems and experiences taking shape inside the studio. Internal work and concept directions, clearly labelled.</p></Reveal>
+      <div className="ns-gallery-v2">
+        <Reveal className="ns-gallery-item ns-gallery-item-wide">
+          <div className="ns-gallery-media"><IntelligenceVisual/></div>
+          <div className="ns-gallery-caption"><div><small>01 / INTERNAL SYSTEM</small><h3>Lead intelligence</h3></div><span>Research · Automation · CRM</span></div>
         </Reveal>
-        <div className="ns-capability-list">
-          {capabilities.map((item) => (
-            <a key={item.number} href="/services" onClick={(e) => navigateTo(item.tab, e)} className="ns-capability-row">
-              <span className="ns-capability-number">{item.number}</span>
-              <div className="ns-capability-main">
-                <h3>{item.title}</h3>
-                <span>{item.short}</span>
-              </div>
-              <p className="ns-capability-description">{item.body}</p>
-              <div className="ns-capability-items">{item.items.map((point) => <span key={point}>{point}</span>)}</div>
-              <span className="ns-capability-arrow" aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
-        <div className="ns-capabilities-foot"><span>THINKING / DESIGN / TECHNOLOGY</span><a href="/services" onClick={(e) => navigateTo('services', e)}>Explore the studio <span>↗</span></a></div>
-      </section>
+        <Reveal className="ns-gallery-item ns-gallery-item-tall" delay={.08}>
+          <div className="ns-gallery-media"><PortalVisual/></div>
+          <div className="ns-gallery-caption"><div><small>02 / CONCEPT DIRECTION</small><h3>Commercial portal</h3></div><span>Digital experience · Enquiry</span></div>
+        </Reveal>
+        <Reveal className="ns-gallery-item ns-gallery-item-offset" delay={.04}>
+          <div className="ns-gallery-media"><DiscoveryVisual/></div>
+          <div className="ns-gallery-caption"><div><small>03 / INTERNAL SYSTEM</small><h3>Client discovery</h3></div><span>Product design · Qualification</span></div>
+        </Reveal>
+      </div>
+      <div className="ns-gallery-note"><span>NO FICTIONAL CLIENT RESULTS. JUST THE WORK.</span><a href="/work" onClick={e => navigateTo('work',e)}>Explore the work</a></div>
+    </section>
 
-      <section className="ns-work">
-        <div className="ns-section-head">
-          <span className="ns-eyebrow">Selected explorations</span>
-          <span className="ns-section-count">03 — WORK & SYSTEMS</span>
-        </div>
-        <Reveal className="ns-work-intro">
-          <h2>Ideas made<br /><span>tangible.</span></h2>
-          <p>A look at the systems, interfaces and experiences taking shape inside the studio. Some are internal tools; others are concept directions. We label them honestly.</p>
-        </Reveal>
-        <div className="ns-project-grid">
-          {projects.map((project) => (
-            <Reveal key={project.index} className="ns-project">
-              <div className="ns-project-media"><ProjectVisual type={project.visual} /></div>
-              <div className="ns-project-meta"><span>{project.index} / {project.category}</span><span>{project.note}</span></div>
-              <h3>{project.name}</h3>
-              <p>{project.description}</p>
-            </Reveal>
-          ))}
-        </div>
-        <div className="ns-work-foot"><span>NO FICTIONAL CLIENT RESULTS. JUST THE WORK.</span><a href="/work" onClick={(e) => navigateTo('work', e)}>View the work <span>↗</span></a></div>
-      </section>
+    <section className="ns-capabilities-v2">
+      <div className="ns-v2-kicker"><span>THE STUDIO</span><span>03 — WHAT WE MAKE</span></div>
+      <Reveal className="ns-capabilities-v2-heading"><h2>One connected<br/><em>way forward.</em></h2><p>Different disciplines, brought together around the moments that shape how a business is discovered, experienced and run.</p></Reveal>
+      <div className="ns-capabilities-v2-list">{capabilities.map(item=><a key={item.n} href="/services" onClick={e=>navigateTo('services',e)} className="ns-capability-v2"><span className="ns-capability-v2-number">{item.n}</span><div><h3>{item.title}</h3><small>{item.sub}</small></div><p>{item.copy}</p><span className="ns-capability-v2-tags">{item.tags}</span></a>)}</div>
+      <div className="ns-capabilities-v2-foot"><span>THINKING / DESIGN / TECHNOLOGY</span><a href="/services" onClick={e=>navigateTo('services',e)}>Explore the studio</a></div>
+    </section>
 
-      <section className="ns-ecosystem">
-        <div className="ns-section-head">
-          <span className="ns-eyebrow">Beyond the deliverable</span>
-          <span className="ns-section-count">04 — THE BIGGER PICTURE</span>
-        </div>
-        <Reveal className="ns-ecosystem-content">
-          <div><h2>Build things<br />that <span>keep building.</span></h2></div>
-          <div className="ns-ecosystem-copy">
-            <p>Nathan Scales is growing into an ecosystem of ideas, tools, people and partnerships. The studio is one expression of a wider ambition: making thoughtful technology more useful, more accessible and more human.</p>
-            <div className="ns-ecosystem-lines">
-              <div><span>01</span><strong>The Studio</strong><small>Experiences & systems</small></div>
-              <div><span>02</span><strong>The Editorial</strong><small>Ideas & perspective</small></div>
-              <div><span>03</span><strong>The Community</strong><small>People & participation</small></div>
-              <div><span>04</span><strong>The Products</strong><small>Tools with purpose</small></div>
-              <div><span>05</span><strong>Partnerships</strong><small>Shared possibilities</small></div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+    <section className="ns-ecosystem-v2">
+      <div className="ns-v2-kicker"><span>BEYOND THE DELIVERABLE</span><span>04 — THE BIGGER PICTURE</span></div>
+      <Reveal className="ns-ecosystem-v2-layout">
+        <div className="ns-ecosystem-v2-art"><div className="ns-eco-orbit eco-one"/><div className="ns-eco-orbit eco-two"/><div className="ns-eco-core">NS</div><span className="eco-label eco-a">IDEAS</span><span className="eco-label eco-b">PEOPLE</span><span className="eco-label eco-c">TOOLS</span><span className="eco-label eco-d">PARTNERS</span></div>
+        <div className="ns-ecosystem-v2-copy"><h2>Build things<br/>that <em>keep building.</em></h2><p>Nathan Scales is growing into an ecosystem of ideas, tools, people and partnerships. The studio is one expression of a wider ambition: making thoughtful technology more useful, accessible and human.</p><div className="ns-ecosystem-v2-list"><span>THE STUDIO <small>Experiences & systems</small></span><span>THE EDITORIAL <small>Ideas & perspective</small></span><span>THE COMMUNITY <small>People & participation</small></span><span>THE PRODUCTS <small>Tools with purpose</small></span><span>PARTNERSHIPS <small>Shared possibilities</small></span></div></div>
+      </Reveal>
+    </section>
 
-      <section className="ns-closing">
-        <div className="ns-closing-top"><span className="ns-eyebrow">The next chapter</span><span>05 — MAKE SOMETHING MATTER</span></div>
-        <Reveal className="ns-closing-content">
-          <h2>Have a good<br />question?</h2>
-          <div className="ns-closing-bottom">
-            <p>Bring us the challenge, the ambition or the idea you cannot quite leave alone. Let's work out what it could become.</p>
-            <button className="ns-link-button ns-link-dark" onClick={onOpenForm}>Start a conversation <span>↗</span></button>
-          </div>
-        </Reveal>
-        <div className="ns-closing-footer"><span>NATHAN SCALES / INDEPENDENT BY DESIGN</span><button onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })}>BACK TO TOP ↑</button></div>
-      </section>
-    </div>
-  );
+    <section className="ns-closing-v2">
+      <div className="ns-v2-kicker"><span>THE NEXT CHAPTER</span><span>05 — MAKE SOMETHING MATTER</span></div>
+      <Reveal className="ns-closing-v2-layout"><h2>Have a good<br/><em>question?</em></h2><div><p>Bring us the challenge, ambition or idea you cannot quite leave alone. Let's work out what it could become.</p><button className="ns-clean-link ns-clean-link-dark" onClick={onOpenForm}>Start a conversation</button></div></Reveal>
+      <div className="ns-closing-v2-foot"><span>NATHAN SCALES / INDEPENDENT BY DESIGN</span><button onClick={()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}>BACK TO TOP</button></div>
+    </section>
+  </div>;
 }
