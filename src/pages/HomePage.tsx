@@ -18,15 +18,6 @@ function Reveal({ children, className = '', delay = 0 }: { children: React.React
   return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduce ? 0 : 0.8, delay: reduce ? 0 : delay, ease }}>{children}</motion.div>;
 }
 
-function HeroObject() {
-  return (
-    <div className="ns-hero-media" aria-hidden="true">
-      <div className="ns-hero-photo" />
-      <div className="ns-hero-photo-caption"><span>INDEPENDENT BY DESIGN</span><span>NS / 001</span></div>
-    </div>
-  );
-}
-
 function IntelligenceVisual() {
   return <div className="ns-artwork ns-artwork-intel" aria-hidden="true"><div className="ns-photo-credit">RESEARCH / SYSTEMS</div><div className="ns-photo-title">Signal<br/><em>over noise.</em></div></div>;
 }
@@ -47,7 +38,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
   };
 
   return <div className="ns-home ns-home-v2">
-    <section className="ns-opening-v2">
+    <section className="ns-opening-v2 ns-opening-image-hero">
       <div className="ns-opening-v2-inner">
         <div className="ns-opening-meta-v2"><span>INDEPENDENT DIGITAL STUDIO</span><span>KAMPALA / EVERYWHERE</span></div>
         <div className="ns-opening-layout">
@@ -57,7 +48,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
             <motion.p className="ns-opening-desc" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .8, delay: .45 }}>We bring strategy, design and technology together to make ambitious ideas useful in the real world.</motion.p>
             <button className="ns-clean-link ns-clean-link-light" onClick={onOpenForm}>Start a project</button>
           </div>
-          <HeroObject/>
+
         </div>
         <div className="ns-opening-foot-v2"><span>01 / 05</span><span>SCROLL TO EXPLORE</span><span>QUESTION BY DEFAULT. BUILD WITH INTENT.</span></div>
       </div>
