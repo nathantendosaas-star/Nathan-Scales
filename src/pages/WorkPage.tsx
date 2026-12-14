@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
 
 interface WorkPageProps {
   onOpenForm: () => void;
@@ -97,17 +96,16 @@ function ProjectCard({ project, featured = false }: { project: typeof projects[n
 
 export default function WorkPage({ onOpenForm }: WorkPageProps) {
   const [filter, setFilter] = useState<(typeof filters)[number]['id']>('all');
-  const shouldReduceMotion = useReducedMotion();
   const visibleProjects = filter === 'all' ? projects : projects.filter((project) => project.category === filter);
 
   return (
     <div className="ns-page ns-page-work overflow-hidden bg-[#F4F3EF] text-[#212529]">
       <section className="ns-page-hero relative isolate overflow-hidden bg-[#171916] text-white"><div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"linear-gradient(90deg,rgba(12,16,14,.82),rgba(12,16,14,.36)),linear-gradient(0deg,rgba(12,16,14,.35),transparent 65%),url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85)",backgroundSize:"cover",backgroundPosition:"center"}} />
-        <motion.div initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: shouldReduceMotion ? 0 : .55 }} className="ns-page-hero-content max-w-[900px]">
+        <div className="ns-page-hero-content max-w-[900px]">
           <p className="mb-6 text-xs font-bold uppercase tracking-[.18em] text-white/70">Selected work</p>
           <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[.98] tracking-[-.06em] text-white">Work that moves <span className="text-[#DCE9B4]">things forward.</span></h1>
           <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-white/75 sm:text-lg">Digital experiences, growth systems and custom tools shaped around real business needs.</p>
-        </motion.div>
+        </div>
       </section>
 
       <section className="bg-[#0B1220] text-[#F3F6FB]">
@@ -125,9 +123,9 @@ export default function WorkPage({ onOpenForm }: WorkPageProps) {
 
           <div className={filter === 'all' ? 'grid grid-cols-1 gap-6' : 'grid grid-cols-1 gap-6 lg:grid-cols-2'}>
             {visibleProjects.map((project, index) => (
-              <motion.div key={project.id} initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: shouldReduceMotion ? 0 : .4, delay: shouldReduceMotion ? 0 : index * .05 }} className={filter === 'all' && index === 0 ? '' : ''}>
+              <div key={project.id} className={filter === 'all' && index === 0 ? '' : ''}>
                 <ProjectCard project={project} featured={filter === 'all' && index === 0} />
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
