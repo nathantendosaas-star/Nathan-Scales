@@ -831,3 +831,21 @@ header a:hover,header button:hover,footer a:hover,footer button:hover { transfor
   }
 }
 
+
+
+/* Secondary pages: restrained scroll-led movement, never per-card entrance animation. */
+@supports (animation-timeline: scroll()) {
+  .ns-page:not(.ns-page-privacy) .ns-page-hero-content {
+    animation: ns-page-hero-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 420px;
+  }
+  @keyframes ns-page-hero-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, -22px, 0); }
+  }
+}
+
+.ns-page :is(article, .ns-project, .ns-capability-row) {
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
