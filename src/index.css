@@ -1031,3 +1031,43 @@ header a:hover,header button:hover,footer a:hover,footer button:hover { transfor
 .ns-inner-redesign .ns-inner-cta h2 { color:#F4F3EF !important; }
 .ns-inner-redesign .ns-inner-cta .ns-inner-kicker { color:var(--nsm-blue) !important; }
 .ns-inner-redesign .ns-inner-cta .ns-inner-cta-aside p { color:rgba(244,243,239,.72) !important; }
+
+
+/* Contrast corrections reported in the Services closing CTA and Free Audit footer. */
+.ns-page-services .ns-inner-cta {
+  background:#212529 !important;
+  color:#F4F3EF !important;
+}
+.ns-page-services .ns-inner-cta :is(h2,p) {
+  color:#F4F3EF !important;
+}
+.ns-page-services .ns-inner-cta .ns-inner-kicker {
+  color:#A0BDDB !important;
+}
+.ns-page-services .ns-inner-cta .ns-inner-cta-aside p {
+  color:rgba(244,243,239,.78) !important;
+}
+.ns-page-services .ns-inner-cta button {
+  background:#FB5607 !important;
+  color:#fff !important;
+}
+.ns-page-audit > section:last-child {
+  background:#212529 !important;
+  color:#F4F3EF !important;
+}
+.ns-page-audit > section:last-child :is(h2,p) {
+  color:#F4F3EF !important;
+}
+.ns-page-audit > section:last-child > div > div > p {
+  color:#A0BDDB !important;
+}
+.ns-page-audit > section:last-child a {
+  color:#F4F3EF !important;
+  border-color:rgba(244,243,239,.42) !important;
+  background:transparent !important;
+}
+.ns-page-audit > section:last-child a:hover {
+  color:#A0BDDB !important;
+  border-color:#A0BDDB !important;
+  background:rgba(160,189,219,.08) !important;
+}
