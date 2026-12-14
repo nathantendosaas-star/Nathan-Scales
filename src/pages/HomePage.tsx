@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 
 interface HomePageProps {
   onOpenForm: () => void;
@@ -15,7 +15,7 @@ const capabilities = [
 
 function Reveal({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
-  return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduce ? 0 : 0.8, delay: reduce ? 0 : delay, ease }}>{children}</motion.div>;
+  return <div className={className}>{children}</div>;
 }
 
 function IntelligenceVisual() {
@@ -43,9 +43,9 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
         <div className="ns-opening-meta-v2"><span>INDEPENDENT DIGITAL STUDIO</span><span>KAMPALA / EVERYWHERE</span></div>
         <div className="ns-opening-layout">
           <div className="ns-opening-copy-v2">
-            <motion.p className="ns-eyebrow" initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>A studio for what comes next.</motion.p>
-            <motion.h1 initial={reduce ? false : { opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .12, ease }}>Question<br/>the <em>default.</em></motion.h1>
-            <motion.p className="ns-opening-desc" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .8, delay: .45 }}>We bring strategy, design and technology together to make ambitious ideas useful in the real world.</motion.p>
+            <p className="ns-eyebrow">A studio for what comes next.</p>
+            <h1>Question<br/>the <em>default.</em></h1>
+            <p className="ns-opening-desc">Strategy, design and technology—connected to turn ambitious ideas into useful experiences and systems.</p>
             <button className="ns-clean-link ns-clean-link-light" onClick={onOpenForm}>Start a project</button>
           </div>
 
@@ -60,12 +60,14 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
         <h2>Better questions<br/>make <em>better things.</em></h2>
         <div className="ns-manifesto-v2-aside"><div className="ns-manifesto-mark">“</div><p>We look beyond the obvious answer. Not to be different for its own sake, but to find a more meaningful way forward.</p><span>Context / interpretation / evidence / experience / trust</span></div>
       </Reveal>
-      <div className="ns-principle-strip"><span>01&nbsp; CONTEXT</span><span>02&nbsp; INTERPRETATION</span><span>03&nbsp; EVIDENCE</span><span>04&nbsp; EXPERIENCE</span><span>05&nbsp; TRUST</span></div>
+      <div className="ns-principle-strip ns-principle-strip-clean"><span>Context</span><span>Clarity</span><span>Evidence</span><span>Experience</span></div>
     </section>
+
+    <section className="ns-image-interlude" aria-label="Nathan Scales point of view"><div className="ns-image-interlude-copy"><span>THINK BEYOND THE OBVIOUS</span><h2>Make room<br/>for <em>better.</em></h2></div><span className="ns-image-interlude-caption">QUESTION THE DEFAULT. BUILD WITH INTENT.</span></section>
 
     <section className="ns-work-v2">
       <div className="ns-v2-kicker"><span>SELECTED EXPLORATIONS</span><span>02 — WORK & SYSTEMS</span></div>
-      <Reveal className="ns-work-v2-heading"><h2>Thinking,<br/><em>made tangible.</em></h2><p>A closer look at the systems and experiences taking shape inside the studio. Internal work and concept directions, clearly labelled.</p></Reveal>
+      <Reveal className="ns-work-v2-heading"><h2>Ideas,<br/><em>made tangible.</em></h2><p>Selected internal systems and concept directions from the studio.</p></Reveal>
       <div className="ns-gallery-v2">
         <Reveal className="ns-gallery-item ns-gallery-item-wide">
           <div className="ns-gallery-media"><IntelligenceVisual/></div>
@@ -85,7 +87,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
 
     <section className="ns-capabilities-v2">
       <div className="ns-v2-kicker"><span>THE STUDIO</span><span>03 — WHAT WE MAKE</span></div>
-      <Reveal className="ns-capabilities-v2-heading"><h2>One connected<br/><em>way forward.</em></h2><p>Different disciplines, brought together around the moments that shape how a business is discovered, experienced and run.</p></Reveal>
+      <Reveal className="ns-capabilities-v2-heading"><h2>One connected<br/><em>way forward.</em></h2><p>Digital presence, growth and technology—designed to work as one.</p></Reveal>
       <div className="ns-capabilities-v2-list">{capabilities.map(item=><a key={item.n} href="/services" onClick={e=>navigateTo('services',e)} className="ns-capability-v2"><span className="ns-capability-v2-number">{item.n}</span><div><h3>{item.title}</h3><small>{item.sub}</small></div><p>{item.copy}</p><span className="ns-capability-v2-tags">{item.tags}</span></a>)}</div>
       <div className="ns-capabilities-v2-foot"><span>THINKING / DESIGN / TECHNOLOGY</span><a href="/services" onClick={e=>navigateTo('services',e)}>Explore the studio</a></div>
     </section>
@@ -94,7 +96,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
       <div className="ns-v2-kicker"><span>BEYOND THE DELIVERABLE</span><span>04 — THE BIGGER PICTURE</span></div>
       <Reveal className="ns-ecosystem-v2-layout">
         <div className="ns-ecosystem-v2-art"><div className="ns-ecosystem-photo"/><span className="ns-ecosystem-photo-label">A WIDER POINT OF VIEW</span></div>
-        <div className="ns-ecosystem-v2-copy"><h2>Build things<br/>that <em>keep building.</em></h2><p>Nathan Scales is growing into an ecosystem of ideas, tools, people and partnerships. The studio is one expression of a wider ambition: making thoughtful technology more useful, accessible and human.</p><div className="ns-ecosystem-v2-list"><span>THE STUDIO <small>Experiences & systems</small></span><span>THE EDITORIAL <small>Ideas & perspective</small></span><span>THE COMMUNITY <small>People & participation</small></span><span>THE PRODUCTS <small>Tools with purpose</small></span><span>PARTNERSHIPS <small>Shared possibilities</small></span></div></div>
+        <div className="ns-ecosystem-v2-copy"><h2>Build things<br/>that <em>keep building.</em></h2><p>A wider world of ideas, tools, people and partnerships—connected by a belief that thoughtful technology should be useful and human.</p><div className="ns-ecosystem-v2-list"><span>THE STUDIO <small>Experiences & systems</small></span><span>THE EDITORIAL <small>Ideas & perspective</small></span><span>THE COMMUNITY <small>People & participation</small></span><span>THE PRODUCTS <small>Tools with purpose</small></span><span>PARTNERSHIPS <small>Shared possibilities</small></span></div></div>
       </Reveal>
     </section>
 
