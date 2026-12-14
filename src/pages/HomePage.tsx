@@ -20,45 +20,21 @@ function Reveal({ children, className = '', delay = 0 }: { children: React.React
 
 function HeroObject() {
   return (
-    <div className="ns-hero-art" aria-hidden="true">
-      <div className="ns-hero-art-grid" />
-      <div className="ns-orbit ns-orbit-one" /><div className="ns-orbit ns-orbit-two" />
-      <div className="ns-sculpture">
-        <div className="ns-sculpture-core" />
-        <div className="ns-sculpture-ring ns-ring-a" /><div className="ns-sculpture-ring ns-ring-b" />
-        <div className="ns-sculpture-plane" /><div className="ns-sculpture-shard" />
-      </div>
-      <div className="ns-hero-art-label ns-label-top">THOUGHT / FORM / FUNCTION</div>
-      <div className="ns-hero-art-label ns-label-bottom">NS—001 <span>INDEPENDENT BY DESIGN</span></div>
-      <div className="ns-hero-glass"><span>01</span><b>Make the<br/>next move<br/><i>matter.</i></b><small>STRATEGY × DESIGN × TECHNOLOGY</small></div>
+    <div className="ns-hero-media" aria-hidden="true">
+      <div className="ns-hero-photo" />
+      <div className="ns-hero-photo-caption"><span>INDEPENDENT BY DESIGN</span><span>NS / 001</span></div>
     </div>
   );
 }
 
 function IntelligenceVisual() {
-  return <div className="ns-artwork ns-artwork-intel" aria-hidden="true">
-    <div className="ns-art-top"><span>FIELD NOTES / 001</span><span>NSM SYSTEMS</span></div>
-    <div className="ns-intel-orbit"><i/><i/><i/><b/></div>
-    <div className="ns-intel-title">Signal<br/><em>over noise.</em></div>
-    <div className="ns-intel-bottom"><span>RESEARCH ENGINE</span><span>01 — 03</span></div>
-  </div>;
+  return <div className="ns-artwork ns-artwork-intel" aria-hidden="true"><div className="ns-photo-credit">RESEARCH / SYSTEMS</div><div className="ns-photo-title">Signal<br/><em>over noise.</em></div></div>;
 }
 function PortalVisual() {
-  return <div className="ns-artwork ns-artwork-portal" aria-hidden="true">
-    <div className="ns-portal-window">
-      <div className="ns-window-bar"><span/><span/><span/><small>FIELD / PLATFORM</small></div>
-      <div className="ns-window-body"><div className="ns-window-side"><b/><i/><i/><i/><i/></div><div className="ns-window-content"><small>YOUR BUSINESS, IN VIEW</small><strong>Everything<br/>in its place.</strong><div className="ns-window-cards"><i/><i/><i/></div><div className="ns-window-lines"><i/><i/><i/></div></div></div>
-    </div>
-    <div className="ns-portal-disc"/>
-    <span className="ns-portal-stamp">DIGITAL<br/>EXPERIENCE</span>
-  </div>;
+  return <div className="ns-artwork ns-artwork-portal" aria-hidden="true"><div className="ns-photo-credit">DIGITAL EXPERIENCE</div><div className="ns-photo-title">A clearer<br/>way forward.</div></div>;
 }
 function DiscoveryVisual() {
-  return <div className="ns-artwork ns-artwork-discovery" aria-hidden="true">
-    <div className="ns-discovery-rings"><i/><i/><i/><b/></div>
-    <div className="ns-discovery-copy"><small>THE FIRST QUESTION</small><strong>What are<br/>we really<br/><em>solving?</em></strong></div>
-    <div className="ns-discovery-tags"><span>CONTEXT</span><span>CLARITY</span><span>INTENT</span></div>
-  </div>;
+  return <div className="ns-artwork ns-artwork-discovery" aria-hidden="true"><div className="ns-photo-credit">STRATEGY / DISCOVERY</div><div className="ns-photo-title">Start with<br/><em>why.</em></div></div>;
 }
 
 export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
@@ -126,7 +102,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
     <section className="ns-ecosystem-v2">
       <div className="ns-v2-kicker"><span>BEYOND THE DELIVERABLE</span><span>04 — THE BIGGER PICTURE</span></div>
       <Reveal className="ns-ecosystem-v2-layout">
-        <div className="ns-ecosystem-v2-art"><div className="ns-eco-orbit eco-one"/><div className="ns-eco-orbit eco-two"/><div className="ns-eco-core">NS</div><span className="eco-label eco-a">IDEAS</span><span className="eco-label eco-b">PEOPLE</span><span className="eco-label eco-c">TOOLS</span><span className="eco-label eco-d">PARTNERS</span></div>
+        <div className="ns-ecosystem-v2-art"><div className="ns-ecosystem-photo"/><span className="ns-ecosystem-photo-label">A WIDER POINT OF VIEW</span></div>
         <div className="ns-ecosystem-v2-copy"><h2>Build things<br/>that <em>keep building.</em></h2><p>Nathan Scales is growing into an ecosystem of ideas, tools, people and partnerships. The studio is one expression of a wider ambition: making thoughtful technology more useful, accessible and human.</p><div className="ns-ecosystem-v2-list"><span>THE STUDIO <small>Experiences & systems</small></span><span>THE EDITORIAL <small>Ideas & perspective</small></span><span>THE COMMUNITY <small>People & participation</small></span><span>THE PRODUCTS <small>Tools with purpose</small></span><span>PARTNERSHIPS <small>Shared possibilities</small></span></div></div>
       </Reveal>
     </section>
