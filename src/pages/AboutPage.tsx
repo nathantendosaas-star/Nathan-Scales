@@ -31,12 +31,12 @@ export default function AboutPage({ onOpenForm }: AboutPageProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
-      <section className="mx-auto max-w-[1440px] px-6 pb-16 pt-12 sm:px-10 sm:pb-20 sm:pt-16 lg:px-16 lg:pb-24">
+    <div className="overflow-hidden bg-[#F4F3EF] text-white">
+      <section className="relative isolate overflow-hidden bg-[#171916] text-white"><div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"linear-gradient(90deg,rgba(12,16,14,.82),rgba(12,16,14,.36)),linear-gradient(0deg,rgba(12,16,14,.35),transparent 65%),url(https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2200&q=85)",backgroundSize:"cover",backgroundPosition:"center"}} />
         <motion.div initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: shouldReduceMotion ? 0 : .55 }} className="max-w-[1000px]">
-          <p className="mb-6 text-xs font-bold uppercase tracking-[.18em] text-[#52616C]">About Nathan Scales Marketing</p>
-          <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[.98] tracking-[-.06em] text-[#212529]">Business-first digital <span className="text-[#788B9A]">strategy & engineering.</span></h1>
-          <p className="mt-8 max-w-[62ch] text-base leading-[1.75] text-[#4A5258] sm:text-lg">Combining web design, digital acquisition, and operational software systems into one connected marketing and technology capability.</p>
+          <p className="mb-6 text-xs font-bold uppercase tracking-[.18em] text-white/70">About Nathan Scales Marketing</p>
+          <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[.98] tracking-[-.06em] text-[#212529]">Business-first digital <span className="text-[#DCE9B4]">strategy & engineering.</span></h1>
+          <p className="mt-8 max-w-[62ch] text-base leading-[1.75] text-white/75 sm:text-lg">Combining web design, digital acquisition, and operational software systems into one connected marketing and technology capability.</p>
         </motion.div>
       </section>
 
