@@ -47,7 +47,7 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="overflow-hidden bg-[#F4F3EF] text-white">
+    <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
       <section className="relative isolate overflow-hidden bg-[#171916] text-white"><div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"linear-gradient(90deg,rgba(12,16,14,.82),rgba(12,16,14,.36)),linear-gradient(0deg,rgba(12,16,14,.35),transparent 65%),url(https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=85)",backgroundSize:"cover",backgroundPosition:"center"}} />
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
@@ -58,7 +58,7 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
           <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-white/70">
             Capabilities
           </p>
-          <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-[#212529]">
+          <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-white">
             The right tools for <span className="text-[#DCE9B4]">what comes next.</span>
           </h1>
           <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-white/75 sm:text-lg">
