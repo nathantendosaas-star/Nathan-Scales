@@ -34,6 +34,7 @@ export function getAnalyticsConsent(): 'granted' | 'denied' | null {
     const legacyValue = window.localStorage.getItem(CONSENT_KEY);
     if (legacyValue === 'granted' || legacyValue === 'denied') {
       writeConsentCookie(legacyValue);
+      if (readConsentCookie() === legacyValue) window.localStorage.removeItem(CONSENT_KEY);
       return legacyValue;
     }
   } catch {
@@ -64,7 +65,12 @@ export function setAnalyticsConsent(accepted: boolean): void {
   const value = accepted ? 'granted' : 'denied';
   writeConsentCookie(value);
   try {
-    window.localStorage.setItem(CONSENT_KEY, value);
+    if (readConsentCookie() === value) {
+      window.localStorage.removeItem(CONSENT_KEY);
+    } else {
+      // Fallback only when the browser blocks first-party cookies.
+      window.localStorage.setItem(CONSENT_KEY, value);
+    }
   } catch {
     // The first-party cookie remains the primary persistence mechanism.
   }
