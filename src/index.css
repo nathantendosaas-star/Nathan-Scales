@@ -679,3 +679,126 @@ header a:hover,header button:hover,footer a:hover,footer button:hover { transfor
 .ns-page-hero .text-\[\#DCE9B4\] { color:var(--nsm-blue) !important; }
 .ns-page-hero [class*="bg-[radial-gradient"] { display:none !important; }
 .ns-page-hero::selection { background:var(--nsm-blue); color:var(--nsm-ink); }
+
+
+/* Homepage refinement: static content, visual-first rhythm, and a natural hero takeover. */
+.ns-home-v2 .ns-opening-v2 {
+  position:sticky;
+  top:0;
+  z-index:0;
+  height:100svh;
+  min-height:100svh;
+  margin-bottom:-100svh;
+  overflow:hidden;
+}
+.ns-home-v2 .ns-opening-v2-inner { min-height:100svh; height:100%; }
+.ns-home-v2 .ns-opening-layout { min-height:0; }
+.ns-home-v2 .ns-opening-copy-v2 { max-width:900px; }
+.ns-home-v2 .ns-opening-copy-v2 h1 { max-width:8ch; }
+.ns-home-v2 .ns-manifesto-v2 {
+  position:relative;
+  z-index:2;
+  margin-top:100svh;
+  clip-path:polygon(0 7vw,100% 0,100% 100%,0 100%);
+  padding-top:calc(7vw + clamp(76px,9vw,132px));
+  background:#f4f3ef;
+}
+.ns-home-v2 .ns-manifesto-v2-layout,
+.ns-home-v2 .ns-work-v2-heading,
+.ns-home-v2 .ns-capabilities-v2-heading,
+.ns-home-v2 .ns-ecosystem-v2-layout,
+.ns-home-v2 .ns-closing-v2-layout {
+  opacity:1 !important;
+  transform:none !important;
+  animation:none !important;
+}
+.ns-home-v2 .ns-gallery-item,
+.ns-home-v2 .ns-gallery-media,
+.ns-home-v2 .ns-artwork,
+.ns-home-v2 .ns-ecosystem-v2-art {
+  animation:none !important;
+  transition:none !important;
+}
+.ns-home-v2 .ns-gallery-item:hover,
+.ns-home-v2 .ns-gallery-media:hover,
+.ns-home-v2 .ns-artwork:hover { transform:none !important; }
+.ns-home-v2 .ns-principle-strip-clean {
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(20px,4vw,64px);
+  justify-content:space-between;
+  border-top:1px solid rgba(33,37,41,.22);
+  margin-top:clamp(56px,8vw,112px);
+  padding-top:18px;
+}
+.ns-home-v2 .ns-principle-strip-clean span {
+  font-size:clamp(10px,.85vw,13px) !important;
+  letter-spacing:.12em;
+  color:#596168;
+}
+.ns-home-v2 .ns-principle-strip-clean span::after { content:none !important; }
+.ns-image-interlude {
+  position:relative;
+  z-index:2;
+  min-height:min(82svh,900px);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:32px;
+  padding:clamp(36px,6vw,88px);
+  overflow:hidden;
+  color:#fff;
+  background:#1c2428;
+  isolation:isolate;
+}
+.ns-image-interlude::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-image:linear-gradient(90deg,rgba(10,16,20,.62),rgba(10,16,20,.08) 75%),linear-gradient(0deg,rgba(10,16,20,.48),transparent 60%),url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2200&q=88");
+  background-size:cover;
+  background-position:center 52%;
+  transform:none;
+}
+.ns-image-interlude-copy { max-width:900px; }
+.ns-image-interlude-copy > span,.ns-image-interlude-caption {
+  font-size:10px;
+  letter-spacing:.18em;
+  color:rgba(255,255,255,.76);
+}
+.ns-image-interlude h2 {
+  margin:28px 0 0;
+  font-family:"Syne",sans-serif;
+  font-size:clamp(4.5rem,11vw,11rem);
+  font-weight:600;
+  letter-spacing:-.085em;
+  line-height:.84;
+}
+.ns-image-interlude h2 em { color:var(--nsm-blue); font-style:normal; }
+.ns-image-interlude-caption { align-self:flex-end; text-align:right; }
+.ns-home-v2 .ns-work-v2,.ns-home-v2 .ns-capabilities-v2,.ns-home-v2 .ns-ecosystem-v2,.ns-home-v2 .ns-closing-v2 {
+  position:relative;
+  z-index:2;
+}
+@media(max-width:700px) {
+  .ns-home-v2 .ns-opening-v2 { height:100svh; min-height:100svh; }
+  .ns-home-v2 .ns-opening-v2-inner { min-height:100svh; }
+  .ns-home-v2 .ns-manifesto-v2 {
+    clip-path:polygon(0 10vw,100% 0,100% 100%,0 100%);
+    padding-top:calc(10vw + 76px);
+  }
+  .ns-image-interlude {
+    min-height:68svh;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-end;
+    padding:28px 22px;
+  }
+  .ns-image-interlude h2 { font-size:clamp(4.3rem,18vw,7rem); }
+  .ns-image-interlude-caption { align-self:flex-start; text-align:left; }
+  .ns-home-v2 .ns-principle-strip-clean { justify-content:flex-start; gap:16px 28px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ns-home-v2 .ns-opening-v2 { scroll-behavior:auto; }
+}
