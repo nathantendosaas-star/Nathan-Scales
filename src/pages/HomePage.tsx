@@ -5,16 +5,13 @@ interface HomePageProps {
   setActiveTab: (tab: string) => void;
 }
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
 const capabilities = [
   { n: '01', title: 'Digital experiences', sub: 'Make the value unmistakable.', copy: 'Websites and digital products that turn complexity into clarity.', tags: 'Websites / Landing pages / Product design' },
   { n: '02', title: 'Growth systems', sub: 'Give attention somewhere to go.', copy: 'Connected journeys that help the right people discover, understand and choose.', tags: 'Strategy / Lead capture / Discoverability' },
   { n: '03', title: 'Business technology', sub: 'Make better work possible.', copy: 'Practical software and automation shaped around how your organisation works.', tags: 'Automation / Platforms / Custom systems' },
 ];
 
-function Reveal({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const reduce = useReducedMotion();
+function Reveal({ children, className = '' }: { children: React.ReactNode; className?: string; delay?: number }) {
   return <div className={className}>{children}</div>;
 }
 
