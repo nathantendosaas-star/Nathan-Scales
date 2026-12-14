@@ -7,7 +7,7 @@ const services = [
     tagline: "A clearer first impression. A better path to action.",
     description: "Bespoke websites and landing pages shaped around your offer, your audience and the decisions visitors need to make. Built to communicate clearly, work beautifully on mobile and turn interest into meaningful enquiries.",
     image: "https://images.unsplash.com/photo-1676919244802-67133cdee053?auto=format&fit=crop&w=1500&q=85",
-    alt: "Contemporary studio workspace with considered architecture and natural light",
+    alt: "Colorful glass sculpture with translucent layered forms",
     deliverables: ["Website strategy and information architecture","Custom responsive website design","Landing pages and enquiry journeys","SEO foundations and structured content","Analytics and conversion tracking"]
   },
   {
@@ -16,7 +16,7 @@ const services = [
     tagline: "Connect attention to a more useful next step.",
     description: "Practical acquisition and qualification systems that help the right people discover your business, understand your offer and move towards a conversation. Research, landing experiences and lead workflows are designed to work together.",
     image: "https://images.unsplash.com/photo-1783910647117-53c5d9ff2fe2?auto=format&fit=crop&w=1500&q=85",
-    alt: "Collaborative workspace with a long shared table",
+    alt: "Vibrant abstract swirl of blue, orange, red and green",
     deliverables: ["Audience and market research","Campaign and funnel planning","Lead capture and qualification flows","Conversion experience optimisation","Lead verification and CRM handoff"]
   },
   {
@@ -25,7 +25,7 @@ const services = [
     tagline: "Make the work behind the business work better.",
     description: "Purpose-built digital tools and automations for the processes that generic software does not quite fit. From client intake to internal dashboards, we connect interfaces, data and workflows around how the business actually operates.",
     image: "https://images.unsplash.com/photo-1731865241558-058d3cf25a9b?auto=format&fit=crop&w=1500&q=85",
-    alt: "Developer workstation with a laptop and code on screen",
+    alt: "Abstract fabric artwork displayed in a gallery",
     deliverables: ["Internal dashboards and portals","Client intake and discovery systems","CRM and workspace integrations","API development and workflow automation","Transactional email and notifications"]
   }
 ];
