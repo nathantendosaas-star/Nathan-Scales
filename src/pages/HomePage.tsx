@@ -58,7 +58,7 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
       <div className="ns-v2-kicker"><span>THE POINT OF VIEW</span><span>01 — THE THINKING</span></div>
       <Reveal className="ns-manifesto-v2-layout">
         <h2>Better questions<br/>make <em>better things.</em></h2>
-        <div className="ns-manifesto-v2-aside"><div className="ns-manifesto-mark">“</div><p>We look beyond the obvious answer. Not to be different for its own sake, but to find a more meaningful way forward.</p><span>CONTEXT / INTERPRETATION / EVIDENCE / EXPERIENCE / TRUST</span></div>
+        <div className="ns-manifesto-v2-aside"><div className="ns-manifesto-mark">“</div><p>We look beyond the obvious answer. Not to be different for its own sake, but to find a more meaningful way forward.</p><span>Context / interpretation / evidence / experience / trust</span></div>
       </Reveal>
       <div className="ns-principle-strip"><span>01&nbsp; CONTEXT</span><span>02&nbsp; INTERPRETATION</span><span>03&nbsp; EVIDENCE</span><span>04&nbsp; EXPERIENCE</span><span>05&nbsp; TRUST</span></div>
     </section>
@@ -69,15 +69,15 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
       <div className="ns-gallery-v2">
         <Reveal className="ns-gallery-item ns-gallery-item-wide">
           <div className="ns-gallery-media"><IntelligenceVisual/></div>
-          <div className="ns-gallery-caption"><div><small>01 / INTERNAL SYSTEM</small><h3>Lead intelligence</h3></div><span>Research · Automation · CRM</span></div>
+          <div className="ns-gallery-caption"><div><small>INTERNAL SYSTEM</small><h3>Lead intelligence</h3></div><span>Research / Automation / CRM</span></div>
         </Reveal>
         <Reveal className="ns-gallery-item ns-gallery-item-tall" delay={.08}>
           <div className="ns-gallery-media"><PortalVisual/></div>
-          <div className="ns-gallery-caption"><div><small>02 / CONCEPT DIRECTION</small><h3>Commercial portal</h3></div><span>Digital experience · Enquiry</span></div>
+          <div className="ns-gallery-caption"><div><small>CONCEPT DIRECTION</small><h3>Commercial portal</h3></div><span>Digital experience / Enquiry</span></div>
         </Reveal>
         <Reveal className="ns-gallery-item ns-gallery-item-offset" delay={.04}>
           <div className="ns-gallery-media"><DiscoveryVisual/></div>
-          <div className="ns-gallery-caption"><div><small>03 / INTERNAL SYSTEM</small><h3>Client discovery</h3></div><span>Product design · Qualification</span></div>
+          <div className="ns-gallery-caption"><div><small>INTERNAL SYSTEM</small><h3>Client discovery</h3></div><span>Product design / Qualification</span></div>
         </Reveal>
       </div>
       <div className="ns-gallery-note"><span>NO FICTIONAL CLIENT RESULTS. JUST THE WORK.</span><a href="/work" onClick={e => navigateTo('work',e)}>Explore the work</a></div>
