@@ -47,21 +47,21 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
-      <section className="mx-auto max-w-[1440px] px-6 pb-16 pt-12 sm:px-10 sm:pb-20 sm:pt-16 lg:px-16 lg:pb-24">
+    <div className="overflow-hidden bg-[#F4F3EF] text-white">
+      <section className="relative isolate overflow-hidden bg-[#171916] text-white"><div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"linear-gradient(90deg,rgba(12,16,14,.82),rgba(12,16,14,.36)),linear-gradient(0deg,rgba(12,16,14,.35),transparent 65%),url(https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=85)",backgroundSize:"cover",backgroundPosition:"center"}} />
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-[850px]"
         >
-          <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-[#52616C]">
+          <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-white/70">
             Capabilities
           </p>
           <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-[#212529]">
-            The right tools for <span className="text-[#788B9A]">what comes next.</span>
+            The right tools for <span className="text-[#DCE9B4]">what comes next.</span>
           </h1>
-          <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-[#4A5258] sm:text-lg">
+          <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-white/75 sm:text-lg">
             Marketing and technology services designed to make your business easier to understand, trust, and scale.
           </p>
         </motion.div>
