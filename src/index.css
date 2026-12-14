@@ -802,3 +802,32 @@ header a:hover,header button:hover,footer a:hover,footer button:hover { transfor
 @media(prefers-reduced-motion:reduce) {
   .ns-home-v2 .ns-opening-v2 { scroll-behavior:auto; }
 }
+
+/* Fix the diagonal takeover: the page wrapper must not become the sticky scroll container. */
+.ns-home-v2 {
+  overflow-x:clip !important;
+  overflow-y:visible !important;
+}
+.ns-home-v2 .ns-opening-v2 {
+  position:sticky !important;
+  top:0 !important;
+  z-index:0;
+  height:100svh;
+  min-height:100svh;
+  margin-bottom:-100svh;
+  overflow:hidden;
+}
+.ns-home-v2 .ns-manifesto-v2 {
+  position:relative;
+  z-index:2;
+  margin-top:100svh;
+  clip-path:polygon(0 7vw,100% 0,100% 100%,0 100%);
+  padding-top:calc(7vw + clamp(76px,9vw,132px));
+}
+@media(max-width:700px) {
+  .ns-home-v2 .ns-manifesto-v2 {
+    clip-path:polygon(0 10vw,100% 0,100% 100%,0 100%);
+    padding-top:calc(10vw + 76px);
+  }
+}
+
