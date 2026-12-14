@@ -1,5 +1,21 @@
 const MEASUREMENT_ID = 'G-X6S13T47VZ';
 const CONSENT_KEY = 'nsm-analytics-consent';
+const CONSENT_COOKIE = 'nsm_analytics_consent';
+const CONSENT_MAX_AGE = 60 * 60 * 24 * 180;
+
+function readConsentCookie(): 'granted' | 'denied' | null {
+  if (typeof document === 'undefined') return null;
+  const entry = document.cookie.split(';').map((part) => part.trim()).find((part) => part.startsWith(CONSENT_COOKIE + '='));
+  if (!entry) return null;
+  const value = decodeURIComponent(entry.slice(CONSENT_COOKIE.length + 1));
+  return value === 'granted' || value === 'denied' ? value : null;
+}
+
+function writeConsentCookie(value: 'granted' | 'denied'): void {
+  if (typeof document === 'undefined') return;
+  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = CONSENT_COOKIE + '=' + value + '; Max-Age=' + CONSENT_MAX_AGE + '; Path=/; SameSite=Lax' + secure;
+}
 
 declare global {
   interface Window {
@@ -11,12 +27,19 @@ declare global {
 export type AnalyticsParams = Record<string, string | number | boolean>;
 
 export function getAnalyticsConsent(): 'granted' | 'denied' | null {
+  const cookieValue = readConsentCookie();
+  if (cookieValue) return cookieValue;
+
   try {
-    const value = window.localStorage.getItem(CONSENT_KEY);
-    return value === 'granted' || value === 'denied' ? value : null;
+    const legacyValue = window.localStorage.getItem(CONSENT_KEY);
+    if (legacyValue === 'granted' || legacyValue === 'denied') {
+      writeConsentCookie(legacyValue);
+      return legacyValue;
+    }
   } catch {
-    return null;
+    // If browser storage is unavailable, show the consent prompt.
   }
+  return null;
 }
 
 export function initializeGoogleAnalytics(): void {
@@ -38,10 +61,12 @@ export function initializeGoogleAnalytics(): void {
 }
 
 export function setAnalyticsConsent(accepted: boolean): void {
+  const value = accepted ? 'granted' : 'denied';
+  writeConsentCookie(value);
   try {
-    window.localStorage.setItem(CONSENT_KEY, accepted ? 'granted' : 'denied');
+    window.localStorage.setItem(CONSENT_KEY, value);
   } catch {
-    // Consent remains session-only if browser storage is unavailable.
+    // The first-party cookie remains the primary persistence mechanism.
   }
 
   if (accepted) {
