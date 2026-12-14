@@ -47,13 +47,13 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
-      <section className="relative isolate overflow-hidden bg-[#171916] text-white"><div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"linear-gradient(90deg,rgba(12,16,14,.82),rgba(12,16,14,.36)),linear-gradient(0deg,rgba(12,16,14,.35),transparent 65%),url(https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=85)",backgroundSize:"cover",backgroundPosition:"center"}} />
+    <div className="ns-page ns-page-services overflow-hidden bg-[#F4F3EF] text-[#212529]">
+      <section className="ns-page-hero relative isolate overflow-hidden bg-[#171916] text-white"><div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"linear-gradient(90deg,rgba(12,16,14,.82),rgba(12,16,14,.36)),linear-gradient(0deg,rgba(12,16,14,.35),transparent 65%),url(https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=85)",backgroundSize:"cover",backgroundPosition:"center"}} />
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-[850px]"
+          className="ns-page-hero-content max-w-[850px]"
         >
           <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-white/70">
             Capabilities
