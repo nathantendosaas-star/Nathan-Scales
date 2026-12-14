@@ -503,3 +503,17 @@ a[role="button"]:active {
  .ns-home-v2 .ns-ecosystem-v2-art { width:100%; aspect-ratio:1.15; }
  .ns-home-v2 .ns-photo-title { font-size:clamp(2.7rem,12vw,4.5rem); }
 }
+
+
+/* Full-bleed photographic hero: image is the canvas, copy sits directly over it. */
+.ns-home-v2 .ns-opening-v2 { min-height:calc(100svh - 80px); background:#171916; isolation:isolate; }
+.ns-home-v2 .ns-opening-v2::before { content:""; position:absolute; inset:0; z-index:-2; background-image:linear-gradient(90deg,rgba(10,14,12,.78) 0%,rgba(10,14,12,.48) 48%,rgba(10,14,12,.16) 100%),linear-gradient(0deg,rgba(10,14,12,.48),transparent 48%),url("https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=2200&q=85"); background-size:cover; background-position:center 48%; }
+.ns-home-v2 .ns-opening-v2::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 24%,transparent 68%,rgba(0,0,0,.2)); }
+.ns-home-v2 .ns-opening-v2-inner { min-height:calc(100svh - 80px); position:relative; z-index:1; }
+.ns-home-v2 .ns-opening-layout { display:flex; align-items:center; flex:1; padding:8vh 0 10vh; }
+.ns-home-v2 .ns-opening-copy-v2 { width:min(850px,78%); padding:0; }
+.ns-home-v2 .ns-opening-copy-v2 h1 { font-size:clamp(5rem,12vw,12rem); }
+.ns-home-v2 .ns-opening-desc { color:rgba(255,255,255,.78); }
+.ns-home-v2 .ns-opening-meta-v2,.ns-home-v2 .ns-opening-foot-v2 { color:rgba(255,255,255,.72); }
+@media(max-width:900px) { .ns-home-v2 .ns-opening-layout { display:flex; padding:8vh 0 10vh; }.ns-home-v2 .ns-opening-copy-v2 { width:min(760px,90%); }.ns-home-v2 .ns-opening-v2::before { background-position:58% center; } }
+@media(max-width:600px) { .ns-home-v2 .ns-opening-v2,.ns-home-v2 .ns-opening-v2-inner { min-height:calc(100svh - 76px); }.ns-home-v2 .ns-opening-v2-inner { padding:22px 22px 18px; }.ns-home-v2 .ns-opening-layout { display:flex; padding:0 0 8vh; align-items:flex-end; }.ns-home-v2 .ns-opening-copy-v2 { width:100%; }.ns-home-v2 .ns-opening-copy-v2 h1 { font-size:clamp(4.8rem,19vw,7rem); }.ns-home-v2 .ns-opening-v2::before { background-image:linear-gradient(90deg,rgba(10,14,12,.72),rgba(10,14,12,.22)),linear-gradient(0deg,rgba(10,14,12,.58),transparent 70%),url("https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=80"); background-position:58% center; } }
