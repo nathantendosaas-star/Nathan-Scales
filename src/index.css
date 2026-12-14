@@ -1026,3 +1026,8 @@ header a:hover,header button:hover,footer a:hover,footer button:hover { transfor
 /* Keep the photographic layer and its contrast veil behind the secondary-page hero copy. */
 .ns-inner-hero > .ns-inner-hero-image { z-index:-2 !important; }
 .ns-inner-hero::after { z-index:-1; }
+
+/* Preserve legible light-on-dark type in the shared editorial closing sections. */
+.ns-inner-redesign .ns-inner-cta h2 { color:#F4F3EF !important; }
+.ns-inner-redesign .ns-inner-cta .ns-inner-kicker { color:var(--nsm-blue) !important; }
+.ns-inner-redesign .ns-inner-cta .ns-inner-cta-aside p { color:rgba(244,243,239,.72) !important; }
