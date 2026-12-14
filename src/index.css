@@ -849,3 +849,24 @@ header a:hover,header button:hover,footer a:hover,footer button:hover { transfor
 .ns-page :is(article, .ns-project, .ns-capability-row) {
   transition: border-color 180ms ease, background-color 180ms ease;
 }
+
+
+/* Carry the homepage's flat editorial treatment across the secondary pages. */
+.ns-page :is(article, [class*="shadow-"]) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+.ns-page-services .grid > .rounded-xl {
+  border-radius: 0 !important;
+  border-width: 0 0 1px !important;
+  background: transparent !important;
+  padding-inline: 0 !important;
+}
+.ns-page-contact a.rounded-xl {
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.ns-page :is(article, [class*="shadow-"]) {
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
