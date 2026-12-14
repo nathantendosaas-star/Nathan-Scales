@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from 'motion/react';
 
 interface ServicesPageProps {
   onOpenForm: () => void;
@@ -44,17 +43,11 @@ const services = [
 ];
 
 export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
-  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div className="ns-page ns-page-services overflow-hidden bg-[#F4F3EF] text-[#212529]">
       <section className="ns-page-hero relative isolate overflow-hidden bg-[#171916] text-white"><div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"linear-gradient(90deg,rgba(12,16,14,.82),rgba(12,16,14,.36)),linear-gradient(0deg,rgba(12,16,14,.35),transparent 65%),url(https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=85)",backgroundSize:"cover",backgroundPosition:"center"}} />
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="ns-page-hero-content max-w-[850px]"
-        >
+        <div className="ns-page-hero-content max-w-[850px]">
           <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-white/70">
             Capabilities
           </p>
@@ -64,22 +57,13 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
           <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-white/75 sm:text-lg">
             Marketing and technology services designed to make your business easier to understand, trust, and scale.
           </p>
-        </motion.div>
+        </div>
       </section>
 
       <section className="bg-[#0B1220] text-[#F3F6FB]">
         <div className="mx-auto max-w-[1440px] space-y-6 px-6 py-16 sm:space-y-8 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
           {services.map((service, index) => (
-            <motion.article
-              key={service.title}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
-              variants={{
-                visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : index * 0.04 } },
-              }}
-              className="relative isolate overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-6 shadow-[0_25px_75px_rgba(0,0,0,.30),inset_0_1px_0_rgba(255,255,255,.18),inset_0_-1px_0_rgba(0,0,0,.24)] sm:p-9 lg:p-12"
-            >
+            <article key={service.title} className="relative isolate overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-6 shadow-[0_25px_75px_rgba(0,0,0,.30),inset_0_1px_0_rgba(255,255,255,.18),inset_0_-1px_0_rgba(0,0,0,.24)] sm:p-9 lg:p-12">
               <div className="pointer-events-none absolute -right-28 -top-36 -z-10 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
               <div className="grid grid-cols-1 gap-9 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-5">
@@ -116,7 +100,7 @@ export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
                   </div>
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </section>
