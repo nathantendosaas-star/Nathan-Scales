@@ -9,12 +9,12 @@ export default function ContactPage({ onOpenForm }: ContactPageProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
-      <section className="mx-auto max-w-[1440px] px-6 pb-14 pt-12 sm:px-10 sm:pb-20 sm:pt-16 lg:px-16">
+    <div className="overflow-hidden bg-[#F4F3EF] text-white">
+      <section className="relative isolate overflow-hidden bg-[#171916] text-white"><div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"linear-gradient(90deg,rgba(12,16,14,.82),rgba(12,16,14,.36)),linear-gradient(0deg,rgba(12,16,14,.35),transparent 65%),url(https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2200&q=85)",backgroundSize:"cover",backgroundPosition:"center"}} />
         <motion.div initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: shouldReduceMotion ? 0 : .55 }} className="max-w-[900px]">
-          <p className="mb-6 text-xs font-bold uppercase tracking-[.18em] text-[#52616C]">Contact</p>
-          <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[.98] tracking-[-.06em] text-[#212529]">Let’s make something <span className="text-[#788B9A]">work harder.</span></h1>
-          <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-[#4A5258] sm:text-lg">Have a project in mind, an existing site to upgrade, or custom operational software to build? We’d love to discuss the requirements.</p>
+          <p className="mb-6 text-xs font-bold uppercase tracking-[.18em] text-white/70">Contact</p>
+          <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[.98] tracking-[-.06em] text-[#212529]">Let’s make something <span className="text-[#DCE9B4]">work harder.</span></h1>
+          <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-white/75 sm:text-lg">Have a project in mind, an existing site to upgrade, or custom operational software to build? We’d love to discuss the requirements.</p>
         </motion.div>
       </section>
 
