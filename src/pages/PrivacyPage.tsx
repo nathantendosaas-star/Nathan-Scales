@@ -4,7 +4,7 @@ export default function PrivacyPage() {
   useEffect(() => { document.title = 'Privacy Policy | Nathan Scales Marketing'; }, []);
 
   return (
-    <main className="min-h-screen bg-[#FBFBF9] px-6 py-16 text-[#212529] sm:px-10 sm:py-24">
+    <main className="ns-page ns-page-privacy min-h-screen bg-[#FBFBF9] px-6 py-16 text-[#212529] sm:px-10 sm:py-24">
       <article className="mx-auto max-w-4xl">
         <p className="text-xs font-bold uppercase tracking-[.18em] text-[#64748B]">Nathan Scales Marketing · Kampala, Uganda</p>
         <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-.05em] sm:text-6xl">Privacy Policy</h1>
