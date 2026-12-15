@@ -10,11 +10,11 @@ function hasSession(req:any){const raw=String(req.headers.cookie||"").split(";")
 async function securityEvents(res:any){const key=process.env.NSM_ENQUIRIES_SUPABASE_SECRET_KEY||process.env.NSM_ENQUIRIES_SUPABASE_SERVICE_ROLE_KEY||"";if(!key)return res.status(503).json({error:"Storage unavailable."});const url=(process.env.NSM_ENQUIRIES_SUPABASE_URL||"https://iqkkofxozpbkhtnnmtfz.supabase.co").replace(/\/+$/,"");const headers:any={apikey:key,...(!key.startsWith("sb_secret_")?{Authorization:"Bearer "+key}:{})};const r=await fetch(url+"/rest/v1/admin_security_events?select=id,event_type,detail,created_at&order=created_at.desc&limit=50",{headers});if(!r.ok)throw Error("Security events query failed.");return res.status(200).json({events:await r.json()});}
 export default async function handler(req:any,res:any){
  res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
- if(req.method==="GET"){if(req.query?.view==="setup-status"){const c=await getAdminCredentials();return res.status(200).json({initialized:Boolean(c?.setup_completed_at&&c?.totp_secret)});}if(req.query?.view==="security-events"){if(!hasSession(req))return res.status(401).json({error:"Unauthorized."});try{return await securityEvents(res);}catch{return res.status(503).json({error:"Could not load security events."});}}return res.status(400).json({error:"Invalid view."});}
+ if(req.method==="GET"){if(req.query?.view==="setup-status"){try{const c=await getAdminCredentials();return res.status(200).json({initialized:Boolean(c?.setup_completed_at&&c?.totp_secret)});}catch(e){console.error("Admin setup status failed:",e);return res.status(503).json({error:"Setup service is temporarily unavailable."});}}if(req.query?.view==="security-events"){if(!hasSession(req))return res.status(401).json({error:"Unauthorized."});try{return await securityEvents(res);}catch{return res.status(503).json({error:"Could not load security events."});}}return res.status(400).json({error:"Invalid view."});}
  if(req.method!=="POST")return res.status(405).json({error:"Method not allowed."});
  if(!sameOrigin(req))return res.status(403).json({error:"Request origin rejected."});
- if(await checkIp(req))return res.status(429).json({error:"Too many failed attempts from this IP. Try again later."});
  try{
+  if(await checkIp(req))return res.status(429).json({error:"Too many failed attempts from this IP. Try again later."});
   const action=req.body?.action;
   if(action==="initial-begin"){
    const existing=await getAdminCredentials();if(existing?.setup_completed_at){await failAttempt(req,"setup_reclaim_blocked","Attempt to claim an already initialized admin setup");return res.status(409).json({error:"Initial setup is already claimed."});}
