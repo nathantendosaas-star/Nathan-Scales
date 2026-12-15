@@ -129,7 +129,7 @@ export default function AdminPage() {
       .then((response) => response.json())
       .then((payload) => {
         setAuthenticated(Boolean(payload.authenticated));
-        if (payload.authenticated) { void loadAnalytics(30); void loadEnquiries(); fetch('/api/admin/security-events',{credentials:'same-origin'}).then(r=>r.json()).then(d=>setSecurityEvents(Array.isArray(d.events)?d.events:[])).catch(()=>{}); }
+        if (payload.authenticated) { void loadAnalytics(30); void loadEnquiries(); fetch('/api/admin/recovery?view=security-events',{credentials:'same-origin'}).then(r=>r.json()).then(d=>setSecurityEvents(Array.isArray(d.events)?d.events:[])).catch(()=>{}); }
       })
       .catch(() => setAuthenticated(false));
   }, [loadAnalytics, loadEnquiries]);
