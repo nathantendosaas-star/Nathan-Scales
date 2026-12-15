@@ -71,7 +71,7 @@ export default function AdminPage() {
       if (response.status === 401) {
         setAuthenticated(false);
         setData(null);
-    setEnquiries([]);
+        setEnquiries([]);
         return;
       }
       if (!response.ok) throw new Error(payload.error || 'Analytics could not be loaded.');
@@ -170,6 +170,7 @@ export default function AdminPage() {
     await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
     setAuthenticated(false);
     setData(null);
+    setEnquiries([]);
   }
 
   if (authenticated === null) {
@@ -244,7 +245,7 @@ export default function AdminPage() {
                     <select aria-label={'Status for ' + item.contact_name} value={item.status} onChange={(event) => updateEnquiryDraft(item.id, { status: event.target.value as Enquiry['status'] })} className="h-10 rounded-lg border border-white/10 bg-[#101820] px-3 text-xs font-semibold text-white"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="closed">Closed</option><option value="archived">Archived</option></select>
                   </div>
                   <p className="mt-5 whitespace-pre-wrap text-sm leading-6 text-white/75">{item.description}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">{item.email && <a href={'mailto:' + item.email} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#A0BDDB] hover:bg-white/5"><Mail size={13} /> {item.email}</a>}{item.phone && <><a href={'tel:' + item.phone} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#A0BDDB] hover:bg-white/5"><Phone size={13} /> {item.phone}</a><a href={'https://wa.me/' + item.phone.replace(/\\D/g, '')} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#A0BDDB] hover:bg-white/5"><MessageCircle size={13} /> WhatsApp</a></>}</div>
+                  <div className="mt-5 flex flex-wrap gap-2">{item.email && <a href={'mailto:' + item.email} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#A0BDDB] hover:bg-white/5"><Mail size={13} /> {item.email}</a>}{item.phone && <><a href={'tel:' + item.phone} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#A0BDDB] hover:bg-white/5"><Phone size={13} /> {item.phone}</a><a href={'https://wa.me/' + item.phone.replace(/\D/g, '')} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#A0BDDB] hover:bg-white/5"><MessageCircle size={13} /> WhatsApp</a></>}</div>
                   <label className="mt-5 block text-[10px] font-bold uppercase tracking-[.14em] text-white/40">Private follow-up notes<textarea value={item.notes || ''} onChange={(event) => updateEnquiryDraft(item.id, { notes: event.target.value })} rows={2} maxLength={10000} placeholder="Add context from your call or next follow-up…" className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#101820] p-3 text-sm font-normal normal-case tracking-normal text-white outline-none placeholder:text-white/25 focus:border-[#A0BDDB]" /></label>
                   <div className="mt-4 flex justify-end"><button onClick={() => void saveEnquiry(item)} disabled={savingEnquiry === item.id} className="flex h-10 items-center gap-2 rounded-lg bg-[#FB5607] px-4 text-xs font-bold text-[#101820] transition hover:bg-[#ff7130] disabled:opacity-50"><Save size={14} /> {savingEnquiry === item.id ? 'Saving…' : 'Save changes'}</button></div>
                 </article>
