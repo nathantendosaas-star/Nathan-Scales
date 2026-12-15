@@ -48,6 +48,7 @@ function Ranking({ rows, empty }: { rows: Row[]; empty: string }) {
 export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [password, setPassword] = useState('');
+  const [loginMode, setLoginMode] = useState<'password' | 'authenticator'>('password');
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -109,7 +110,7 @@ export default function AdminPage() {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password, code }),
+        body: JSON.stringify({ mode: loginMode, password, code }),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Sign-in failed.');
@@ -143,21 +144,25 @@ export default function AdminPage() {
             <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-xl bg-[#A0BDDB]/10 text-[#A0BDDB]"><LockKeyhole size={22} /></div>
             <p className="text-xs font-bold uppercase tracking-[.16em] text-[#A0BDDB]">Restricted access</p>
             <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight">Private dashboard</h1>
-            <p className="mt-3 text-sm leading-6 text-white/55">Sign in with your admin password and current Google Authenticator code.</p>
+            <p className="mt-3 text-sm leading-6 text-white/55">Choose your sign-in method. You can use your Google Authenticator code on its own if you have forgotten your password.</p>
             <a href="/admin-password-setup.html" className="mt-3 inline-block text-xs font-semibold text-[#A0BDDB] underline underline-offset-4">First-time setup · Generate credentials on this device</a>
-            <form onSubmit={handleLogin} className="mt-8 space-y-5">
-              <label className="block text-xs font-semibold text-white/70">Admin password
+            <div className="mt-7 grid grid-cols-2 gap-2 rounded-xl bg-[#0f1821] p-1">
+              <button type="button" onClick={() => { setLoginMode('password'); setError(''); }} className={`rounded-lg px-3 py-3 text-xs font-semibold transition ${loginMode === 'password' ? 'bg-[#A0BDDB] text-[#101820]' : 'text-white/55 hover:text-white'}`}>Password + code</button>
+              <button type="button" onClick={() => { setLoginMode('authenticator'); setPassword(''); setError(''); }} className={`rounded-lg px-3 py-3 text-xs font-semibold transition ${loginMode === 'authenticator' ? 'bg-[#A0BDDB] text-[#101820]' : 'text-white/55 hover:text-white'}`}>Authenticator only</button>
+            </div>
+            <form onSubmit={handleLogin} className="mt-5 space-y-5">
+              {loginMode === 'password' && <label className="block text-xs font-semibold text-white/70">Admin password
                 <input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-[#0f1821] px-4 text-sm text-white outline-none focus:border-[#A0BDDB]" />
-              </label>
+              </label>}
               <label className="block text-xs font-semibold text-white/70">6-digit authenticator code
                 <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-[#0f1821] px-4 text-sm tracking-[.35em] text-white outline-none focus:border-[#A0BDDB]" />
               </label>
               {error && <p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/10 p-3 text-xs leading-5 text-red-200">{error}</p>}
               <button disabled={busy} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FB5607] text-sm font-bold text-[#101820] transition hover:bg-[#ff7130] disabled:opacity-60">
-                {busy ? 'Verifying…' : 'Unlock dashboard'} <ArrowUpRight size={16} />
+                {busy ? 'Verifying…' : loginMode === 'authenticator' ? 'Sign in with authenticator' : 'Unlock dashboard'} <ArrowUpRight size={16} />
               </button>
             </form>
-            <p className="mt-6 text-center text-[11px] leading-5 text-white/35">Two-factor verification · Session expires automatically after four hours</p>
+            <p className="mt-6 text-center text-[11px] leading-5 text-white/35">{loginMode === 'authenticator' ? 'Authenticator-only recovery · Keep your Google Authenticator account private' : 'Password + two-factor verification'} · Session expires automatically after four hours</p>
           </div>
           <a href="/" className="mt-6 block text-center text-xs text-white/40 hover:text-white">Return to website</a>
         </div>
