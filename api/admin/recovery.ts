@@ -17,7 +17,7 @@ export default async function handler(req:any,res:any){
  try{
   const action=req.body?.action;
   if(action==="initial-begin"){
-   if(await getAdminCredentials())return res.status(409).json({error:"Initial setup is already claimed."});
+   const existing=await getAdminCredentials();if(existing?.setup_completed_at)return res.status(409).json({error:"Initial setup is already claimed."});
    const password=String(req.body?.password||""),phrase=String(req.body?.phrase||"");
    if(!validPassword(password)||phrase.trim().length<24||phrase.length>500)return res.status(400).json({error:"Use a strong password and a security phrase of at least 24 characters."});
    const setupSecret=generateTotpSecret();await initializeAdminCredentials(password,phrase,setupSecret);
