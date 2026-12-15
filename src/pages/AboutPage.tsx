@@ -37,7 +37,7 @@ export default function AboutPage({ onOpenForm }: AboutPageProps) {
       </section>
       <section className="ns-about-principles"><div className="ns-about-section-head"><p className="ns-inner-kicker">What guides the work</p><h2>Principles, not a formula.</h2></div><div className="ns-about-principle-list">{principles.map((item)=><article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>
       <section className="ns-about-process"><div className="ns-about-section-head"><p className="ns-inner-kicker">From thought to execution</p><h2>A process with purpose.</h2></div><div className="ns-about-process-list">{process.map((item)=><article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>
-      <section className="ns-inner-cta"><div><p className="ns-inner-kicker">The next chapter</p><h2>Have something<br/>worth building?</h2></div><div className="ns-inner-cta-aside"><p>Whether you have a clear brief or a question you are still working through, start a conversation and we can take it from there.</p><button onClick={onOpenForm}>Start a project</button><a href="https://nathanscales.vercel.app/who-is-nathan-tendo">Who is Nathan Tendo?</a></div></section>
+      <section className="ns-inner-cta"><div><p className="ns-inner-kicker">The next chapter</p><h2>Have something<br/>worth building?</h2></div><div className="ns-inner-cta-aside"><p>Whether you have a clear brief or a question you are still working through, start a conversation and we can take it from there.</p><button onClick={onOpenForm}>Start a project</button></div></section>
     </div>
   );
 }
