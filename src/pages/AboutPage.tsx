@@ -26,6 +26,15 @@ export default function AboutPage({ onOpenForm }: AboutPageProps) {
         <div className="ns-about-belief-grid"><h2>A brand for people who believe there is <span>another way.</span></h2><div><p>Nathan Scales is being built around a simple belief: worthwhile ideas deserve more than the default answer. We question, explore and make with the intention of turning ambition into considered experiences, systems and ventures.</p><p>The studio is the first expression of that belief—bringing digital presence, growth and technology together in work that is useful, human and thoughtfully made.</p></div></div>
       </section>
       <section className="ns-about-image"><div><p>OUR APPROACH</p><h2>Question by default.<br/><span>Build with intent.</span></h2></div></section>
+      <section className="ns-about-founder" id="founder">
+        <div className="ns-about-founder-mark" aria-hidden="true"><span>NATHAN<br/>SCALES</span><small>AN INDEPENDENT BRAND</small></div>
+        <div className="ns-about-founder-copy">
+          <p className="ns-inner-kicker">Founder / Nathan Tendo</p>
+          <h2>The studio is one expression of a bigger idea.</h2>
+          <p>Nathan Scales is led by Nathan Tendo and built around a point of view that can grow beyond the agency. The work today is where that thinking is tested, made useful and put into practice.</p>
+          <a href="https://nathanscales.vercel.app/who-is-nathan-tendo">Who is Nathan Tendo</a>
+        </div>
+      </section>
       <section className="ns-about-principles"><div className="ns-about-section-head"><p className="ns-inner-kicker">What guides the work</p><h2>Principles, not a formula.</h2></div><div className="ns-about-principle-list">{principles.map((item)=><article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>
       <section className="ns-about-process"><div className="ns-about-section-head"><p className="ns-inner-kicker">From thought to execution</p><h2>A process with purpose.</h2></div><div className="ns-about-process-list">{process.map((item)=><article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>
       <section className="ns-inner-cta"><div><p className="ns-inner-kicker">The next chapter</p><h2>Have something<br/>worth building?</h2></div><div className="ns-inner-cta-aside"><p>Whether you have a clear brief or a question you are still working through, start a conversation and we can take it from there.</p><button onClick={onOpenForm}>Start a project</button><a href="https://nathanscales.vercel.app/who-is-nathan-tendo">Who is Nathan Tendo?</a></div></section>
