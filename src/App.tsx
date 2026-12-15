@@ -5,7 +5,6 @@ import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
-import FloatingCTA from './components/FloatingCTA';
 import HomePage from './pages/HomePage';
 import AuditLandingPage from './pages/AuditLandingPage';
 import ServicesPage from './pages/ServicesPage';
@@ -99,13 +98,8 @@ export default function App() {
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
     window.scrollTo(0, 0);
-    const targetPath = '/' + tab;
+    const targetPath = tab === 'home' ? '/' : `/${tab}`;
     if (window.location.pathname !== targetPath) window.history.pushState({}, '', targetPath);
-  };
-
-  const handleContextNavigation = (tab: string) => {
-    handleTabChange(tab);
-    window.scrollTo(0, 0);
   };
 
   const handleOpenForm = () => {
@@ -144,7 +138,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FBFBF9] text-[#0F172A] font-sans selection:bg-[#0F172A] selection:text-white antialiased flex flex-col justify-between">
       <Header activeTab={activeTab} setActiveTab={handleTabChange} onOpenForm={handleOpenForm} />
-      <main className="pt-24 flex-grow">
+      <main className="flex-grow">
         <div key={activeTab}>
           {renderPage()}
         </div>
@@ -152,7 +146,6 @@ export default function App() {
       <div className="pb-28">
         <Footer setActiveTab={handleTabChange} onOpenForm={handleOpenForm} />
       </div>
-      {!isFormOpen && <FloatingCTA activeTab={activeTab} onNavigate={handleContextNavigation} onOpenForm={handleOpenForm} />}
       <ProjectModal isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
       <AnalyticsConsent />
       <Analytics />

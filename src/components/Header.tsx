@@ -7,7 +7,7 @@ interface HeaderProps {
 }
 
 const navItems = [
-  { id: 'home', label: 'Home', path: '/home', description: 'The thinking behind the work.' },
+  { id: 'home', label: 'Home', path: '/', description: 'The thinking behind the work.' },
   { id: 'services', label: 'What we do', path: '/services', description: 'Strategy, design and connected digital systems.' },
   { id: 'work', label: 'Work', path: '/work', description: 'Selected projects and practical explorations.' },
   { id: 'about', label: 'About', path: '/about', description: 'The studio, its approach and point of view.' },
@@ -19,19 +19,36 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const navigationTimerRef = useRef<number | null>(null);
   const isHome = activeTab === 'home';
 
   const handleNavClick = (id: string, e?: React.MouseEvent) => {
     if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
     if (e) e.preventDefault();
-    setActiveTab(id);
-    setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (navigationTimerRef.current !== null) {
+      window.clearTimeout(navigationTimerRef.current);
+      navigationTimerRef.current = null;
+    }
+    const navigate = () => {
+      navigationTimerRef.current = null;
+      setActiveTab(id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    if (menuOpen) {
+      setMenuOpen(false);
+      navigationTimerRef.current = window.setTimeout(navigate, 280);
+      return;
+    }
+    navigate();
   };
 
   useEffect(() => {
     setMenuOpen(false);
   }, [activeTab]);
+
+  useEffect(() => () => {
+    if (navigationTimerRef.current !== null) window.clearTimeout(navigationTimerRef.current);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -68,12 +85,11 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
     };
   }, [menuOpen]);
 
-  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className={`nsm-site-header ${isHome && !menuOpen ? 'nsm-site-header-home' : ''} ${menuOpen ? 'nsm-site-header-open' : ''}`}>
       <div className="nsm-header-inner">
-        <a href="/home" onClick={(e) => handleNavClick('home', e)} className="nsm-header-brand" aria-label="Nathan Scales Marketing home">
+        <a href="/" onClick={(e) => handleNavClick('home', e)} className="nsm-header-brand" aria-label="Nathan Scales Marketing home">
           <img src="/NSM-logo.svg" alt="" />
           <span className="nsm-header-wordmark">
             <strong>Nathan Scales</strong>
@@ -90,7 +106,13 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
             aria-expanded={menuOpen}
             aria-controls="nsm-site-navigation"
             aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => {
+              if (navigationTimerRef.current !== null) {
+                window.clearTimeout(navigationTimerRef.current);
+                navigationTimerRef.current = null;
+              }
+              setMenuOpen((open) => !open);
+            }}
           >
             <span className="nsm-nav-trigger-label">{menuOpen ? 'Close' : 'Discover'}</span>
             <span className="nsm-nav-trigger-icon" aria-hidden="true"><i /><i /></span>
@@ -136,7 +158,6 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
         </div>
         <div className="nsm-nav-bottom">
           <span>Digital presence · Growth systems · Business technology</span>
-          <button type="button" onClick={() => { closeMenu(); onOpenForm(); }}>Tell us what you’re building</button>
         </div>
       </nav>
     </header>
