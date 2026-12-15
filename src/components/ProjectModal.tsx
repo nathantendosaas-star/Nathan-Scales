@@ -94,7 +94,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
         }),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'We could not send your enquiry. Please try again.');
+      if (!response.ok) throw new Error(result.error || 'We could not save your enquiry. Please try again.');
       trackAnalyticsEvent('lead_form_submit', {
         service: form.service,
         contact_preference: form.preference,
@@ -282,7 +282,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                     )}
                   </motion.div>
                 </AnimatePresence>
-                {status === 'error' && <p role="alert" className="mt-5 border border-[#B64A32]/25 bg-[#F8E9E4] px-4 py-3 text-xs leading-5 text-[#8E3929]">{errorMessage || 'We could not send your enquiry. Please try again.'}</p>}
+                {status === 'error' && <p role="alert" className="mt-5 border border-[#B64A32]/25 bg-[#F8E9E4] px-4 py-3 text-xs leading-5 text-[#8E3929]">{errorMessage || 'We could not save your enquiry. Please try again.'}</p>}
               </div>
 
               <footer className="flex items-center justify-between gap-3 border-t border-[#212529]/10 px-5 py-4 sm:px-8 sm:py-5">
@@ -290,7 +290,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                 {step < 2 ? (
                   <button type="button" onClick={next} disabled={!canContinue} className="inline-flex min-h-12 items-center gap-7 bg-[#212529] px-5 text-xs font-bold text-white transition hover:bg-[#FB5607] hover:text-[#212529] disabled:cursor-not-allowed disabled:opacity-35">Continue <ArrowRight size={16} /></button>
                 ) : (
-                  <button type="submit" disabled={!canContinue || submitting} className="inline-flex min-h-12 items-center gap-6 bg-[#FB5607] px-5 text-xs font-extrabold text-[#212529] transition hover:bg-[#ff7130] disabled:cursor-not-allowed disabled:opacity-40">{submitting ? <><Loader2 className="animate-spin" size={15} /> Sending</> : <>Send enquiry <ArrowRight size={16} /></>}</button>
+                  <button type="submit" disabled={!canContinue || submitting} className="inline-flex min-h-12 items-center gap-6 bg-[#FB5607] px-5 text-xs font-extrabold text-[#212529] transition hover:bg-[#ff7130] disabled:cursor-not-allowed disabled:opacity-40">{submitting ? <><Loader2 className="animate-spin" size={15} /> Submitting</> : <>Send enquiry <ArrowRight size={16} /></>}</button>
                 )}
               </footer>
             </form>
