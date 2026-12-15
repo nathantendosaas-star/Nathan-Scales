@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { getAdminCredentials, verifyAdminPassword, verifyAdminTotp, hashAdminPassword, saveAdminPassword, failAttempt, checkIp, clearAttempts } from "../_lib/admin-credentials";
+import { getAdminCredentials, verifyAdminPassword, verifyAdminTotp, hashAdminPassword, saveAdminPassword, failAttempt, checkIp, clearAttempts, clientIp } from "../_lib/admin-credentials";
 const secret=()=>process.env.ADMIN_SESSION_SECRET||"";
 function sign(payload:string){return createHmac("sha256",secret()).update(payload).digest("base64url");}
 function ticket(scope:string,ipHash:string){const payload=Buffer.from(JSON.stringify({scope,exp:Date.now()+120000,ipHash})).toString("base64url");return payload+"."+sign(payload);}
@@ -20,15 +20,15 @@ export default async function handler(req:any,res:any){
   }
   if(action==="verify-code"){
    if(!verifyAdminTotp(c.totp_secret,String(req.body?.code||""))){await failAttempt(req,"recovery_code_failed","Invalid authenticator recovery code");return res.status(401).json({error:"The authenticator code was not accepted."});}
-   return res.status(200).json({recoveryTicket:ticket("phrase",String(req.headers["x-forwarded-for"]||req.headers["x-real-ip"]||"unknown").split(",")[0].trim())});
+   return res.status(200).json({recoveryTicket:ticket("phrase",clientIp(req))});
   }
   if(action==="verify-phrase"){
-   const t=String(req.body?.recoveryTicket||"");if(!validTicket(t,"phrase",String(req.headers["x-forwarded-for"]||req.headers["x-real-ip"]||"unknown").split(",")[0].trim()))return res.status(401).json({error:"Recovery step expired. Start again with a fresh authenticator code."});
+   const t=String(req.body?.recoveryTicket||"");if(!validTicket(t,"phrase",clientIp(req)))return res.status(401).json({error:"Recovery step expired. Start again with a fresh authenticator code."});
    if(!verifyAdminPassword(String(req.body?.phrase||""),c.security_phrase_hash)){await failAttempt(req,"recovery_phrase_failed","Incorrect security phrase after valid authenticator code");return res.status(401).json({error:"The security phrase was not accepted."});}
-   return res.status(200).json({recoveryTicket:ticket("reset",String(req.headers["x-forwarded-for"]||req.headers["x-real-ip"]||"unknown").split(",")[0].trim())});
+   return res.status(200).json({recoveryTicket:ticket("reset",clientIp(req))});
   }
   if(action==="complete"){
-   const t=String(req.body?.recoveryTicket||"");if(!validTicket(t,"reset",String(req.headers["x-forwarded-for"]||req.headers["x-real-ip"]||"unknown").split(",")[0].trim()))return res.status(401).json({error:"Recovery authorization expired. Start again."});
+   const t=String(req.body?.recoveryTicket||"");if(!validTicket(t,"reset",clientIp(req)))return res.status(401).json({error:"Recovery authorization expired. Start again."});
    const p=String(req.body?.newPassword||"");if(!validPassword(p))return res.status(400).json({error:"Use at least 12 characters with uppercase, lowercase, a number and a special character."});
    await saveAdminPassword(hashAdminPassword(p));await clearAttempts(req);return res.status(200).json({updated:true});
   }
