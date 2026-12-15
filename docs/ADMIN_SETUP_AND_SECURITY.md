@@ -18,11 +18,11 @@ The password setup page is now an authenticated password-change screen at:
 
     /admin-password-setup.html
 
-Enter and confirm a new password there. The server hashes it with PBKDF2-HMAC-SHA-256 (310,000 iterations, random 16-byte salt, 32-byte derived key) and stores only the hash in Supabase. No password hash or TOTP secret needs to be copied into Vercel for subsequent password changes. The existing Google Authenticator pairing remains active when the password changes.
+Enter and confirm a new password there. The server hashes it with PBKDF2-HMAC-SHA-256 (310,000 iterations, random 16-byte salt, 32-byte derived key) and stores only the hash in Supabase. No password hash or TOTP secret needs to be copied into Vercel for subsequent password changes. After saving a password, the same page provisions a fresh Google Authenticator setup key. Add it in Google Authenticator and enter the six-digit code to verify it. The previous TOTP key remains active until the new key is verified, so an incomplete setup does not lock out the account.
 
 `ADMIN_SESSION_SECRET` remains a stable server-only Vercel variable because it signs the four-hour HttpOnly admin session cookie. It is not regenerated or changed during a password update. `NSM_ENQUIRIES_SUPABASE_SECRET_KEY` is the existing server-only key used by the backend to access the private credential row; it must never be exposed to browser code.
 
-The admin setup page requires an authenticated admin session. It does not permit unauthenticated first-time credential claiming. The initial database row is migrated from the existing Vercel password hash and TOTP secret on the first successful admin credential lookup.
+The admin setup page requires an authenticated admin session. It does not permit unauthenticated first-time credential claiming. The initial database row is migrated from the existing Vercel password hash and TOTP secret on the first successful admin credential lookup. TOTP rotation uses a pending secret that is activated only after the user proves possession with a valid six-digit code.
 
 ## Authentication and session protections
 
