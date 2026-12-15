@@ -227,6 +227,7 @@ export default function AdminPage() {
               <option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option>
             </select>
             <button onClick={() => void loadAnalytics(range)} disabled={loading} aria-label="Refresh analytics" className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-[#17212c] text-white/70 hover:text-white disabled:opacity-50"><RefreshCw size={15} className={loading ? 'animate-spin' : ''} /></button>
+            <a href="/admin-password-setup.html" className="flex h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-xs font-semibold text-white/65 hover:text-white"><LockKeyhole size={15} /> Change password</a>
             <button onClick={handleLogout} className="flex h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-xs font-semibold text-white/65 hover:text-white"><LogOut size={15} /> Sign out</button>
           </div>
         </header>
