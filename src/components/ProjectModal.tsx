@@ -32,7 +32,7 @@ const initialState = {
   businessName: '',
   summary: '',
   name: '',
-  preference: 'email' as ContactPreference,
+  preference: '' as ContactPreference | '',
   email: '',
   phone: '',
   website: '',
@@ -66,10 +66,11 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
     ? Boolean(form.service)
     : step === 1
       ? form.summary.trim().length >= 12
-      : Boolean(form.name.trim())
+      : Boolean(form.name.trim()) && Boolean(form.preference)
         && (form.preference === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
           : form.preference === 'phone' ? form.phone.replace(/\D/g, '').length >= 7
-            : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) && form.phone.replace(/\D/g, '').length >= 7);
+            : form.preference === 'both' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) && form.phone.replace(/\D/g, '').length >= 7
+              : false);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
