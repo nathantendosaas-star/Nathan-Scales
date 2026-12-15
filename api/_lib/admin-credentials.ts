@@ -1,4 +1,4 @@
-import { createHmac, pbkdf2Sync, timingSafeEqual } from "node:crypto";
+import { createHmac, pbkdf2Sync, timingSafeEqual, randomBytes } from "node:crypto";
 
 const SUPABASE_URL = (process.env.NSM_ENQUIRIES_SUPABASE_URL || "https://iqkkofxozpbkhtnnmtfz.supabase.co").replace(/\/+$/, "");
 function secretKey() {
@@ -33,12 +33,9 @@ export async function saveAdminPassword(password_hash: string) {
   await db("admin_credentials?id=eq.true", { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ password_hash }) });
 }
 export function hashAdminPassword(password: string): string {
-  const salt = Buffer.from(cryptoRandom(16));
+  const salt = randomBytes(16);
   const derived = pbkdf2Sync(password, salt, 310000, 32, "sha256");
   return "pbkdf2$310000$" + salt.toString("base64url") + "$" + derived.toString("base64url");
-}
-function cryptoRandom(length: number): Uint8Array {
-  return require("node:crypto").randomBytes(length);
 }
 export function verifyAdminPassword(password: string, encoded: string): boolean {
   const parts = encoded.split("$");
