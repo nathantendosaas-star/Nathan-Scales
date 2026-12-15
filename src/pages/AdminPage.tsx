@@ -159,7 +159,7 @@ export default function AdminPage() {
       setAuthenticated(true);
       setPassword('');
       setCode('');
-      await Promise.all([loadAnalytics(range), loadEnquiries()]);
+      await Promise.all([loadAnalytics(range), loadEnquiries(), fetch('/api/admin/security-events',{credentials:'same-origin'}).then(r=>r.json()).then(d=>setSecurityEvents(Array.isArray(d.events)?d.events:[])).catch(()=>{})]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Sign-in failed.');
     } finally {
@@ -190,9 +190,9 @@ export default function AdminPage() {
             <p className="mt-3 text-sm leading-6 text-white/55">Sign in with your admin password and current Google Authenticator code.</p>
             <a href="/admin-password-setup.html" className="mt-3 inline-block text-xs font-semibold text-[#A0BDDB] underline underline-offset-4">First-time setup · Generate credentials on this device</a>
             <form onSubmit={handleLogin} className="mt-5 space-y-5">
-              {loginMode === 'password' && <label className="block text-xs font-semibold text-white/70">Admin password
+              <label className="block text-xs font-semibold text-white/70">Admin password
                 <input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-[#0f1821] px-4 text-sm text-white outline-none focus:border-[#A0BDDB]" />
-              </label>}
+              </label>
               <label className="block text-xs font-semibold text-white/70">6-digit authenticator code
                 <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-[#0f1821] px-4 text-sm tracking-[.35em] text-white outline-none focus:border-[#A0BDDB]" />
               </label>
