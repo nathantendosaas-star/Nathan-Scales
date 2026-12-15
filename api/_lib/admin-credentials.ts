@@ -74,3 +74,24 @@ export function verifyAdminTotp(secret: string, code: string): boolean {
   }
   return false;
 }
+
+export function generateTotpSecret(): string {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const bytes = randomBytes(20);
+  let bits = "";
+  for (const byte of bytes) bits += byte.toString(2).padStart(8, "0");
+  let result = "";
+  for (let i = 0; i < bits.length; i += 5) result += alphabet[parseInt(bits.slice(i, i + 5).padEnd(5, "0"), 2)];
+  return result;
+}
+export async function setPendingTotpSecret(secret: string) {
+  await getAdminCredentials();
+  await db("admin_credentials?id=eq.true", { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ pending_totp_secret: secret }) });
+}
+export async function getPendingTotpSecret(): Promise<string> {
+  const rows = await db("admin_credentials?select=pending_totp_secret&id=eq.true");
+  return Array.isArray(rows) && typeof rows[0]?.pending_totp_secret === "string" ? rows[0].pending_totp_secret : "";
+}
+export async function activatePendingTotpSecret(secret: string) {
+  await db("admin_credentials?id=eq.true", { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ totp_secret: secret, pending_totp_secret: null }) });
+}
