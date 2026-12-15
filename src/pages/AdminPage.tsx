@@ -321,7 +321,7 @@ export default function AdminPage() {
           <div className="mt-8 rounded-2xl border border-white/10 bg-[#17212c] p-8 text-sm text-white/55">
             {loading ? 'Loading analytics…' : 'No analytics data loaded. Check the Vercel API token and project permissions.'}
           </div>
-        )}
+        )
         )}
       </div>
     </main>
