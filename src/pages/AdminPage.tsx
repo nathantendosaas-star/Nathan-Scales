@@ -49,7 +49,6 @@ function Ranking({ rows, empty }: { rows: Row[]; empty: string }) {
 export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [password, setPassword] = useState('');
-  const [loginMode, setLoginMode] = useState<'password' | 'authenticator'>('password');
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -62,6 +61,7 @@ export default function AdminPage() {
   const [enquiriesLoading, setEnquiriesLoading] = useState(false);
   const [enquiriesError, setEnquiriesError] = useState('');
   const [savingEnquiry, setSavingEnquiry] = useState<string | null>(null);
+  const [securityEvents, setSecurityEvents] = useState<{id:number;event_type:string;detail:string;created_at:string}[]>([]);
 
   const loadAnalytics = useCallback(async (days: number) => {
     setLoading(true);
@@ -129,7 +129,7 @@ export default function AdminPage() {
       .then((response) => response.json())
       .then((payload) => {
         setAuthenticated(Boolean(payload.authenticated));
-        if (payload.authenticated) { void loadAnalytics(30); void loadEnquiries(); }
+        if (payload.authenticated) { void loadAnalytics(30); void loadEnquiries(); fetch('/api/admin/security-events',{credentials:'same-origin'}).then(r=>r.json()).then(d=>setSecurityEvents(Array.isArray(d.events)?d.events:[])).catch(()=>{}); }
       })
       .catch(() => setAuthenticated(false));
   }, [loadAnalytics, loadEnquiries]);
@@ -152,7 +152,7 @@ export default function AdminPage() {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: loginMode, password, code }),
+        body: JSON.stringify({ password, code }),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Sign-in failed.');
@@ -187,12 +187,8 @@ export default function AdminPage() {
             <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-xl bg-[#A0BDDB]/10 text-[#A0BDDB]"><LockKeyhole size={22} /></div>
             <p className="text-xs font-bold uppercase tracking-[.16em] text-[#A0BDDB]">Restricted access</p>
             <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight">Private dashboard</h1>
-            <p className="mt-3 text-sm leading-6 text-white/55">Choose your sign-in method. You can use your Google Authenticator code on its own if you have forgotten your password.</p>
+            <p className="mt-3 text-sm leading-6 text-white/55">Sign in with your admin password and current Google Authenticator code.</p>
             <a href="/admin-password-setup.html" className="mt-3 inline-block text-xs font-semibold text-[#A0BDDB] underline underline-offset-4">First-time setup · Generate credentials on this device</a>
-            <div className="mt-7 grid grid-cols-2 gap-2 rounded-xl bg-[#0f1821] p-1">
-              <button type="button" onClick={() => { setLoginMode('password'); setError(''); }} className={`rounded-lg px-3 py-3 text-xs font-semibold transition ${loginMode === 'password' ? 'bg-[#A0BDDB] text-[#101820]' : 'text-white/55 hover:text-white'}`}>Password + code</button>
-              <button type="button" onClick={() => { setLoginMode('authenticator'); setPassword(''); setError(''); }} className={`rounded-lg px-3 py-3 text-xs font-semibold transition ${loginMode === 'authenticator' ? 'bg-[#A0BDDB] text-[#101820]' : 'text-white/55 hover:text-white'}`}>Authenticator only</button>
-            </div>
             <form onSubmit={handleLogin} className="mt-5 space-y-5">
               {loginMode === 'password' && <label className="block text-xs font-semibold text-white/70">Admin password
                 <input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-[#0f1821] px-4 text-sm text-white outline-none focus:border-[#A0BDDB]" />
@@ -202,10 +198,10 @@ export default function AdminPage() {
               </label>
               {error && <p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/10 p-3 text-xs leading-5 text-red-200">{error}</p>}
               <button disabled={busy} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FB5607] text-sm font-bold text-[#101820] transition hover:bg-[#ff7130] disabled:opacity-60">
-                {busy ? 'Verifying…' : loginMode === 'authenticator' ? 'Sign in with authenticator' : 'Unlock dashboard'} <ArrowUpRight size={16} />
+                {busy ? 'Verifying…' : 'Unlock dashboard'} <ArrowUpRight size={16} />
               </button>
             </form>
-            <p className="mt-6 text-center text-[11px] leading-5 text-white/35">{loginMode === 'authenticator' ? 'Authenticator-only recovery · Keep your Google Authenticator account private' : 'Password + two-factor verification'} · Session expires automatically after four hours</p>
+            <p className="mt-4 text-center text-xs"><a href="/admin-password-recovery.html" className="text-[#A0BDDB] underline underline-offset-4">Forgot password? Change password</a></p><p className="mt-4 text-center text-[11px] leading-5 text-white/35">Password + two-factor verification · Session expires automatically after four hours</p>
           </div>
           <a href="/" className="mt-6 block text-center text-xs text-white/40 hover:text-white">Return to website</a>
         </div>
@@ -232,6 +228,7 @@ export default function AdminPage() {
           </div>
         </header>
 
+        {securityEvents.length > 0 && <section className="mt-6 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4"><div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-200"><ShieldCheck size={15}/> Recent security activity</div><p className="mt-1 text-xs text-white/45">Failed sign-in and recovery attempts. IP addresses are stored as keyed hashes, not raw addresses.</p><div className="mt-3 space-y-2">{securityEvents.slice(0,8).map((event)=><div key={event.id} className="flex flex-wrap justify-between gap-2 text-xs"><span className="text-white/75">{event.event_type.replace(/_/g,' ')} · {event.detail}</span><time className="text-white/35">{new Date(event.created_at).toLocaleString()}</time></div>)}</div></section>}
         <nav className="mt-6 flex gap-2 border-b border-white/10 pb-3" aria-label="Dashboard sections">
           <button onClick={() => setActiveTab('traffic')} className={'flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition ' + (activeTab === 'traffic' ? 'bg-[#A0BDDB]/15 text-[#A0BDDB]' : 'text-white/50 hover:bg-white/5 hover:text-white')}><BarChart3 size={15} /> Traffic</button>
           <button onClick={() => { setActiveTab('enquiries'); void loadEnquiries(); }} className={'flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition ' + (activeTab === 'enquiries' ? 'bg-[#A0BDDB]/15 text-[#A0BDDB]' : 'text-white/50 hover:bg-white/5 hover:text-white')}><Inbox size={15} /> Enquiries <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] tabular-nums">{enquiries.filter((item) => item.status === 'new').length}</span></button>
