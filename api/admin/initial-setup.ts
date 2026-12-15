@@ -1,7 +1,9 @@
 import { generateTotpSecret, initializeAdminCredentials, activateInitialTotp, checkIp, failAttempt, getAdminCredentials } from "../_lib/admin-credentials";
+function sameOrigin(req:any){const o=req.headers.origin,h=req.headers["x-forwarded-host"]||req.headers.host;if(!o||!h)return false;try{return new URL(o).host.toLowerCase()===String(h).toLowerCase();}catch{return false;}}
 export default async function handler(req:any,res:any){
  res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
  if(req.method!=="POST")return res.status(405).json({error:"Method not allowed."});
+ if(!sameOrigin(req))return res.status(403).json({error:"Request origin rejected."});
  if(await checkIp(req))return res.status(429).json({error:"Too many failed attempts. Try again later."});
  try{
   const action=req.body?.action;
