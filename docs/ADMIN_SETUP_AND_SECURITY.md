@@ -10,28 +10,19 @@ The route is not linked from public navigation or included in the sitemap. It re
 
 The route name is a convenience, not a secret. Authentication and firewall controls are the security boundary. The previous \`/studio-console-6f2b9d81\` route is removed from Vercel rewrites so it falls through to the site's 404.
 
-## Set up credentials from a phone
+## Admin credential storage and password changes
 
-Open:
+Open the private admin route and sign in using the current password and Google Authenticator code. On first successful login after this migration, the existing server-only `ADMIN_PASSWORD_HASH` and `ADMIN_TOTP_SECRET` values are copied once into the private `public.admin_credentials` Supabase table. The table has RLS enabled, no anon/authenticated policies, and grants access only to the server-side service role.
+
+The password setup page is now an authenticated password-change screen at:
 
     /admin-password-setup.html
 
-This standalone page uses the browser's Web Crypto API to generate:
-- \`ADMIN_PASSWORD_HASH\` — PBKDF2-HMAC-SHA-256, 310,000 iterations, random 16-byte salt, 32-byte derived key.
-- \`ADMIN_TOTP_SECRET\` — random 160-bit Base32 key for Google Authenticator.
-- \`ADMIN_SESSION_SECRET\` — random 256-bit base64url signing secret.
+Enter and confirm a new password there. The server hashes it with PBKDF2-HMAC-SHA-256 (310,000 iterations, random 16-byte salt, 32-byte derived key) and stores only the hash in Supabase. No password hash or TOTP secret needs to be copied into Vercel for subsequent password changes. The existing Google Authenticator pairing remains active when the password changes.
 
-The password is processed locally in the browser and is not sent to the site. The page does not load GA4, external scripts, fonts, images or other remote resources.
+`ADMIN_SESSION_SECRET` remains a stable server-only Vercel variable because it signs the four-hour HttpOnly admin session cookie. It is not regenerated or changed during a password update. `NSM_ENQUIRIES_SUPABASE_SECRET_KEY` is the existing server-only key used by the backend to access the private credential row; it must never be exposed to browser code.
 
-In Vercel → project \`nathan.scales\` → Settings → Environment Variables, add the three generated values and the Vercel API token below to the **Production** environment:
-- \`ADMIN_PASSWORD_HASH\`
-- \`ADMIN_TOTP_SECRET\`
-- \`ADMIN_SESSION_SECRET\`
-- \`VERCEL_ACCESS_TOKEN\`
-
-Create the Vercel token at https://vercel.com/account/tokens, scoped to the Nathan Scales workspace and with the shortest useful expiry. The token is used only by the server-side analytics endpoint. Never paste any of these secrets into GitHub or ChatGPT. After adding them, redeploy Production.
-
-The team and project IDs are supplied as non-secret defaults in the analytics API, so they do not need separate environment variables.
+The admin setup page requires an authenticated admin session. It does not permit unauthenticated first-time credential claiming. The initial database row is migrated from the existing Vercel password hash and TOTP secret on the first successful admin credential lookup.
 
 ## Authentication and session protections
 
