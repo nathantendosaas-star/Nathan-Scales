@@ -1,144 +1,77 @@
-import { motion, useReducedMotion } from 'motion/react';
-
-interface ServicesPageProps {
-  onOpenForm: () => void;
-}
+interface ServicesPageProps { onOpenForm: () => void; }
 
 const services = [
   {
-    title: 'Websites & Digital Presences',
-    tagline: 'High-converting bespoke web design built for commercial credibility and speed.',
-    description: 'We design and build bespoke web presences tailored specifically for business outcomes. Every site is engineered from scratch for rapid load times, mobile excellence, precise brand authority, and visitor conversion.',
-    deliverables: [
-      'Custom Brand & Responsive Layout Architecture',
-      'High-Conversion Landing Page Systems',
-      'Mobile-First Performance Optimization',
-      'SEO-Structured Content & Messaging',
-      'Analytics & Form Conversion Tracking',
-    ],
+    label: "Digital presence",
+    title: "Websites & digital experiences",
+    tagline: "A clearer first impression. A better path to action.",
+    description: "Bespoke websites and landing pages shaped around your offer, your audience and the decisions visitors need to make. Built to communicate clearly, work beautifully on mobile and turn interest into meaningful enquiries.",
+    image: "https://images.unsplash.com/photo-1676919244802-67133cdee053?auto=format&fit=crop&w=1500&q=85",
+    alt: "Colorful glass sculpture with translucent layered forms",
+    deliverables: ["Website strategy and information architecture","Custom responsive website design","Landing pages and enquiry journeys","SEO foundations and structured content","Analytics and conversion tracking"]
   },
   {
-    title: 'Digital Growth & Lead Funnels',
-    tagline: 'Targeted acquisition funnels and verified client lead generation.',
-    description: 'Connecting your offer directly with high-intent decision makers. We design client research pipelines, structure targeted campaign funnels, and optimize visitor qualification so your sales team talks to qualified prospects.',
-    deliverables: [
-      'Cost-Per-Lead (CPL) Acquisition Strategy',
-      'Target B2B Industry & Company Research',
-      'Landing Page Conversion Rate Optimization (CRO)',
-      'Intent-Driven Campaign Architecture',
-      'Multi-Signal Lead Verification Workflows',
-    ],
+    label: "Growth infrastructure",
+    title: "Digital growth & lead systems",
+    tagline: "Connect attention to a more useful next step.",
+    description: "Practical acquisition and qualification systems that help the right people discover your business, understand your offer and move towards a conversation. Research, landing experiences and lead workflows are designed to work together.",
+    image: "https://images.unsplash.com/photo-1783910647117-53c5d9ff2fe2?auto=format&fit=crop&w=1500&q=85",
+    alt: "Vibrant abstract swirl of blue, orange, red and green",
+    deliverables: ["Audience and market research","Campaign and funnel planning","Lead capture and qualification flows","Conversion experience optimisation","Lead verification and CRM handoff"]
   },
   {
-    title: 'Custom Software & Business Systems',
-    tagline: 'Internal operational software, client intake portals, and workflow automation.',
-    description: 'Eliminate operational friction with custom software built specifically around your internal procedures. We develop client discovery portals, automated CRM synchronization, internal dashboards, and custom API integrations.',
-    deliverables: [
-      'Custom Internal Operations Dashboards',
-      'Automated Client Intake & Discovery Overlays',
-      'CRM & Google Workspace Data Integrations',
-      'Custom API Development & Workflow Automation',
-      'Transactional Email & Notification Pipelines',
-    ],
-  },
+    label: "Business technology",
+    title: "Custom software & operations",
+    tagline: "Make the work behind the business work better.",
+    description: "Purpose-built digital tools and automations for the processes that generic software does not quite fit. From client intake to internal dashboards, we connect interfaces, data and workflows around how the business actually operates.",
+    image: "https://images.unsplash.com/photo-1731865241558-058d3cf25a9b?auto=format&fit=crop&w=1500&q=85",
+    alt: "Abstract fabric artwork displayed in a gallery",
+    deliverables: ["Internal dashboards and portals","Client intake and discovery systems","CRM and workspace integrations","API development and workflow automation","Transactional email and notifications"]
+  }
 ];
 
 export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <div className="overflow-hidden bg-[#F4F3EF] text-[#212529]">
-      <section className="mx-auto max-w-[1440px] px-6 pb-16 pt-12 sm:px-10 sm:pb-20 sm:pt-16 lg:px-16 lg:pb-24">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-[850px]"
-        >
-          <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-[#52616C]">
-            Capabilities
-          </p>
-          <h1 className="font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-[#212529]">
-            The right tools for <span className="text-[#788B9A]">what comes next.</span>
-          </h1>
-          <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-[#4A5258] sm:text-lg">
-            Marketing and technology services designed to make your business easier to understand, trust, and scale.
-          </p>
-        </motion.div>
+    <div className="ns-page ns-page-services ns-inner-redesign">
+      <section className="ns-page-hero ns-inner-hero ns-services-hero">
+        <div className="ns-inner-hero-image" aria-hidden="true" />
+        <div className="ns-page-hero-content">
+          <p className="ns-inner-eyebrow">What we do</p>
+          <h1>Digital work,<br/><span>thought through.</span></h1>
+          <p className="ns-inner-hero-summary">Strategy, design and technology for businesses ready to make their next move with more clarity and intent.</p>
+        </div>
+        <div className="ns-inner-hero-foot"><span>Digital presence / Growth / Technology</span><span>Built around the business</span></div>
       </section>
 
-      <section className="bg-[#0B1220] text-[#F3F6FB]">
-        <div className="mx-auto max-w-[1440px] space-y-6 px-6 py-16 sm:space-y-8 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-          {services.map((service, index) => (
-            <motion.article
-              key={service.title}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
-              variants={{
-                visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : index * 0.04 } },
-              }}
-              className="relative isolate overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-6 shadow-[0_25px_75px_rgba(0,0,0,.30),inset_0_1px_0_rgba(255,255,255,.18),inset_0_-1px_0_rgba(0,0,0,.24)] sm:p-9 lg:p-12"
-            >
-              <div className="pointer-events-none absolute -right-28 -top-36 -z-10 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-              <div className="grid grid-cols-1 gap-9 lg:grid-cols-12 lg:gap-12">
-                <div className="lg:col-span-5">
-                  <p className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-[#D2D7DC]">
-                    {index === 0 ? 'Web presence' : index === 1 ? 'Audience & acquisition' : 'Operations & technology'}
-                  </p>
-                  <h2 className="max-w-[17ch] font-display text-[clamp(2rem,3.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-white">
-                    {service.title}
-                  </h2>
-                  <p className="mt-5 max-w-[42ch] text-sm font-medium leading-[1.75] text-white/65 sm:text-base">
-                    {service.tagline}
-                  </p>
-                  <p className="mt-7 max-w-[52ch] text-sm leading-[1.8] text-white/55">
-                    {service.description}
-                  </p>
-                </div>
+      <section className="ns-inner-intro">
+        <p className="ns-inner-kicker">A connected capability</p>
+        <div className="ns-inner-intro-grid">
+          <h2>Not disconnected services.<br/><span>One joined-up system.</span></h2>
+          <p>Customers experience your business as one thing. Your website, marketing, enquiries and internal operations should support that same experience. We bring the pieces together instead of treating each one as a separate project.</p>
+        </div>
+      </section>
 
-                <div className="lg:col-span-7">
-                  <div className="mb-5 flex items-center justify-between gap-4 border-b border-white/15 pb-4">
-                    <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#D2D7DC]">
-                      Capabilities & deliverables
-                    </h3>
-                    <span className="text-[10px] font-medium text-white/35">What we can put to work</span>
-                  </div>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {service.deliverables.map((item) => (
-                      <div
-                        key={item}
-                        className="flex min-h-[76px] items-center rounded-xl border border-white/10 bg-[#252B31]/80 px-4 py-4 text-sm font-medium leading-[1.55] text-white/80 transition-colors duration-200 hover:border-white/35 hover:bg-[#20262C]"
-                      >
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-                </div>
+      <section className="ns-services-index">
+        {services.map((service) => (
+          <article className="ns-service-row" key={service.title}>
+            <div className="ns-service-image"><img src={service.image} alt={service.alt} loading="lazy"/></div>
+            <div className="ns-service-content">
+              <p className="ns-inner-kicker">{service.label}</p>
+              <h2>{service.title}</h2>
+              <h3>{service.tagline}</h3>
+              <p className="ns-service-description">{service.description}</p>
+              <div className="ns-service-deliverables">
+                <p>What this can include</p>
+                <ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>
-            </motion.article>
-          ))}
-        </div>
+            </div>
+          </article>
+        ))}
       </section>
 
-      <section className="bg-[#E8ECEE] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-        <div className="mx-auto flex max-w-[1312px] flex-col items-start justify-between gap-8 rounded-[1.5rem] border border-white/20 bg-[linear-gradient(145deg,#454B52_0%,#343A40_46%,#252B31_100%)] p-7 shadow-[0_24px_65px_rgba(0,0,0,.28),inset_0_1px_0_rgba(255,255,255,.18)] text-[#F3F6FB] sm:p-10 lg:flex-row lg:items-center lg:p-14">
-          <div className="max-w-[650px]">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#D2D7DC]">Start a conversation</p>
-            <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-white">
-              Have a project that needs executing?
-            </h2>
-            <p className="mt-5 text-sm leading-[1.75] text-white/60 sm:text-base">
-              Share your goals and we will discuss the right scope, timeline, and requirements.
-            </p>
-          </div>
-          <button
-            onClick={onOpenForm}
-            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-[#FB5607] px-7 py-3.5 text-sm font-bold text-[#212529] transition-colors hover:bg-[#ff7130] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            Start a project
-          </button>
-        </div>
+      <section className="ns-inner-cta">
+        <div><p className="ns-inner-kicker">Have a challenge in mind?</p><h2>Let’s work out<br/>what it needs.</h2></div>
+        <div className="ns-inner-cta-aside"><p>Tell us what you are trying to improve, build or make possible. We’ll start with the problem, then shape the right scope of work.</p><button onClick={onOpenForm}>Start a project</button></div>
       </section>
     </div>
   );
