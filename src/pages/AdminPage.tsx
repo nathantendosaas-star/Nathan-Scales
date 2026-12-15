@@ -1,7 +1,8 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { Activity, ArrowUpRight, BarChart3, Globe2, LogOut, LockKeyhole, RefreshCw, ShieldCheck, Users } from 'lucide-react';
+import { Activity, ArrowUpRight, BarChart3, Globe2, LogOut, LockKeyhole, RefreshCw, ShieldCheck, Users, Inbox, Mail, Phone, MessageCircle, Save } from 'lucide-react';
 
 type Row = { label: string; visitors: number };
+type Enquiry = { id: string; created_at: string; updated_at: string; service: string; description: string; business_name: string | null; contact_name: string; contact_preference: 'email' | 'phone' | 'both'; email: string | null; phone: string | null; status: 'new' | 'contacted' | 'qualified' | 'closed' | 'archived'; notes: string | null };
 type AnalyticsData = {
   range: number;
   since: string;
@@ -56,6 +57,11 @@ export default function AdminPage() {
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(false);
   const [updatedAt, setUpdatedAt] = useState('');
+  const [activeTab, setActiveTab] = useState<'traffic' | 'enquiries'>('traffic');
+  const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
+  const [enquiriesLoading, setEnquiriesLoading] = useState(false);
+  const [enquiriesError, setEnquiriesError] = useState('');
+  const [savingEnquiry, setSavingEnquiry] = useState<string | null>(null);
 
   const loadAnalytics = useCallback(async (days: number) => {
     setLoading(true);
@@ -66,6 +72,7 @@ export default function AdminPage() {
       if (response.status === 401) {
         setAuthenticated(false);
         setData(null);
+        setEnquiries([]);
         return;
       }
       if (!response.ok) throw new Error(payload.error || 'Analytics could not be loaded.');
@@ -78,6 +85,41 @@ export default function AdminPage() {
     }
   }, []);
 
+  const loadEnquiries = useCallback(async () => {
+    setEnquiriesLoading(true);
+    setEnquiriesError('');
+    try {
+      const response = await fetch('/api/admin/enquiries', { credentials: 'same-origin' });
+      const payload = await response.json();
+      if (response.status === 401) { setAuthenticated(false); return; }
+      if (!response.ok) throw new Error(payload.error || 'Enquiries could not be loaded.');
+      setEnquiries(Array.isArray(payload.enquiries) ? payload.enquiries : []);
+    } catch (err) {
+      setEnquiriesError(err instanceof Error ? err.message : 'Enquiries could not be loaded.');
+    } finally { setEnquiriesLoading(false); }
+  }, []);
+
+  const updateEnquiryDraft = (id: string, changes: Partial<Pick<Enquiry, 'status' | 'notes'>>) => {
+    setEnquiries((current) => current.map((item) => item.id === id ? { ...item, ...changes } : item));
+  };
+
+  async function saveEnquiry(item: Enquiry) {
+    setSavingEnquiry(item.id);
+    setEnquiriesError('');
+    try {
+      const response = await fetch('/api/admin/enquiries', {
+        method: 'PATCH', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: item.id, status: item.status, notes: item.notes || '' }),
+      });
+      const payload = await response.json();
+      if (response.status === 401) { setAuthenticated(false); return; }
+      if (!response.ok) throw new Error(payload.error || 'Enquiry could not be saved.');
+      setEnquiries((current) => current.map((entry) => entry.id === item.id ? payload.enquiry : entry));
+    } catch (err) {
+      setEnquiriesError(err instanceof Error ? err.message : 'Enquiry could not be saved.');
+    } finally { setSavingEnquiry(null); }
+  }
+
   useEffect(() => {
     document.title = 'Private dashboard | Nathan Scales Marketing';
     let robots = document.querySelector('meta[name="robots"]');
@@ -87,10 +129,10 @@ export default function AdminPage() {
       .then((response) => response.json())
       .then((payload) => {
         setAuthenticated(Boolean(payload.authenticated));
-        if (payload.authenticated) void loadAnalytics(30);
+        if (payload.authenticated) { void loadAnalytics(30); void loadEnquiries(); }
       })
       .catch(() => setAuthenticated(false));
-  }, [loadAnalytics]);
+  }, [loadAnalytics, loadEnquiries]);
 
   const totalDailyVisitors = useMemo(
     () => data?.dailyVisitors.reduce((sum, item) => sum + item.visitors, 0) || 0,
@@ -117,7 +159,7 @@ export default function AdminPage() {
       setAuthenticated(true);
       setPassword('');
       setCode('');
-      await loadAnalytics(range);
+      await Promise.all([loadAnalytics(range), loadEnquiries()]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Sign-in failed.');
     } finally {
@@ -129,6 +171,7 @@ export default function AdminPage() {
     await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
     setAuthenticated(false);
     setData(null);
+    setEnquiries([]);
   }
 
   if (authenticated === null) {
@@ -188,9 +231,35 @@ export default function AdminPage() {
           </div>
         </header>
 
-        {error && <div role="alert" className="mt-6 rounded-xl border border-amber-400/20 bg-amber-400/10 p-4 text-sm text-amber-100">{error}</div>}
+        <nav className="mt-6 flex gap-2 border-b border-white/10 pb-3" aria-label="Dashboard sections">
+          <button onClick={() => setActiveTab('traffic')} className={'flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition ' + (activeTab === 'traffic' ? 'bg-[#A0BDDB]/15 text-[#A0BDDB]' : 'text-white/50 hover:bg-white/5 hover:text-white')}><BarChart3 size={15} /> Traffic</button>
+          <button onClick={() => { setActiveTab('enquiries'); void loadEnquiries(); }} className={'flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition ' + (activeTab === 'enquiries' ? 'bg-[#A0BDDB]/15 text-[#A0BDDB]' : 'text-white/50 hover:bg-white/5 hover:text-white')}><Inbox size={15} /> Enquiries <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] tabular-nums">{enquiries.filter((item) => item.status === 'new').length}</span></button>
+        </nav>
+        {activeTab === 'enquiries' ? (
+          <section className="mt-7">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+              <div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#A0BDDB]">Project pipeline</p><h2 className="mt-2 font-display text-2xl font-semibold">Incoming enquiries</h2><p className="mt-1 text-sm text-white/45">Private submissions · newest first · up to 100 records</p></div>
+              <button onClick={() => void loadEnquiries()} disabled={enquiriesLoading} className="flex h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-xs font-semibold text-white/70 hover:text-white disabled:opacity-50"><RefreshCw size={14} className={enquiriesLoading ? 'animate-spin' : ''} /> Refresh</button>
+            </div>
+            {enquiriesError && <div role="alert" className="mb-5 rounded-xl border border-amber-400/20 bg-amber-400/10 p-4 text-sm text-amber-100">{enquiriesError}</div>}
+            {enquiriesLoading && !enquiries.length ? <div className="rounded-2xl border border-white/10 bg-[#17212c] p-8 text-sm text-white/50">Loading enquiries…</div> : enquiries.length ? (
+              <div className="space-y-4">{enquiries.map((item) => (
+                <article key={item.id} className="rounded-2xl border border-white/10 bg-[#17212c] p-5 sm:p-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><span className="text-[10px] font-bold uppercase tracking-[.14em] text-[#A0BDDB]">{item.service}</span><span className="text-[10px] text-white/30">·</span><time className="text-[10px] text-white/40">{new Date(item.created_at).toLocaleString()}</time></div><h3 className="mt-2 text-lg font-semibold text-white">{item.contact_name}</h3><p className="mt-0.5 text-xs text-white/45">{item.business_name || 'Business not provided'}</p></div>
+                    <select aria-label={'Status for ' + item.contact_name} value={item.status} onChange={(event) => updateEnquiryDraft(item.id, { status: event.target.value as Enquiry['status'] })} className="h-10 rounded-lg border border-white/10 bg-[#101820] px-3 text-xs font-semibold text-white"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="closed">Closed</option><option value="archived">Archived</option></select>
+                  </div>
+                  <p className="mt-5 whitespace-pre-wrap text-sm leading-6 text-white/75">{item.description}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">{item.email && <a href={'mailto:' + item.email} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#A0BDDB] hover:bg-white/5"><Mail size={13} /> {item.email}</a>}{item.phone && <><a href={'tel:' + item.phone} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#A0BDDB] hover:bg-white/5"><Phone size={13} /> {item.phone}</a><a href={'https://wa.me/' + item.phone.replace(/\D/g, '')} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#A0BDDB] hover:bg-white/5"><MessageCircle size={13} /> WhatsApp</a></>}</div>
+                  <label className="mt-5 block text-[10px] font-bold uppercase tracking-[.14em] text-white/40">Private follow-up notes<textarea value={item.notes || ''} onChange={(event) => updateEnquiryDraft(item.id, { notes: event.target.value })} rows={2} maxLength={10000} placeholder="Add context from your call or next follow-up…" className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#101820] p-3 text-sm font-normal normal-case tracking-normal text-white outline-none placeholder:text-white/25 focus:border-[#A0BDDB]" /></label>
+                  <div className="mt-4 flex justify-end"><button onClick={() => void saveEnquiry(item)} disabled={savingEnquiry === item.id} className="flex h-10 items-center gap-2 rounded-lg bg-[#FB5607] px-4 text-xs font-bold text-[#101820] transition hover:bg-[#ff7130] disabled:opacity-50"><Save size={14} /> {savingEnquiry === item.id ? 'Saving…' : 'Save changes'}</button></div>
+                </article>
+              ))}</div>
+            ) : <div className="rounded-2xl border border-white/10 bg-[#17212c] p-10 text-center"><Inbox size={24} className="mx-auto text-[#A0BDDB]" /><h3 className="mt-4 text-lg font-semibold">No enquiries yet</h3><p className="mt-2 text-sm text-white/45">New project submissions will appear here automatically.</p></div>}
+          </section>
+        ) : error && <div role="alert" className="mt-6 rounded-xl border border-amber-400/20 bg-amber-400/10 p-4 text-sm text-amber-100">{error}</div>}
 
-        {data ? (
+        {activeTab === 'traffic' && (data ? (
           <>
             <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <section className="rounded-2xl border border-white/10 bg-[#17212c] p-6">
@@ -257,6 +326,7 @@ export default function AdminPage() {
           <div className="mt-8 rounded-2xl border border-white/10 bg-[#17212c] p-8 text-sm text-white/55">
             {loading ? 'Loading analytics…' : 'No analytics data loaded. Check the Vercel API token and project permissions.'}
           </div>
+        )
         )}
       </div>
     </main>
