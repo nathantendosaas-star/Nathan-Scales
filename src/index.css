@@ -1469,3 +1469,9 @@ html.nsm-consent-pending #root>div:first-child{padding-bottom:clamp(176px,24vh,2
  .ns-service-art-foot{margin-top:16px}
 }
 @media(prefers-reduced-motion:reduce){.ns-gallery-card-link .ns-gallery-media .ns-artwork{transition:none}}
+
+/* Keep the audit submit controls clear of the fixed consent prompt on short viewports. */
+html.nsm-consent-pending .ns-page-audit #audit-intake {
+  padding-bottom:clamp(11rem,28vh,15rem) !important;
+  scroll-margin-bottom:clamp(11rem,28vh,15rem);
+}
