@@ -1,78 +1,20 @@
 interface ServicesPageProps { onOpenForm: () => void; }
-
-const services = [
-  {
-    label: "Digital presence",
-    title: "Websites & digital experiences",
-    tagline: "A clearer first impression. A better path to action.",
-    description: "Bespoke websites and landing pages shaped around your offer, your audience and the decisions visitors need to make. Built to communicate clearly, work beautifully on mobile and turn interest into meaningful enquiries.",
-    image: "https://images.unsplash.com/photo-1676919244802-67133cdee053?auto=format&fit=crop&w=1500&q=85",
-    alt: "Colorful glass sculpture with translucent layered forms",
-    deliverables: ["Website strategy and information architecture","Custom responsive website design","Landing pages and enquiry journeys","SEO foundations and structured content","Analytics and conversion tracking"]
-  },
-  {
-    label: "Growth infrastructure",
-    title: "Digital growth & lead systems",
-    tagline: "Connect attention to a more useful next step.",
-    description: "Practical acquisition and qualification systems that help the right people discover your business, understand your offer and move towards a conversation. Research, landing experiences and lead workflows are designed to work together.",
-    image: "https://images.unsplash.com/photo-1783910647117-53c5d9ff2fe2?auto=format&fit=crop&w=1500&q=85",
-    alt: "Vibrant abstract swirl of blue, orange, red and green",
-    deliverables: ["Audience and market research","Campaign and funnel planning","Lead capture and qualification flows","Conversion experience optimisation","Lead verification and CRM handoff"]
-  },
-  {
-    label: "Business technology",
-    title: "Custom software & operations",
-    tagline: "Make the work behind the business work better.",
-    description: "Purpose-built digital tools and automations for the processes that generic software does not quite fit. From client intake to internal dashboards, we connect interfaces, data and workflows around how the business actually operates.",
-    image: "https://images.unsplash.com/photo-1731865241558-058d3cf25a9b?auto=format&fit=crop&w=1500&q=85",
-    alt: "Abstract fabric artwork displayed in a gallery",
-    deliverables: ["Internal dashboards and portals","Client intake and discovery systems","CRM and workspace integrations","API development and workflow automation","Transactional email and notifications"]
-  }
+type ServiceVisualKind = "presence" | "growth" | "systems";
+const services: {label:string;title:string;tagline:string;description:string;visual:ServiceVisualKind;visualDescription:string;bestFor:string;deliverables:string[]}[] = [
+ {label:"Digital presence",title:"Websites & digital experiences",tagline:"A clearer first impression. A better path to action.",description:"Bespoke websites and landing pages shaped around your offer, your audience and the decisions visitors need to make. Built to communicate clearly, work beautifully on mobile and turn interest into meaningful enquiries.",visual:"presence",visualDescription:"An original abstract browser layout illustrating a considered digital experience.",bestFor:"Businesses whose website needs to explain their value clearly and make the next step easier.",deliverables:["Website strategy and information architecture","Custom responsive website design","Landing pages and enquiry journeys","SEO foundations and structured content","Analytics and conversion tracking"]},
+ {label:"Growth infrastructure",title:"Digital growth & lead systems",tagline:"Connect attention to a more useful next step.",description:"Practical acquisition and qualification systems that help the right people discover your business, understand your offer and move towards a conversation. Research, landing experiences and lead workflows are designed to work together.",visual:"growth",visualDescription:"An original three-stage journey diagram showing discovery, understanding and enquiry.",bestFor:"Teams that attract attention but need a clearer, more reliable route from interest to qualified enquiry.",deliverables:["Audience and market research","Campaign and funnel planning","Lead capture and qualification flows","Conversion experience optimisation","Lead verification and CRM handoff"]},
+ {label:"Business technology",title:"Custom software & operations",tagline:"Make the work behind the business work better.",description:"Purpose-built digital tools and automations for the processes that generic software does not quite fit. From client intake to internal dashboards, we connect interfaces, data and workflows around how the business actually operates.",visual:"systems",visualDescription:"An original operations dashboard illustration with connected status rows and a simple activity chart.",bestFor:"Businesses with repeatable processes that create avoidable admin, manual handoffs or information gaps.",deliverables:["Internal dashboards and portals","Client intake and discovery systems","CRM and workspace integrations","API development and workflow automation","Transactional email and notifications"]}
 ];
-
-export default function ServicesPage({ onOpenForm }: ServicesPageProps) {
-  return (
-    <div className="ns-page ns-page-services ns-inner-redesign">
-      <section className="ns-page-hero ns-inner-hero ns-services-hero">
-        <div className="ns-inner-hero-image" aria-hidden="true" />
-        <div className="ns-page-hero-content">
-          <p className="ns-inner-eyebrow">What we do</p>
-          <h1>Digital work,<br/><span>thought through.</span></h1>
-          <p className="ns-inner-hero-summary">Strategy, design and technology for businesses ready to make their next move with more clarity and intent.</p>
-        </div>
-        <div className="ns-inner-hero-foot"><span>Digital presence / Growth / Technology</span><span>Built around the business</span></div>
-      </section>
-
-      <section className="ns-inner-intro">
-        <p className="ns-inner-kicker">A connected capability</p>
-        <div className="ns-inner-intro-grid">
-          <h2>Not disconnected services.<br/><span>One joined-up system.</span></h2>
-          <p>Customers experience your business as one thing. Your website, marketing, enquiries and internal operations should support that same experience. We bring the pieces together instead of treating each one as a separate project.</p>
-        </div>
-      </section>
-
-      <section className="ns-services-index">
-        {services.map((service) => (
-          <article className="ns-service-row" key={service.title}>
-            <div className="ns-service-image"><img src={service.image} alt={service.alt} loading="lazy"/></div>
-            <div className="ns-service-content">
-              <p className="ns-inner-kicker">{service.label}</p>
-              <h2>{service.title}</h2>
-              <h3>{service.tagline}</h3>
-              <p className="ns-service-description">{service.description}</p>
-              <div className="ns-service-deliverables">
-                <p>What this can include</p>
-                <ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
-              </div>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <section className="ns-inner-cta">
-        <div><p className="ns-inner-kicker">Have a challenge in mind?</p><h2>Let’s work out<br/>what it needs.</h2></div>
-        <div className="ns-inner-cta-aside"><p>Tell us what you are trying to improve, build or make possible. We’ll start with the problem, then shape the right scope of work.</p><button onClick={onOpenForm}>Start a project</button></div>
-      </section>
-    </div>
-  );
+function ServiceVisual({kind}:{kind:ServiceVisualKind}) {
+ if(kind==="presence") return <div className="ns-service-art ns-service-art-presence" aria-hidden="true"><div className="ns-service-browser-bar"><span/><span/><span/><small>YOUR NEXT CHAPTER</small></div><div className="ns-service-browser-body"><p>DESIGNED AROUND THE CUSTOMER</p><strong>Make the value<br/>easy to see.</strong><div className="ns-service-browser-rule"/><div className="ns-service-browser-footer"><i/><i/><b>EXPLORE THE OFFER</b></div></div></div>;
+ if(kind==="growth") return <div className="ns-service-art ns-service-art-growth" aria-hidden="true"><p className="ns-service-art-kicker">A CONNECTED CUSTOMER JOURNEY</p><div className="ns-service-flow"><div><small>01</small><strong>Discover</strong><span>Reach</span></div><i/><div><small>02</small><strong>Understand</strong><span>Clarity</span></div><i/><div><small>03</small><strong>Enquire</strong><span>Action</span></div></div><p className="ns-service-art-foot">ATTENTION → CONTEXT → CONVERSATION</p></div>;
+ return <div className="ns-service-art ns-service-art-systems" aria-hidden="true"><div className="ns-service-system-head"><span>OPERATIONS / OVERVIEW</span><b>LIVE SYSTEM</b></div><div className="ns-service-system-metrics"><div><small>WORKFLOWS</small><strong>Connected</strong></div><div><small>HANDOFFS</small><strong>Structured</strong></div></div><div className="ns-service-system-chart"><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="ns-service-system-rows"><span><i/> Enquiry received <b>Captured</b></span><span><i/> Details checked <b>Verified</b></span><span><i/> Next step assigned <b>Routed</b></span></div></div>;
+}
+export default function ServicesPage({onOpenForm}:ServicesPageProps) {
+ return <div className="ns-page ns-page-services ns-inner-redesign">
+  <section className="ns-page-hero ns-inner-hero ns-services-hero"><div className="ns-inner-hero-image" aria-hidden="true"/><div className="ns-page-hero-content"><p className="ns-inner-eyebrow">What we do</p><h1>Digital work,<br/><span>thought through.</span></h1><p className="ns-inner-hero-summary">Strategy, design and technology for businesses ready to make their next move with more clarity and intent.</p></div><div className="ns-inner-hero-foot"><span>Digital presence / Growth / Technology</span><span>Built around the business</span></div></section>
+  <section className="ns-inner-intro"><p className="ns-inner-kicker">A connected capability</p><div className="ns-inner-intro-grid"><h2>Not disconnected services.<br/><span>One joined-up system.</span></h2><p>Customers experience your business as one thing. Your website, marketing, enquiries and internal operations should support that same experience. We bring the pieces together instead of treating each one as a separate project.</p></div></section>
+  <section className="ns-services-index">{services.map(service=><article className="ns-service-row" key={service.title}><div className={"ns-service-image ns-service-visual ns-service-visual-"+service.visual} role="img" aria-label={service.visualDescription}><ServiceVisual kind={service.visual}/></div><div className="ns-service-content"><p className="ns-inner-kicker">{service.label}</p><h2>{service.title}</h2><h3>{service.tagline}</h3><p className="ns-service-fit"><strong>Best for:</strong> {service.bestFor}</p><p className="ns-service-description">{service.description}</p><div className="ns-service-deliverables"><p>What you leave with</p><ul>{service.deliverables.map(item=><li key={item}>{item}</li>)}</ul></div></div></article>)}</section>
+  <section className="ns-inner-cta"><div><p className="ns-inner-kicker">Have a challenge in mind?</p><h2>Let’s work out<br/>what it needs.</h2></div><div className="ns-inner-cta-aside"><p>Tell us what you are trying to improve, build or make possible. We’ll start with the problem, then shape the right scope of work.</p><button onClick={onOpenForm}>Start a project</button></div></section>
+ </div>;
 }

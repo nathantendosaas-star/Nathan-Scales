@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/Sitemap.xml",
       "destination": "/sitemap.xml",
       "permanent": true

@@ -128,7 +128,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#171916]/75 p-0 backdrop-blur-md sm:p-5"
+      className="fixed inset-0 z-[var(--nsm-z-modal)] flex items-center justify-center bg-[#171916]/75 p-0 backdrop-blur-md sm:p-5"
       onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
       <motion.div
@@ -156,7 +156,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
           <div className="relative z-10 flex items-center justify-between border-t border-white/15 pt-5 text-[9px] font-bold uppercase tracking-[.16em] text-white/45">
             <span>Project enquiry</span><span>01 — 03</span>
           </div>
-          <Sparkles className="absolute bottom-24 right-9 h-7 w-7 text-[#FB5607]" strokeWidth={1.2} />
+          <Sparkles className="absolute bottom-24 right-9 h-7 w-7 text-[#8A626B]" strokeWidth={1.2} />
         </aside>
 
         <div className="flex min-h-0 flex-1 flex-col">
@@ -167,7 +167,9 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
             </div>
             <div className="hidden text-[10px] font-bold uppercase tracking-[.16em] text-[#737C80] sm:block">Project enquiry / 2026</div>
             <div className="flex items-center gap-4">
-              <span className="text-[10px] font-bold uppercase tracking-[.12em] text-[#737C80]">Step {step + 1} of 3</span>
+              <AnimatePresence mode="wait">
+                <motion.span key={step} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.25 }} className="text-[10px] font-bold uppercase tracking-[.12em] text-[#737C80]">Step {step + 1} of 3</motion.span>
+              </AnimatePresence>
               <button type="button" onClick={onClose} aria-label="Close enquiry" className="grid h-9 w-9 place-items-center border border-[#212529]/15 text-[#212529] transition hover:bg-[#212529] hover:text-white">
                 <X size={17} />
               </button>
@@ -178,7 +180,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
             <div className="flex gap-2" aria-label={'Step ' + (step + 1) + ' of 3'}>
               {[0, 1, 2].map((item) => (
                 <div key={item} className="h-[3px] flex-1 overflow-hidden bg-[#212529]/10">
-                  <motion.div className="h-full bg-[#FB5607]" initial={false} animate={{ width: item <= step ? '100%' : '0%' }} transition={{ duration: 0.3 }} />
+                  <motion.div className="h-full bg-[#F9CDCD]" initial={false} animate={{ width: item <= step ? '100%' : '0%' }} transition={{ duration: 0.3 }} />
                 </div>
               ))}
             </div>
@@ -190,7 +192,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
               <p className="mb-4 text-[10px] font-bold uppercase tracking-[.18em] text-[#69766A]">Enquiry received</p>
               <h2 className="max-w-[540px] font-display text-4xl font-semibold leading-[.98] tracking-[-.065em] sm:text-6xl">Thanks, {form.name.split(' ')[0]}.</h2>
               <p className="mt-6 max-w-[470px] text-sm leading-7 text-[#59636A]">Your details are with us. We’ll get back to you using your selected contact method.</p>
-              <button type="button" onClick={onClose} className="mt-9 inline-flex min-h-12 items-center gap-8 bg-[#212529] px-5 text-xs font-bold text-white transition hover:bg-[#FB5607]">Close <ArrowRight size={16} /></button>
+              <button type="button" onClick={onClose} className="mt-9 inline-flex min-h-12 items-center gap-8 bg-[#212529] px-5 text-xs font-bold text-white transition hover:bg-[#F9CDCD]">Close <ArrowRight size={16} /></button>
             </motion.div>
           ) : (
             <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
@@ -201,7 +203,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                     initial={{ opacity: 0, x: 14 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -10 }}
-                    transition={{ duration: 0.2 }}
+                    transition={{ duration: 0.25 }}
                   >
                     {step === 0 && (
                       <section>
@@ -216,7 +218,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                               <button key={item.id} type="button" onClick={() => update('service', item.id)} aria-pressed={selected} className={'group flex min-h-[104px] items-start gap-4 border p-4 text-left transition sm:p-5 ' + (selected ? 'border-[#212529] bg-white shadow-[inset_0_0_0_1px_#212529]' : 'border-[#212529]/15 bg-white/45 hover:border-[#212529]/45 hover:bg-white')}>
                                 <span className={'mt-0.5 grid h-10 w-10 shrink-0 place-items-center ' + (selected ? 'bg-[#212529] text-white' : 'bg-[#E8E7E0] text-[#212529]')}><Icon size={18} strokeWidth={1.7} /></span>
                                 <span className="min-w-0 flex-1"><span className="block font-display text-base font-semibold tracking-[-.035em]">{item.title}</span><span className="mt-1 block text-xs leading-5 text-[#737C80]">{item.detail}</span></span>
-                                <span className={'mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border ' + (selected ? 'border-[#FB5607] bg-[#FB5607] text-white' : 'border-[#212529]/25 text-transparent')}><Check size={12} /></span>
+                                <span className={'mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border ' + (selected ? 'border-[#F9CDCD] bg-[#F9CDCD] text-[#212529]' : 'border-[#212529]/25 text-transparent')}><Check size={12} /></span>
                               </button>
                             );
                           })}
@@ -230,7 +232,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                         <h2 id="project-intake-title" className="max-w-[560px] font-display text-[2.4rem] font-semibold leading-[.98] tracking-[-.065em] sm:text-[3.5rem]">Give us the short version.</h2>
                         <p className="mt-4 text-sm leading-6 text-[#697278]">What are you trying to improve, build or make easier? A few sentences are enough.</p>
                         <div className="mt-8">
-                          <label htmlFor="project-summary" className="mb-2 block text-[10px] font-bold uppercase tracking-[.13em] text-[#59636A]">What should we know? <span className="text-[#FB5607]">*</span></label>
+                          <label htmlFor="project-summary" className="mb-2 block text-[10px] font-bold uppercase tracking-[.13em] text-[#59636A]">What should we know? <span className="text-[#8A626B]">*</span></label>
                           <textarea id="project-summary" value={form.summary} onChange={(event) => update('summary', event.target.value)} minLength={12} maxLength={1200} required rows={4} placeholder="We need a better way to capture enquiries and follow up with potential customers..." className="w-full resize-y border border-[#212529]/20 bg-white/70 px-4 py-4 text-sm leading-6 text-[#212529] outline-none transition placeholder:text-[#9AA1A2] focus:border-[#212529] focus:bg-white" />
                           <div className="mt-2 flex justify-between gap-4 text-[10px] text-[#858D90]"><span>Keep it simple. We’ll ask more if we need to.</span><span>{form.summary.length}/1200</span></div>
                         </div>
@@ -260,18 +262,18 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                         </div>
                         <div className="mt-7 grid gap-5 sm:grid-cols-2">
                           <div className={form.preference === 'phone' ? 'sm:col-span-2' : ''}>
-                            <label htmlFor="contact-name" className="mb-2 block text-[10px] font-bold uppercase tracking-[.13em] text-[#59636A]">Your name <span className="text-[#FB5607]">*</span></label>
+                            <label htmlFor="contact-name" className="mb-2 block text-[10px] font-bold uppercase tracking-[.13em] text-[#59636A]">Your name <span className="text-[#8A626B]">*</span></label>
                             <input id="contact-name" autoComplete="name" required value={form.name} onChange={(event) => update('name', event.target.value)} maxLength={100} placeholder="What should we call you?" className="h-12 w-full border border-[#212529]/20 bg-white/70 px-4 text-sm outline-none transition placeholder:text-[#9AA1A2] focus:border-[#212529] focus:bg-white" />
                           </div>
                           {(form.preference === 'email' || form.preference === 'both') && (
                             <div>
-                              <label htmlFor="contact-email" className="mb-2 block text-[10px] font-bold uppercase tracking-[.13em] text-[#59636A]">Email address <span className="text-[#FB5607]">*</span></label>
+                              <label htmlFor="contact-email" className="mb-2 block text-[10px] font-bold uppercase tracking-[.13em] text-[#59636A]">Email address <span className="text-[#8A626B]">*</span></label>
                               <input id="contact-email" type="email" autoComplete="email" required value={form.email} onChange={(event) => update('email', event.target.value)} maxLength={254} placeholder="you@example.com" className="h-12 w-full border border-[#212529]/20 bg-white/70 px-4 text-sm outline-none transition placeholder:text-[#9AA1A2] focus:border-[#212529] focus:bg-white" />
                             </div>
                           )}
                           {(form.preference === 'phone' || form.preference === 'both') && (
                             <div>
-                              <label htmlFor="contact-phone" className="mb-2 block text-[10px] font-bold uppercase tracking-[.13em] text-[#59636A]">Phone / WhatsApp <span className="text-[#FB5607]">*</span></label>
+                              <label htmlFor="contact-phone" className="mb-2 block text-[10px] font-bold uppercase tracking-[.13em] text-[#59636A]">Phone / WhatsApp <span className="text-[#8A626B]">*</span></label>
                               <input id="contact-phone" type="tel" autoComplete="tel" required value={form.phone} onChange={(event) => update('phone', event.target.value)} maxLength={30} placeholder="+256 7XX XXX XXX" className="h-12 w-full border border-[#212529]/20 bg-white/70 px-4 text-sm outline-none transition placeholder:text-[#9AA1A2] focus:border-[#212529] focus:bg-white" />
                             </div>
                           )}
@@ -285,14 +287,14 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                 {status === 'error' && <p role="alert" className="mt-5 border border-[#B64A32]/25 bg-[#F8E9E4] px-4 py-3 text-xs leading-5 text-[#8E3929]">{errorMessage || 'We could not save your enquiry. Please try again.'}</p>}
               </div>
 
-              <footer className="flex items-center justify-between gap-3 border-t border-[#212529]/10 px-5 py-4 sm:px-8 sm:py-5">
+              <div role="group" aria-label="Project enquiry navigation" className="flex items-center justify-between gap-3 border-t border-[#212529]/10 px-5 py-4 sm:px-8 sm:py-5">
                 <button type="button" onClick={goBack} className="inline-flex min-h-11 items-center gap-2 px-2 text-xs font-bold text-[#59636A] transition hover:text-[#212529]"><ArrowLeft size={15} /> {step === 0 ? 'Cancel' : 'Back'}</button>
                 {step < 2 ? (
-                  <button type="button" onClick={next} disabled={!canContinue} className="inline-flex min-h-12 items-center gap-7 bg-[#212529] px-5 text-xs font-bold text-white transition hover:bg-[#FB5607] hover:text-[#212529] disabled:cursor-not-allowed disabled:opacity-35">Continue <ArrowRight size={16} /></button>
+                  <button type="button" onClick={next} disabled={!canContinue} className="inline-flex min-h-12 items-center gap-7 bg-[#212529] px-5 text-xs font-bold text-white transition hover:bg-[#FBE5E5] hover:text-[#212529] disabled:cursor-not-allowed disabled:opacity-35">Continue <ArrowRight size={16} /></button>
                 ) : (
-                  <button type="submit" disabled={!canContinue || submitting} className="inline-flex min-h-12 items-center gap-6 bg-[#FB5607] px-5 text-xs font-extrabold text-[#212529] transition hover:bg-[#ff7130] disabled:cursor-not-allowed disabled:opacity-40">{submitting ? <><Loader2 className="animate-spin" size={15} /> Submitting</> : <>Send enquiry <ArrowRight size={16} /></>}</button>
+                  <button type="submit" disabled={!canContinue || submitting} className="inline-flex min-h-12 items-center gap-6 bg-[#F9CDCD] px-5 text-xs font-extrabold text-[#212529] transition hover:bg-[#F2BFC4] disabled:cursor-not-allowed disabled:opacity-40">{submitting ? <><Loader2 className="animate-spin" size={15} /> Submitting</> : <>Send enquiry <ArrowRight size={16} /></>}</button>
                 )}
-              </footer>
+              </div>
             </form>
           )}
           <div className="border-t border-[#212529]/10 px-5 py-2.5 text-[9px] text-[#858D90] sm:px-8">By continuing, you acknowledge our <a href="/privacy" target="_blank" rel="noreferrer" className="font-bold text-[#59636A] underline underline-offset-2">Privacy Policy</a>.</div>

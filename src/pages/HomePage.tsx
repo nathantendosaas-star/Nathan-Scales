@@ -34,6 +34,19 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   };
 
+  const navigateToWorkItem = (id: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setActiveTab('work');
+    window.setTimeout(() => {
+      window.history.replaceState({}, '', `/work#${id}`);
+      document.getElementById(id)?.scrollIntoView({
+        behavior: reduce ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }, 0);
+  };
+
   return <div className="ns-home ns-home-v2">
     <section className="ns-opening-v2 ns-opening-image-hero">
       <div className="ns-opening-v2-inner">
@@ -43,7 +56,6 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
             <p className="ns-eyebrow">A studio for what comes next.</p>
             <h1>Question<br/>the <em>default.</em></h1>
             <p className="ns-opening-desc">Strategy, design and technology—connected to turn ambitious ideas into useful experiences and systems.</p>
-            <button className="ns-clean-link ns-clean-link-light" onClick={onOpenForm}>Start a project</button>
           </div>
 
         </div>
@@ -67,16 +79,22 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
       <Reveal className="ns-work-v2-heading"><h2>Ideas,<br/><em>made tangible.</em></h2><p>Selected internal systems and concept directions from the studio.</p></Reveal>
       <div className="ns-gallery-v2">
         <Reveal className="ns-gallery-item ns-gallery-item-wide">
-          <div className="ns-gallery-media"><IntelligenceVisual/></div>
-          <div className="ns-gallery-caption"><div><small>INTERNAL SYSTEM</small><h3>Lead intelligence</h3></div><span>Research / Automation / CRM</span></div>
+          <a href="/work#lead-research-engine" onClick={(e) => navigateToWorkItem('lead-research-engine', e)} className="ns-gallery-card-link" aria-label="Explore Lead intelligence on the Work page">
+            <div className="ns-gallery-media"><IntelligenceVisual/></div>
+            <div className="ns-gallery-caption"><div><small>INTERNAL SYSTEM</small><h3>Lead intelligence</h3></div><span>Research / Automation / CRM</span></div>
+          </a>
         </Reveal>
         <Reveal className="ns-gallery-item ns-gallery-item-tall" delay={.08}>
-          <div className="ns-gallery-media"><PortalVisual/></div>
-          <div className="ns-gallery-caption"><div><small>CONCEPT DIRECTION</small><h3>Commercial portal</h3></div><span>Digital experience / Enquiry</span></div>
+          <a href="/work#construction-portal" onClick={(e) => navigateToWorkItem('construction-portal', e)} className="ns-gallery-card-link" aria-label="Explore Commercial portal on the Work page">
+            <div className="ns-gallery-media"><PortalVisual/></div>
+            <div className="ns-gallery-caption"><div><small>CONCEPT DIRECTION</small><h3>Commercial portal</h3></div><span>Digital experience / Enquiry</span></div>
+          </a>
         </Reveal>
         <Reveal className="ns-gallery-item ns-gallery-item-offset" delay={.04}>
-          <div className="ns-gallery-media"><DiscoveryVisual/></div>
-          <div className="ns-gallery-caption"><div><small>INTERNAL SYSTEM</small><h3>Client discovery</h3></div><span>Product design / Qualification</span></div>
+          <a href="/work#intake-modal-engine" onClick={(e) => navigateToWorkItem('intake-modal-engine', e)} className="ns-gallery-card-link" aria-label="Explore Client discovery on the Work page">
+            <div className="ns-gallery-media"><DiscoveryVisual/></div>
+            <div className="ns-gallery-caption"><div><small>INTERNAL SYSTEM</small><h3>Client discovery</h3></div><span>Product design / Qualification</span></div>
+          </a>
         </Reveal>
       </div>
       <div className="ns-gallery-note"><span>NO FICTIONAL CLIENT RESULTS. JUST THE WORK.</span><a href="/work" onClick={e => navigateTo('work',e)}>Explore the work</a></div>
