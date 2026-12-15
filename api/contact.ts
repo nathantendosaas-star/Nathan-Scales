@@ -38,13 +38,13 @@ export default async function handler(req: any, res: any) {
   if (summary.length < 12) return sendError(res, 400, "Please add a short description so we understand what you need.");
   if (!["email", "phone", "both"].includes(preference)) return sendError(res, 400, "Please choose how you would like us to reach you.");
 
-  const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
-  const validPhone = /^[+()\\d\\s.-]{7,40}$/.test(phone) && phone.replace(/\\D/g, "").length >= 7;
+  const validEmail = /^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email);
+  const validPhone = /^[+()\d\s.-]{7,40}$/.test(phone) && phone.replace(/\\D/g, "").length >= 7;
   if ((preference === "email" || preference === "both") && !validEmail) return sendError(res, 400, "Please enter a valid email address.");
   if ((preference === "phone" || preference === "both") && !validPhone) return sendError(res, 400, "Please enter a valid phone or WhatsApp number.");
 
   try {
-    const rows = await enquiriesDbRequest("enquiries", {
+    await enquiriesDbRequest("enquiries", {
       method: "POST",
       body: {
         service,
