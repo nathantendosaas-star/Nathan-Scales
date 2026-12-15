@@ -60,17 +60,21 @@ export default function handler(req: any, res: any) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
   if (!sameOrigin(req)) return res.status(403).json({ error: 'Request origin rejected.' });
+  const mode = req.body?.mode === 'authenticator' ? 'authenticator' : 'password';
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
   const code = typeof req.body?.code === 'string' ? req.body.code.trim() : '';
-  if (password.length < 12 || password.length > 256 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password) || !/[^A-Za-z0-9]/.test(password) || !/^\d{6}$/.test(code)) {
-    return res.status(400).json({ error: 'Use a password with at least 12 characters, uppercase and lowercase letters, a number and a special character, plus your current six-digit authenticator code.' });
+  if (!/^\d{6}$/.test(code)) {
+    return res.status(400).json({ error: 'Enter the current six-digit Google Authenticator code.' });
+  }
+  if (mode === 'password' && (password.length < 12 || password.length > 256 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password) || !/[^A-Za-z0-9]/.test(password))) {
+    return res.status(400).json({ error: 'Enter your admin password and current six-digit authenticator code.' });
   }
   try {
-    const passwordValid = verifyPassword(password);
     const totpSecret = process.env.ADMIN_TOTP_SECRET || '';
     if (!totpSecret) throw new Error('ADMIN_TOTP_SECRET is not configured.');
     const codeValid = verifyTotp(totpSecret, code);
-    if (!passwordValid || !codeValid) return res.status(401).json({ error: 'The credentials were not accepted.' });
+    const passwordValid = mode === 'authenticator' ? true : verifyPassword(password);
+    if (!passwordValid || !codeValid) return res.status(401).json({ error: 'The sign-in details were not accepted.' });
     res.setHeader('Set-Cookie', COOKIE_NAME + '=' + createSession() + '; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=' + SESSION_SECONDS);
     return res.status(200).json({ authenticated: true });
   } catch (error) {
