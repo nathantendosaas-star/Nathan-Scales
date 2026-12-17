@@ -56,11 +56,11 @@ export default function WorkPage({ onOpenForm }: WorkPageProps) {
         <div className="ns-inner-hero-foot"><span>Selected projects</span><span>Concepts / Internal systems</span></div>
       </section>
       <section className="ns-work-intro"><p className="ns-inner-kicker">A note on the work</p><div className="ns-inner-intro-grid"><h2>Show the thinking.<br/><span>Be clear about the work.</span></h2><p>This page currently features internal systems and concept directions—not a list of claimed client outcomes. As commissioned work is completed and approved for display, it can be added here with its real context and results.</p></div></section>
-      <section className="ns-work-index">
+      <section className="ns-work-index" aria-label="Selected project explorations">
         <div className="ns-work-index-head"><p className="ns-inner-kicker">Explore the projects</p><div className="ns-work-filters" role="group" aria-label="Filter projects">{filters.map((item)=><button key={item.id} onClick={()=>setFilter(item.id)} aria-pressed={filter===item.id}>{item.label}</button>)}</div></div>
         <div className="ns-work-list">
-          {visible.map((project)=><article id={project.id} tabIndex={-1} className="ns-work-project" key={project.id}>
-            <div className="ns-work-project-visual"><ProjectVisual kind={project.visual}/></div>
+          {visible.map((project)=><article id={project.id} data-project={project.id} tabIndex={-1} className="ns-work-project" key={project.id}>
+            <div className="ns-work-project-visual" aria-hidden="true"><ProjectVisual kind={project.visual}/></div>
             <div className="ns-work-project-copy"><p className="ns-inner-kicker">{project.categoryLabel}</p><h2>{project.title}</h2><p className="ns-work-description">{project.description}</p><p className="ns-work-detail">{project.detail}</p><div className="ns-work-deliverables"><h3>What it explores</h3><ul>{project.deliverables.map(item=><li key={item}>{item}</li>)}</ul></div><div className="ns-work-stack">{project.stack.map(item=><span key={item}>{item}</span>)}</div></div>
           </article>)}
         </div>
