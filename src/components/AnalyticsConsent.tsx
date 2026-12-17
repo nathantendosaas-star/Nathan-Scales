@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import { getAnalyticsConsent, initializeGoogleAnalytics, setAnalyticsConsent, trackAnalyticsEvent } from '../lib/analytics';
 
 export default function AnalyticsConsent() {
-  const [choice, setChoice] = useState<'granted' | 'denied' | null>(() => getAnalyticsConsent());
+  const [choice, setChoice] = useState<'granted' | 'denied' | null>(null);
+
+  useEffect(() => {
+    setChoice(getAnalyticsConsent());
+  }, []);
 
   useEffect(() => {
     if (choice === 'granted') initializeGoogleAnalytics();
