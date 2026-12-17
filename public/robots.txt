@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Allow: /knowledge/
 
 Sitemap: https://nathanscales.vercel.app/sitemap.xml
