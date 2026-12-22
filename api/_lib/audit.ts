@@ -1,8 +1,8 @@
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
-import type { AuditReportData } from "../../src/lib/audit-engine";
-import { buildAuditReport } from "../../src/lib/audit-engine";
+import type { AuditReportData } from "../../src/lib/audit-engine.js";
+import { buildAuditReport } from "../../src/lib/audit-engine.js";
 
 type AuditInput = {
   business: string;
