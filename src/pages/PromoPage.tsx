@@ -1,18 +1,18 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, Mail, ShieldCheck, TicketCheck } from "lucide-react";
 
-type Claim = { code: string; campaign: string; status: string; verifiedAt: string };
+type Claim = { ok: boolean; campaign: string; status: string; verifiedAt: string };
 
 export default function PromoPage() {
   const [email, setEmail] = useState("");
+  const [promoCode, setPromoCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [claim, setClaim] = useState<Claim | null>(null);
   const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
   const [website, setWebsite] = useState("");
 
-  const completeClaim = useCallback(async (accessToken: string) => {
+  const completeClaim = useCallback(async (accessToken: string, intent: string) => {
     setBusy(true);
     setError("");
     try {
@@ -20,7 +20,7 @@ export default function PromoPage() {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ accessToken }),
+        body: JSON.stringify({ accessToken, intent }),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Your email could not be verified.");
@@ -43,23 +43,15 @@ export default function PromoPage() {
     }
     robots.setAttribute("content", "noindex, nofollow, noarchive, nosnippet");
 
+    const params = new URLSearchParams(window.location.search);
+    const intent = params.get("intent") || "";
     const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     const accessToken = hash.get("access_token");
     if (accessToken) {
-      window.history.replaceState({}, "", window.location.pathname + window.location.search);
-      void completeClaim(accessToken);
-      return;
+      window.history.replaceState({}, "", window.location.pathname);
+      if (intent) void completeClaim(accessToken, intent);
+      else setError("This verification link is missing its promo claim. Please enter your code again.");
     }
-
-    fetch("/api/promo/redeem", { credentials: "same-origin" })
-      .then(async (response) => {
-        if (!response.ok) return null;
-        return response.json();
-      })
-      .then((payload) => {
-        if (payload?.ok && payload.code) setClaim(payload as Claim);
-      })
-      .catch(() => null);
   }, [completeClaim]);
 
   async function requestLink(event: FormEvent) {
@@ -71,7 +63,7 @@ export default function PromoPage() {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, website }),
+        body: JSON.stringify({ email, promoCode, website }),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "We could not send your sign-in link.");
@@ -80,17 +72,6 @@ export default function PromoPage() {
       setError(err instanceof Error ? err.message : "We could not send your sign-in link.");
     } finally {
       setBusy(false);
-    }
-  }
-
-  async function copyCode() {
-    if (!claim?.code) return;
-    try {
-      await navigator.clipboard.writeText(claim.code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setError("Copy is unavailable on this browser. Select the code to copy it.");
     }
   }
 
@@ -112,11 +93,11 @@ export default function PromoPage() {
               A little more room to <span className="text-[#FB5607]">build.</span>
             </h1>
             <p className="mt-8 max-w-lg text-base leading-8 text-white/60 sm:text-lg">
-              A Christmas offer for your next digital move. Claim your code and our team will reach out to help you take it from there.
+              Have a private Christmas promo code? Enter it to register your offer. Codes are shared directly by Nathan Scales Marketing.
             </p>
             <div className="mt-12 flex items-start gap-4 border-t border-white/10 pt-6 text-xs leading-6 text-white/45">
               <ShieldCheck size={18} className="mt-1 shrink-0 text-[#A0BDDB]" />
-              <p>Your email is verified before the code is revealed. Registration details are stored securely and visible only to the NSM team.</p>
+              <p>Your code is checked securely before email verification. We never publish or reveal promo codes on this page. Verified registrations are visible only to the NSM team.</p>
             </div>
           </div>
 
@@ -125,30 +106,30 @@ export default function PromoPage() {
               <div>
                 <div className="mb-8 flex h-12 w-12 items-center justify-center border border-[#A0BDDB]/30 bg-[#A0BDDB]/10 text-[#A0BDDB]"><Check size={22} /></div>
                 <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#A0BDDB]">Email verified</p>
-                <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">Your code is ready.</h2>
-                <p className="mt-3 text-sm leading-6 text-white/55">Keep this code handy. We'll reach out using the email you verified.</p>
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-white/15 bg-[#101820] p-4 sm:p-5">
-                  <code className="break-all text-xl font-bold tracking-[.08em] text-white sm:text-2xl">{claim.code}</code>
-                  <button type="button" onClick={() => void copyCode()} className="inline-flex h-10 items-center gap-2 border border-white/15 px-3 text-xs font-bold text-white transition hover:border-[#A0BDDB] hover:text-[#A0BDDB]">
-                    {copied ? <Check size={14} /> : <Copy size={14} />}{copied ? "Copied" : "Copy code"}
-                  </button>
+                <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">You're on the list.</h2>
+                <p className="mt-4 text-sm leading-7 text-white/60">Your promo code has been validated and your email is confirmed. The NSM team will reach out to discuss your offer. Your code will not be displayed here.</p>
+                <div className="mt-8 flex items-center gap-3 border border-white/10 bg-[#101820] p-4 text-sm text-white/65">
+                  <TicketCheck size={19} className="shrink-0 text-[#A0BDDB]" />
+                  <span>{claim.campaign} registration confirmed.</span>
                 </div>
-                <p className="mt-5 text-xs leading-6 text-white/40">Campaign: {claim.campaign}. The code is associated with your verified email.</p>
               </div>
             ) : sent ? (
               <div>
                 <div className="mb-8 flex h-12 w-12 items-center justify-center border border-[#A0BDDB]/30 bg-[#A0BDDB]/10 text-[#A0BDDB]"><Mail size={21} /></div>
                 <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#A0BDDB]">Check your inbox</p>
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">One secure link.</h2>
-                <p className="mt-4 text-sm leading-7 text-white/60">We've sent a sign-in link to <strong className="break-all text-white">{email}</strong>. Open it on this device to verify your email and reveal your Christmas code.</p>
+                <p className="mt-4 text-sm leading-7 text-white/60">We've sent a verification link to <strong className="break-all text-white">{email}</strong>. Open it to confirm your registration. Your promo code will not be revealed on this page.</p>
                 <button type="button" onClick={() => { setSent(false); setError(""); }} className="mt-8 border-b border-white/30 pb-1 text-xs font-semibold text-white/70 transition hover:border-[#A0BDDB] hover:text-[#A0BDDB]">Use a different email</button>
               </div>
             ) : (
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#A0BDDB]">Claim your offer</p>
-                <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">Get your Christmas code.</h2>
-                <p className="mt-3 text-sm leading-6 text-white/55">Enter your email. We'll send you a secure sign-in link before showing the code.</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#A0BDDB]">Private invitation</p>
+                <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">Have a promo code?</h2>
+                <p className="mt-3 text-sm leading-6 text-white/55">Enter the code you received directly from us, then verify your email to register.</p>
                 <form onSubmit={requestLink} className="mt-8 space-y-5">
+                  <label className="block text-xs font-semibold text-white/75">Your promo code
+                    <input type="text" required minLength={3} maxLength={80} autoComplete="off" spellCheck={false} value={promoCode} onChange={(event) => setPromoCode(event.target.value.toUpperCase())} placeholder="Enter your private code" className="mt-2 h-14 w-full rounded-none border border-white/15 bg-[#101820] px-4 font-mono text-sm tracking-[.08em] text-white outline-none transition placeholder:font-sans placeholder:tracking-normal placeholder:text-white/25 focus:border-[#A0BDDB]" />
+                  </label>
                   <label className="block text-xs font-semibold text-white/75">Email address
                     <input type="email" required maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="mt-2 h-14 w-full rounded-none border border-white/15 bg-[#101820] px-4 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#A0BDDB]" />
                   </label>
@@ -157,10 +138,10 @@ export default function PromoPage() {
                   </label>
                   {error && <p role="alert" className="border border-red-300/20 bg-red-300/10 p-3 text-xs leading-5 text-red-100">{error}</p>}
                   <button type="submit" disabled={busy} className="flex h-14 w-full items-center justify-between bg-[#FB5607] px-5 text-sm font-bold text-[#101820] transition hover:bg-[#ff7130] disabled:cursor-not-allowed disabled:opacity-60">
-                    <span>{busy ? "Sending secure link..." : "Continue with email"}</span><ArrowUpRight size={18} />
+                    <span>{busy ? "Checking code..." : "Verify my invitation"}</span><ArrowUpRight size={18} />
                   </button>
                 </form>
-                <p className="mt-6 text-[11px] leading-6 text-white/35">By continuing, you agree that Nathan Scales Marketing may contact you about this offer. Your email is not shown publicly.</p>
+                <p className="mt-6 text-[11px] leading-6 text-white/35">Promo codes are privately distributed and subject to validation. By continuing, you agree that Nathan Scales Marketing may contact you about your registration.</p>
               </div>
             )}
           </div>

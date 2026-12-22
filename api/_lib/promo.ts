@@ -4,6 +4,7 @@ import { enquiriesDbRequest } from "./enquiries-db";
 const PROMO_SLUG = "xmas-981510-2026";
 const COOKIE_NAME = "nsm_promo_session";
 const SESSION_SECONDS = 24 * 60 * 60;
+const INTENT_SECONDS = 30 * 60;
 
 function bodyOf(body: any): any {
   if (typeof body === "string") {
@@ -50,6 +51,32 @@ async function rateAllowed(label: string, value: string, limit: number, seconds:
 
 function signingKey(): Buffer {
   return createHmac("sha256", securitySecret()).update("nsm-promo-session-v1").digest();
+}
+
+function createPromoIntent(campaignId: string, email: string): string {
+  const payload = Buffer.from(JSON.stringify({
+    campaignId,
+    emailHash: bucketHash("promo-intent-email", email),
+    exp: Math.floor(Date.now() / 1000) + INTENT_SECONDS,
+  })).toString("base64url");
+  const signature = createHmac("sha256", signingKey()).update("promo-intent:" + payload).digest("base64url");
+  return payload + "." + signature;
+}
+
+function verifyPromoIntent(value: string, email: string): string | null {
+  const [payload, signature] = value.split(".");
+  if (!payload || !signature || value.length > 2048) return null;
+  try {
+    const expected = createHmac("sha256", signingKey()).update("promo-intent:" + payload).digest();
+    const supplied = Buffer.from(signature, "base64url");
+    if (expected.length !== supplied.length || !timingSafeEqual(expected, supplied)) return null;
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { campaignId?: string; emailHash?: string; exp?: number };
+    if (!data.campaignId || !/^[0-9a-f-]{36}$/i.test(data.campaignId) || !data.exp || data.exp <= Math.floor(Date.now() / 1000)) return null;
+    const expectedEmail = bucketHash("promo-intent-email", email);
+    if (!data.emailHash || data.emailHash.length !== expectedEmail.length ||
+      !timingSafeEqual(Buffer.from(data.emailHash), Buffer.from(expectedEmail))) return null;
+    return data.campaignId;
+  } catch { return null; }
 }
 
 function createSession(userId: string): string {
@@ -106,7 +133,6 @@ async function responseForUser(userId: string, res: any) {
   }
   return res.status(200).json({
     ok: true,
-    code: campaign.code,
     campaign: campaign.title,
     status: registration.status,
     verifiedAt: registration.verified_at,
@@ -122,8 +148,12 @@ async function sendSignInLink(req: any, res: any) {
   const body = bodyOf(req.body);
   if (typeof body.website === "string" && body.website.trim()) return res.status(200).json({ ok: true });
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+  const promoCode = typeof body.promoCode === "string" ? body.promoCode.trim().toUpperCase() : "";
+  if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) {
     return fail(res, 400, "Enter a valid email address.");
+  }
+  if (!promoCode || promoCode.length > 80 || !/^[A-Z0-9][A-Z0-9/_-]{2,79}$/.test(promoCode)) {
+    return fail(res, 400, "Enter a valid promo code.");
   }
 
   const base = (process.env.NSM_ENQUIRIES_SUPABASE_URL || "").trim().replace(/\/+$/, "");
@@ -138,7 +168,20 @@ async function sendSignInLink(req: any, res: any) {
     ]);
     if (!ipAllowed || !emailAllowed) return fail(res, 429, "Too many attempts. Please try again later.");
 
-    const redirectTo = "https://nathanscales.vercel.app/promo";
+    const campaigns = await enquiriesDbRequest(
+      "promo_campaigns?slug=eq." + encodeURIComponent(PROMO_SLUG) + "&is_active=eq.true&select=id,title,code,starts_at,ends_at&limit=1",
+    );
+    if (!Array.isArray(campaigns) || !campaigns.length) return fail(res, 400, "That promo code is not valid.");
+    const campaign = campaigns[0];
+    const now = Date.now();
+    const storedCode = typeof campaign.code === "string" ? campaign.code.trim().toUpperCase() : "";
+    if (storedCode !== promoCode || new Date(campaign.starts_at).getTime() > now ||
+      (campaign.ends_at && new Date(campaign.ends_at).getTime() <= now)) {
+      return fail(res, 400, "That promo code is not valid.");
+    }
+
+    const intent = createPromoIntent(campaign.id, email);
+    const redirectTo = "https://nathanscales.vercel.app/promo?intent=" + encodeURIComponent(intent);
     const endpoint = new URL(base + "/auth/v1/otp");
     endpoint.searchParams.set("redirect_to", redirectTo);
     const response = await fetch(endpoint, {
@@ -178,7 +221,8 @@ async function redeem(req: any, res: any) {
 
   const body = bodyOf(req.body);
   const accessToken = typeof body.accessToken === "string" ? body.accessToken.trim() : "";
-  if (!accessToken || accessToken.length > 4096) return fail(res, 401, "The sign-in link is invalid or has expired.");
+  const intent = typeof body.intent === "string" ? body.intent.trim() : "";
+  if (!accessToken || accessToken.length > 4096 || !intent) return fail(res, 401, "The sign-in link is invalid or has expired.");
 
   const base = (process.env.NSM_ENQUIRIES_SUPABASE_URL || "").trim().replace(/\/+$/, "");
   const publishableKey = (process.env.NSM_PROMO_SUPABASE_PUBLISHABLE_KEY || "").trim();
@@ -200,11 +244,10 @@ async function redeem(req: any, res: any) {
       return fail(res, 403, "Please verify your email address before claiming the offer.");
     }
 
-    const campaigns = await enquiriesDbRequest(
-      "promo_campaigns?slug=eq." + encodeURIComponent(PROMO_SLUG) + "&is_active=eq.true&select=id,title,code,starts_at,ends_at&limit=1",
-    );
-    if (!Array.isArray(campaigns) || !campaigns.length) return fail(res, 410, "This promotion is no longer active.");
-    const campaign = campaigns[0];
+    const campaignId = verifyPromoIntent(intent, email);
+    if (!campaignId) return fail(res, 403, "This promo claim has expired or is not valid. Please enter your code again.");
+    const campaign = await campaignById(campaignId);
+    if (!campaign || !campaign.is_active) return fail(res, 410, "This promotion is no longer active.");
     const now = Date.now();
     if (new Date(campaign.starts_at).getTime() > now || (campaign.ends_at && new Date(campaign.ends_at).getTime() <= now)) {
       return fail(res, 410, "This promotion is no longer active.");
