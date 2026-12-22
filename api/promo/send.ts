@@ -23,7 +23,7 @@ function requestIp(req: any): string {
 }
 
 function bucketHash(label: string, value: string): string {
-  const secret = process.env.ADMIN_SESSION_SECRET || "";
+  const secret = process.env.NSM_PROMO_SECURITY_SECRET || "";
   if (secret.length < 32) throw new Error("Promo security configuration is incomplete.");
   return createHmac("sha256", secret).update(label + ":" + value).digest("hex");
 }
