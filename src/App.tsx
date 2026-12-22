@@ -13,6 +13,8 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPage from './pages/PrivacyPage';
 import AdminPage from './pages/AdminPage';
+import PromoPage from './pages/PromoPage';
+import PromoAdminPage from './pages/PromoAdminPage';
 import AnalyticsConsent from './components/AnalyticsConsent';
 import { trackAnalyticsEvent } from './lib/analytics';
 
@@ -21,13 +23,23 @@ const validTabs = ['services', 'work', 'about', 'contact', 'home', 'privacy', 'a
 
 function getTabFromPath() {
   const pathname = (typeof window === 'undefined' ? '/' : window.location.pathname).toLowerCase();
+  if (pathname === ADMIN_PATH + '/promos') return 'promo-admin';
   if (pathname === ADMIN_PATH) return 'admin';
+  if (pathname === '/promo') return 'promo';
   const path = pathname.replace(/^\/+/, '');
   return validTabs.includes(path) ? path : 'home';
 }
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(getTabFromPath);
+
+  useEffect(() => {
+    if (window.location.hash.includes('access_token=')) {
+      const hash = window.location.hash;
+      window.history.replaceState({}, '', '/promo' + hash);
+      setActiveTab('promo');
+    }
+  }, []);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
@@ -63,7 +75,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (activeTab === 'admin') return;
+    if (activeTab === 'admin' || activeTab === 'promo-admin' || activeTab === 'promo') return;
     trackAnalyticsEvent('page_view', {
       page_title: document.title,
       page_location: window.location.href,
@@ -134,6 +146,8 @@ export default function App() {
   };
 
   if (activeTab === 'admin') return <AdminPage />;
+  if (activeTab === 'promo-admin') return <PromoAdminPage />;
+  if (activeTab === 'promo') return <PromoPage />;
 
   return (
     <div className="min-h-screen bg-[#FBFBF9] text-[#0F172A] font-sans selection:bg-[#0F172A] selection:text-white antialiased flex flex-col justify-between">

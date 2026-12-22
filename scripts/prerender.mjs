@@ -12,6 +12,7 @@ const routes = [
   { route: '/contact', title: 'Contact Nathan Scales Marketing | Start a Project', description: 'Start a conversation with Nathan Scales Marketing about a website, digital growth project, custom software or business system.' },
   { route: '/privacy', title: 'Privacy Policy | Nathan Scales Marketing', description: 'Read how Nathan Scales Marketing collects, uses and protects information when you visit the website or submit a project enquiry.' },
   { route: '/audit', title: 'Free Business Website & Digital Presence Audit | Nathan Scales', description: 'Request a practical review of your website performance, search visibility and customer enquiry journey from Nathan Scales Marketing.' },
+  { route: '/promo', title: 'Christmas Offer | Nathan Scales Marketing', description: 'Claim the private Christmas offer from Nathan Scales Marketing by verifying your email address.', noindex: true },
 ];
 
 function escapeHtml(value) {
@@ -24,7 +25,7 @@ function withMetadata(html, route) {
   const metadata = [
     '<meta name="description" content="' + escapeHtml(route.description) + '" />',
     '<link rel="canonical" href="' + canonical + '" />',
-    '<meta name="robots" content="index, follow, max-image-preview:large" />',
+    '<meta name="robots" content="' + (route.noindex ? 'noindex, nofollow, noarchive, nosnippet' : 'index, follow, max-image-preview:large') + '" />',
     '<meta property="og:type" content="website" />',
     '<meta property="og:title" content="' + escapeHtml(route.title) + '" />',
     '<meta property="og:description" content="' + escapeHtml(route.description) + '" />',
@@ -69,6 +70,14 @@ try {
     .replace(/<title>[^<]*<\/title>/i, '<title>Private dashboard | Nathan Scales Marketing</title>')
     .replace('</head>', '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" /></head>');
   await writeFile(path.join(adminDir, 'index.html'), adminShell, 'utf8');
+
+  globalThis.window = { location: { pathname: '/studio-console-admin-jinja/promos' } };
+  const promoAdminMarkup = renderToString(React.createElement(StrictMode, null, React.createElement(App)));
+  const promoAdminShell = adminShell.replace(/<title>[^<]*<\/title>/i, '<title>Christmas promo registrations | Nathan Scales Marketing</title>');
+  const promoAdminHtml = promoAdminShell.replace('<div id="root"></div>', '<div id="root">' + promoAdminMarkup + '</div>');
+  const promoAdminDir = path.join(adminDir, 'promos');
+  await mkdir(promoAdminDir, { recursive: true });
+  await writeFile(path.join(promoAdminDir, 'index.html'), promoAdminHtml, 'utf8');
 } finally {
   delete globalThis.window;
   await vite.close();

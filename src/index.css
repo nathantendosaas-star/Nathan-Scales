@@ -1712,3 +1712,9 @@ html.nsm-consent-pending .ns-page-audit #audit-intake {
   padding-bottom:clamp(11rem,28vh,15rem) !important;
   scroll-margin-bottom:clamp(11rem,28vh,15rem);
 }
+
+
+/* Christmas promo landing page: keep the anti-bot field out of the visual and keyboard flow. */
+.nsm-promo-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;}
+.nsm-promo a,.nsm-promo button{-webkit-tap-highlight-color:transparent;}
+.nsm-promo button:focus-visible,.nsm-promo a:focus-visible,.nsm-promo input:focus-visible{outline:2px solid #A0BDDB;outline-offset:3px;}

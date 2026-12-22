@@ -1,5 +1,6 @@
 import { sameOrigin } from "./_lib/audit";
 import { enquiriesDbRequest } from "./_lib/enquiries-db";
+import { handlePromoRequest } from "./_lib/promo";
 
 function clean(value: unknown, maxLength: number): string {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
@@ -10,6 +11,7 @@ function sendError(res: any, status: number, message: string) {
 }
 
 export default async function handler(req: any, res: any) {
+  if (typeof req.query?.promo === "string") return handlePromoRequest(req, res, req.query.promo);
   res.setHeader("Cache-Control", "private, no-store, max-age=0");
   res.setHeader("X-Content-Type-Options", "nosniff");
   if (req.method !== "POST") {
