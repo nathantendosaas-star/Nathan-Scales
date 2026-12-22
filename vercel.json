@@ -13,6 +13,18 @@
   ],
   "rewrites": [
     {
+      "source": "/api/promo/send",
+      "destination": "/api/contact?promo=send"
+    },
+    {
+      "source": "/api/promo/redeem",
+      "destination": "/api/contact?promo=redeem"
+    },
+    {
+      "source": "/api/admin/promos",
+      "destination": "/api/admin/enquiries?view=promos"
+    },
+    {
       "source": "/promo",
       "destination": "/index.html"
     },
