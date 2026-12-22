@@ -82,7 +82,7 @@ export default function PromoAdminPage() {
         <div className="mt-7 grid gap-4 sm:grid-cols-3">
           <div className="border border-white/10 bg-[#17212c] p-5"><div className="flex items-center gap-2 text-xs text-white/45"><Users size={15} /> Verified registrations</div><p className="mt-3 text-3xl font-semibold tabular-nums">{rows.length}</p></div>
           <div className="border border-white/10 bg-[#17212c] p-5"><div className="flex items-center gap-2 text-xs text-white/45"><Mail size={15} /> New follow-ups</div><p className="mt-3 text-3xl font-semibold tabular-nums">{newCount}</p></div>
-          <div className="border border-white/10 bg-[#17212c] p-5"><div className="flex items-center gap-2 text-xs text-white/45"><ShieldCheck size={15} /> Campaign code</div><p className="mt-3 break-all font-mono text-xl font-semibold">XMAS/981510</p></div>
+          <div className="border border-white/10 bg-[#17212c] p-5"><div className="flex items-center gap-2 text-xs text-white/45"><ShieldCheck size={15} /> Campaign</div><p className="mt-3 text-xl font-semibold">Christmas 2026</p></div>
         </div>
 
         <section className="mt-8">
