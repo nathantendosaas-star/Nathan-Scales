@@ -21,7 +21,7 @@ export default function PromoAdminPage() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/admin/promos", { credentials: "same-origin" });
+      const response = await fetch("/api/admin/enquiries?view=promos", { credentials: "same-origin" });
       const payload = await response.json();
       if (response.status === 401) {
         window.location.assign("/studio-console-admin-jinja");
