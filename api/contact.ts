@@ -1,6 +1,6 @@
-import { sameOrigin } from "./_lib/audit";
-import { enquiriesDbRequest } from "./_lib/enquiries-db";
-import { handlePromoRequest } from "./_lib/promo";
+import { sameOrigin } from "./_lib/audit.js";
+import { enquiriesDbRequest } from "./_lib/enquiries-db.js";
+import { handlePromoRequest } from "./_lib/promo.js";
 
 function clean(value: unknown, maxLength: number): string {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
