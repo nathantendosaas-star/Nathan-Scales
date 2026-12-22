@@ -68,7 +68,13 @@ export default function PromoPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, promoCode, website }),
       });
-      const payload = await response.json();
+      const raw = await response.text();
+      let payload: any = {};
+      try { payload = raw ? JSON.parse(raw) : {}; }
+      catch {
+        console.error("Promo send returned a non-JSON response", response.status, raw.slice(0, 180));
+        throw new Error("The promo service returned a server error (" + response.status + "). Please try again shortly.");
+      }
       if (!response.ok) throw new Error(payload.error || "We could not send your sign-in link.");
       setSent(true);
     } catch (err) {
