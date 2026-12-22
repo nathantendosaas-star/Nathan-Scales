@@ -25,14 +25,6 @@
       "destination": "/api/admin/enquiries?view=promos"
     },
     {
-      "source": "/promo",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/studio-console-admin-jinja/promos",
-      "destination": "/index.html"
-    },
-    {
       "source": "/studio-console-admin-jinja",
       "destination": "/index.html"
     },
