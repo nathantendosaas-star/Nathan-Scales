@@ -20,7 +20,7 @@ function sameOrigin(req: any): boolean {
 }
 
 function signingKey(): Buffer {
-  const secret = process.env.ADMIN_SESSION_SECRET || "";
+  const secret = process.env.NSM_PROMO_SECURITY_SECRET || "";
   if (secret.length < 32) throw new Error("Promo session signing is not configured.");
   return createHmac("sha256", secret).update("nsm-promo-session-v1").digest();
 }
@@ -137,7 +137,7 @@ export default async function handler(req: any, res: any) {
       return fail(res, 410, "This promotion is no longer active.");
     }
 
-    const secret = process.env.ADMIN_SESSION_SECRET || "";
+    const secret = process.env.NSM_PROMO_SECURITY_SECRET || "";
     if (secret.length < 32) throw new Error("Promo security configuration is incomplete.");
     const ipHeader = req.headers?.["x-forwarded-for"];
     const ip = typeof ipHeader === "string" && ipHeader.trim()
