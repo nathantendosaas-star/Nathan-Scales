@@ -16,13 +16,16 @@ export default function PromoPage() {
     setBusy(true);
     setError("");
     try {
-      const response = await fetch("/api/promo/redeem", {
+      const response = await fetch("/api/contact?promo=redeem", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ accessToken, intent }),
       });
-      const payload = await response.json();
+      const raw = await response.text();
+      let payload: any = {};
+      try { payload = raw ? JSON.parse(raw) : {}; }
+      catch { throw new Error(response.ok ? "The server returned an unexpected response. Please try again." : "The promo service is temporarily unavailable. Please try again shortly."); }
       if (!response.ok) throw new Error(payload.error || "Your email could not be verified.");
       setClaim(payload as Claim);
       setSent(false);
@@ -59,7 +62,7 @@ export default function PromoPage() {
     setBusy(true);
     setError("");
     try {
-      const response = await fetch("/api/promo/send", {
+      const response = await fetch("/api/contact?promo=send", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
