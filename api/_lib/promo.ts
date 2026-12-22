@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { enquiriesDbRequest } from "./enquiries-db";
+import { enquiriesDbRequest } from "./enquiries-db.js";
 
 const PROMO_SLUG = "xmas-981510-2026";
 const COOKIE_NAME = "nsm_promo_session";
