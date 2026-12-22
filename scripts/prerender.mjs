@@ -73,7 +73,7 @@ try {
 
   globalThis.window = { location: { pathname: '/studio-console-admin-jinja/promos' } };
   const promoAdminMarkup = renderToString(React.createElement(StrictMode, null, React.createElement(App)));
-  const promoAdminShell = adminShell.replace(/<title>[^<]*<\\/title>/i, '<title>Christmas promo registrations | Nathan Scales Marketing</title>');
+  const promoAdminShell = adminShell.replace(/<title>[^<]*<\/title>/i, '<title>Christmas promo registrations | Nathan Scales Marketing</title>');
   const promoAdminHtml = promoAdminShell.replace('<div id="root"></div>', '<div id="root">' + promoAdminMarkup + '</div>');
   const promoAdminDir = path.join(adminDir, 'promos');
   await mkdir(promoAdminDir, { recursive: true });
