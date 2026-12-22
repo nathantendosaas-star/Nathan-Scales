@@ -21,9 +21,13 @@ function sameOrigin(req: any): boolean {
 }
 
 function requestIp(req: any): string {
+  // Vercel supplies x-real-ip at the edge. Prefer it over client-provided forwarded headers.
+  if (typeof req.headers?.["x-real-ip"] === "string" && req.headers["x-real-ip"].trim()) {
+    return req.headers["x-real-ip"].trim();
+  }
   const forwarded = req.headers?.["x-forwarded-for"];
-  if (typeof forwarded === "string" && forwarded.trim()) return forwarded.split(",")[0].trim();
-  return typeof req.headers?.["x-real-ip"] === "string" ? req.headers["x-real-ip"] : "unknown";
+  if (typeof forwarded === "string" && forwarded.trim()) return forwarded.split(",").at(-1)!.trim();
+  return "unknown";
 }
 
 function securitySecret(): string {
