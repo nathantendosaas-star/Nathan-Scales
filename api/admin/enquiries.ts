@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { sameOrigin } from "../_lib/audit";
 import { enquiriesDbRequest } from "../_lib/enquiries-db";
+import { handleAdminPromoList } from "../_lib/promo";
 
 const statuses = ["new", "contacted", "qualified", "closed", "archived"];
 
@@ -36,6 +37,7 @@ export default async function handler(req: any, res: any) {
 
   try {
     if (req.method === "GET") {
+      if (req.query?.view === "promos") return await handleAdminPromoList(res);
       const rows = await enquiriesDbRequest("enquiries?select=id,created_at,updated_at,service,description,business_name,contact_name,contact_preference,email,phone,status,notes&order=created_at.desc&limit=100");
       return res.status(200).json({ enquiries: Array.isArray(rows) ? rows : [] });
     }
