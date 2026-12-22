@@ -1,0 +1,256 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { enquiriesDbRequest } from "./enquiries-db";
+
+const PROMO_SLUG = "xmas-981510-2026";
+const COOKIE_NAME = "nsm_promo_session";
+const SESSION_SECONDS = 24 * 60 * 60;
+
+function bodyOf(body: any): any {
+  if (typeof body === "string") {
+    try { return JSON.parse(body); } catch { return {}; }
+  }
+  return body || {};
+}
+
+function sameOrigin(req: any): boolean {
+  const origin = req.headers?.origin;
+  const host = req.headers?.["x-forwarded-host"] || req.headers?.host;
+  if (typeof origin !== "string" || typeof host !== "string") return false;
+  try { return new URL(origin).host.toLowerCase() === String(host).toLowerCase(); }
+  catch { return false; }
+}
+
+function requestIp(req: any): string {
+  const forwarded = req.headers?.["x-forwarded-for"];
+  if (typeof forwarded === "string" && forwarded.trim()) return forwarded.split(",")[0].trim();
+  return typeof req.headers?.["x-real-ip"] === "string" ? req.headers["x-real-ip"] : "unknown";
+}
+
+function securitySecret(): string {
+  const secret = process.env.NSM_PROMO_SECURITY_SECRET || "";
+  if (secret.length < 32) throw new Error("Promo security configuration is incomplete.");
+  return secret;
+}
+
+function bucketHash(label: string, value: string): string {
+  return createHmac("sha256", securitySecret()).update(label + ":" + value).digest("hex");
+}
+
+async function rateAllowed(label: string, value: string, limit: number, seconds: number): Promise<boolean> {
+  const result = await enquiriesDbRequest("rpc/consume_promo_rate_limit", {
+    method: "POST",
+    body: { p_bucket_hash: bucketHash(label, value), p_limit: limit, p_window_seconds: seconds },
+  });
+  return result === true;
+}
+
+function signingKey(): Buffer {
+  return createHmac("sha256", securitySecret()).update("nsm-promo-session-v1").digest();
+}
+
+function createSession(userId: string): string {
+  const payload = Buffer.from(JSON.stringify({
+    sub: userId,
+    exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS,
+  })).toString("base64url");
+  const signature = createHmac("sha256", signingKey()).update(payload).digest("base64url");
+  return payload + "." + signature;
+}
+
+function readCookie(req: any): string {
+  const cookie = typeof req.headers?.cookie === "string" ? req.headers.cookie : "";
+  const entry = cookie.split(";").map((part: string) => part.trim()).find((part: string) => part.startsWith(COOKIE_NAME + "="));
+  return entry ? entry.slice(COOKIE_NAME.length + 1) : "";
+}
+
+function verifySession(req: any): string | null {
+  const value = readCookie(req);
+  const [payload, signature] = value.split(".");
+  if (!payload || !signature) return null;
+  try {
+    const expected = createHmac("sha256", signingKey()).update(payload).digest();
+    const supplied = Buffer.from(signature, "base64url");
+    if (expected.length !== supplied.length || !timingSafeEqual(expected, supplied)) return null;
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { sub?: string; exp?: number };
+    if (!data.sub || !/^[0-9a-f-]{36}$/i.test(data.sub) || !data.exp || data.exp <= Math.floor(Date.now() / 1000)) return null;
+    return data.sub;
+  } catch { return null; }
+}
+
+function fail(res: any, status: number, message: string) {
+  return res.status(status).json({ error: message });
+}
+
+async function campaignById(id: string): Promise<any | null> {
+  const rows = await enquiriesDbRequest(
+    "promo_campaigns?id=eq." + encodeURIComponent(id) + "&select=id,title,code,starts_at,ends_at,is_active&limit=1",
+  );
+  return Array.isArray(rows) && rows.length ? rows[0] : null;
+}
+
+async function responseForUser(userId: string, res: any) {
+  const registrations = await enquiriesDbRequest(
+    "promo_registrations?auth_user_id=eq." + encodeURIComponent(userId) + "&select=id,campaign_id,status,verified_at,created_at&limit=1",
+  );
+  if (!Array.isArray(registrations) || !registrations.length) return fail(res, 404, "No verified promo registration was found.");
+  const registration = registrations[0];
+  const campaign = await campaignById(registration.campaign_id);
+  if (!campaign || !campaign.is_active) return fail(res, 410, "This promotion is no longer active.");
+  const now = Date.now();
+  if (new Date(campaign.starts_at).getTime() > now || (campaign.ends_at && new Date(campaign.ends_at).getTime() <= now)) {
+    return fail(res, 410, "This promotion is no longer active.");
+  }
+  return res.status(200).json({
+    ok: true,
+    code: campaign.code,
+    campaign: campaign.title,
+    status: registration.status,
+    verifiedAt: registration.verified_at,
+  });
+}
+
+async function sendSignInLink(req: any, res: any) {
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return fail(res, 405, "Method not allowed.");
+  }
+  if (!sameOrigin(req)) return fail(res, 403, "Request origin rejected.");
+  const body = bodyOf(req.body);
+  if (typeof body.website === "string" && body.website.trim()) return res.status(200).json({ ok: true });
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return fail(res, 400, "Enter a valid email address.");
+  }
+
+  const base = (process.env.NSM_ENQUIRIES_SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  const publishableKey = (process.env.NSM_PROMO_SUPABASE_PUBLISHABLE_KEY || "").trim();
+  if (!base || !publishableKey) return fail(res, 503, "Email sign-in is not configured yet.");
+
+  try {
+    const ip = requestIp(req);
+    const [ipAllowed, emailAllowed] = await Promise.all([
+      rateAllowed("promo-ip", ip, 5, 3600),
+      rateAllowed("promo-email", email, 3, 3600),
+    ]);
+    if (!ipAllowed || !emailAllowed) return fail(res, 429, "Too many attempts. Please try again later.");
+
+    const origin = new URL(req.headers.origin).origin;
+    const redirectTo = new URL("/promo", origin).toString();
+    const endpoint = new URL(base + "/auth/v1/otp");
+    endpoint.searchParams.set("redirect_to", redirectTo);
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { apikey: publishableKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, create_user: true, data: { source: "christmas_promo_2026" } }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!response.ok) {
+      console.error("Promo email sign-in request failed with status", response.status);
+      if (response.status === 429) return fail(res, 429, "Email delivery is temporarily rate limited. Please try again later.");
+      return fail(res, 503, "We could not send the sign-in email. Please try again shortly.");
+    }
+    return res.status(200).json({ ok: true });
+  } catch (error) {
+    console.error("Promo sign-in request failed:", error instanceof Error ? error.message : "Unknown error");
+    return fail(res, 503, "We could not send the sign-in email. Please try again shortly.");
+  }
+}
+
+async function redeem(req: any, res: any) {
+  if (req.method === "GET") {
+    const userId = verifySession(req);
+    if (!userId) return fail(res, 401, "Your promo session has expired. Sign in again.");
+    try { return await responseForUser(userId, res); }
+    catch (error) {
+      console.error("Promo session lookup failed:", error instanceof Error ? error.message : "Unknown error");
+      return fail(res, 503, "Your promo code could not be loaded right now.");
+    }
+  }
+
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "GET, POST");
+    return fail(res, 405, "Method not allowed.");
+  }
+  if (!sameOrigin(req)) return fail(res, 403, "Request origin rejected.");
+
+  const body = bodyOf(req.body);
+  const accessToken = typeof body.accessToken === "string" ? body.accessToken.trim() : "";
+  if (!accessToken || accessToken.length > 4096) return fail(res, 401, "The sign-in link is invalid or has expired.");
+
+  const base = (process.env.NSM_ENQUIRIES_SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  const publishableKey = (process.env.NSM_PROMO_SUPABASE_PUBLISHABLE_KEY || "").trim();
+  if (!base || !publishableKey) return fail(res, 503, "Email verification is not configured yet.");
+
+  try {
+    const ip = requestIp(req);
+    if (!await rateAllowed("promo-redeem-ip", ip, 10, 3600)) return fail(res, 429, "Too many attempts. Please try again later.");
+
+    const authResponse = await fetch(base + "/auth/v1/user", {
+      headers: { apikey: publishableKey, Authorization: "Bearer " + accessToken },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!authResponse.ok) return fail(res, 401, "The sign-in link is invalid or has expired.");
+    const user = await authResponse.json() as { id?: string; email?: string; email_confirmed_at?: string | null; confirmed_at?: string | null };
+    const userId = typeof user.id === "string" ? user.id : "";
+    const email = typeof user.email === "string" ? user.email.trim().toLowerCase() : "";
+    if (!/^[0-9a-f-]{36}$/i.test(userId) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !(user.email_confirmed_at || user.confirmed_at)) {
+      return fail(res, 403, "Please verify your email address before claiming the offer.");
+    }
+
+    const campaigns = await enquiriesDbRequest(
+      "promo_campaigns?slug=eq." + encodeURIComponent(PROMO_SLUG) + "&is_active=eq.true&select=id,title,code,starts_at,ends_at&limit=1",
+    );
+    if (!Array.isArray(campaigns) || !campaigns.length) return fail(res, 410, "This promotion is no longer active.");
+    const campaign = campaigns[0];
+    const now = Date.now();
+    if (new Date(campaign.starts_at).getTime() > now || (campaign.ends_at && new Date(campaign.ends_at).getTime() <= now)) {
+      return fail(res, 410, "This promotion is no longer active.");
+    }
+
+    const ipHash = bucketHash("promo-registration-ip", ip);
+    await enquiriesDbRequest("promo_registrations?on_conflict=campaign_id,auth_user_id", {
+      method: "POST",
+      body: {
+        campaign_id: campaign.id,
+        auth_user_id: userId,
+        email,
+        status: "new",
+        ip_hash: ipHash,
+        verified_at: new Date().toISOString(),
+      },
+      prefer: "resolution=ignore-duplicates,return=minimal",
+    });
+
+    res.setHeader("Set-Cookie", COOKIE_NAME + "=" + createSession(userId) + "; Path=/api/promo; HttpOnly; Secure; SameSite=Lax; Max-Age=" + SESSION_SECONDS);
+    return await responseForUser(userId, res);
+  } catch (error) {
+    console.error("Promo redemption failed:", error instanceof Error ? error.message : "Unknown error");
+    return fail(res, 503, "We could not complete your claim. Please try again.");
+  }
+}
+
+export async function handlePromoRequest(req: any, res: any, action: string) {
+  res.setHeader("Cache-Control", "private, no-store, max-age=0");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+  if (action === "send") return sendSignInLink(req, res);
+  if (action === "redeem") return redeem(req, res);
+  return fail(res, 404, "Promo endpoint not found.");
+}
+
+export async function handleAdminPromoList(res: any) {
+  try {
+    const registrations = await enquiriesDbRequest(
+      "promo_registrations?select=id,email,status,verified_at,created_at,updated_at,promo_campaigns(title,code,slug)&order=created_at.desc&limit=500",
+    );
+    const rows = Array.isArray(registrations) ? registrations : [];
+    return res.status(200).json({
+      registrations: rows,
+      total: rows.length,
+      newCount: rows.filter((row: any) => row.status === "new").length,
+    });
+  } catch (error) {
+    console.error("Admin promo registrations could not be loaded:", error instanceof Error ? error.message : "Unknown error");
+    return res.status(503).json({ error: "Promo registrations could not be loaded." });
+  }
+}
