@@ -134,8 +134,7 @@ async function sendSignInLink(req: any, res: any) {
     ]);
     if (!ipAllowed || !emailAllowed) return fail(res, 429, "Too many attempts. Please try again later.");
 
-    const origin = new URL(req.headers.origin).origin;
-    const redirectTo = new URL("/promo", origin).toString();
+    const redirectTo = "https://nathanscales.vercel.app/promo";
     const endpoint = new URL(base + "/auth/v1/otp");
     endpoint.searchParams.set("redirect_to", redirectTo);
     const response = await fetch(endpoint, {
