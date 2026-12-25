@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { getAdminCredentials, verifyAdminPassword, verifyAdminTotp, hashAdminPassword, saveAdminPassword, failAttempt, checkIp, clearAttempts, clientIp, generateTotpSecret, initializeAdminCredentials, activateInitialTotp } from "../_lib/admin-credentials";
+import { getAdminCredentials, verifyAdminPassword, verifyAdminTotp, hashAdminPassword, saveAdminPassword, failAttempt, checkIp, clearAttempts, clientIp, generateTotpSecret, initializeAdminCredentials, activateInitialTotp } from "../_lib/admin-credentials.js";
 const secret=()=>process.env.ADMIN_SESSION_SECRET||"";
 function sign(payload:string){return createHmac("sha256",secret()).update(payload).digest("base64url");}
 function ticket(scope:string,ipHash:string){const payload=Buffer.from(JSON.stringify({scope,exp:Date.now()+120000,ipHash})).toString("base64url");return payload+"."+sign(payload);}
