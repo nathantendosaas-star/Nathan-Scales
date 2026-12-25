@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { getAdminCredentials, verifyAdminPassword, verifyAdminTotp, checkIp, failAttempt, clearAttempts } from "../_lib/admin-credentials";
+import { getAdminCredentials, verifyAdminPassword, verifyAdminTotp, checkIp, failAttempt, clearAttempts } from "../_lib/admin-credentials.js";
 const COOKIE_NAME="nsm_admin_session",SESSION_SECONDS=4*60*60;
 function sameOrigin(req:any){const origin=req.headers.origin,host=req.headers["x-forwarded-host"]||req.headers.host;if(!origin||!host)return false;try{return new URL(origin).host.toLowerCase()===String(host).toLowerCase();}catch{return false;}}
 function createSession(){const secret=process.env.ADMIN_SESSION_SECRET||"";if(secret.length<32)throw new Error("Session signing key missing.");const p=Buffer.from(JSON.stringify({role:"admin",exp:Math.floor(Date.now()/1000)+SESSION_SECONDS})).toString("base64url");return p+"."+createHmac("sha256",secret).update(p).digest("base64url");}
