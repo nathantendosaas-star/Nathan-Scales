@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { sameOrigin } from "../_lib/audit";
-import { enquiriesDbRequest } from "../_lib/enquiries-db";
-import { handleAdminPromoList } from "../_lib/promo";
+import { sameOrigin } from "../_lib/audit.js";
+import { enquiriesDbRequest } from "../_lib/enquiries-db.js";
+import { handleAdminPromoList } from "../_lib/promo.js";
 
 const statuses = ["new", "contacted", "qualified", "closed", "archived"];
 
