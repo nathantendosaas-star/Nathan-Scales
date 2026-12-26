@@ -149,7 +149,7 @@ async function sendSignInLink(req: any, res: any) {
   if (typeof body.website === "string" && body.website.trim()) return res.status(200).json({ ok: true });
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const promoCode = typeof body.promoCode === "string" ? body.promoCode.trim().toUpperCase() : "";
-  if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) {
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return fail(res, 400, "Enter a valid email address.");
   }
   if (!promoCode || promoCode.length > 80 || !/^[A-Z0-9][A-Z0-9/_-]{2,79}$/.test(promoCode)) {
