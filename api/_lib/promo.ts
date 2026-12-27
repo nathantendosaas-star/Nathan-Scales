@@ -145,11 +145,8 @@ async function responseForUser(userId: string, res: any) {
   });
 }
 
-async function sendSignInLink(req: any, res: any) {
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    return fail(res, 405, "Method not allowed.");
-  }
+async function registerPromo(req: any, res: any) {
+  if (req.method !== "POST") { res.setHeader("Allow", "POST"); return fail(res, 405, "Method not allowed."); }
   if (!sameOrigin(req)) return fail(res, 403, "Request origin rejected.");
   const body = bodyOf(req.body);
   if (typeof body.website === "string" && body.website.trim()) return res.status(200).json({ ok: true });
@@ -159,58 +156,30 @@ async function sendSignInLink(req: any, res: any) {
   const promoCode = typeof body.promoCode === "string" ? body.promoCode.trim().toUpperCase() : "";
   if (fullName.length < 2 || fullName.length > 100) return fail(res, 400, "Enter your full name.");
   if (businessName.length > 160) return fail(res, 400, "Business name must be 160 characters or fewer.");
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    return fail(res, 400, "Enter a valid email address.");
-  }
-  if (!promoCode || promoCode.length > 80 || !/^[A-Z0-9][A-Z0-9/_-]{2,79}$/.test(promoCode)) {
-    return fail(res, 400, "Enter a valid promo code.");
-  }
-
-  const base = (process.env.NSM_ENQUIRIES_SUPABASE_URL || "").trim().replace(/\/+$/, "");
-  const publishableKey = (process.env.NSM_PROMO_SUPABASE_PUBLISHABLE_KEY || "").trim();
-  if (!base || !publishableKey) return fail(res, 503, "Email sign-in is not configured yet.");
-
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(res, 400, "Enter a valid email address.");
+  if (!promoCode || promoCode.length > 80 || !/^[A-Z0-9][A-Z0-9/_-]{2,79}$/.test(promoCode)) return fail(res, 400, "Enter a valid promo code.");
   try {
     const ip = requestIp(req);
     const [ipAllowed, emailAllowed] = await Promise.all([
-      rateAllowed("promo-ip", ip, 5, 3600),
-      rateAllowed("promo-email", email, 3, 3600),
+      rateAllowed("promo-ip", ip, 5, 3600), rateAllowed("promo-email", email, 3, 3600),
     ]);
     if (!ipAllowed || !emailAllowed) return fail(res, 429, "Too many attempts. Please try again later.");
-
-    const campaigns = await enquiriesDbRequest(
-      "promo_campaigns?slug=eq." + encodeURIComponent(PROMO_SLUG) + "&is_active=eq.true&select=id,title,code,starts_at,ends_at&limit=1",
-    );
+    const campaigns = await enquiriesDbRequest("promo_campaigns?slug=eq." + encodeURIComponent(PROMO_SLUG) + "&is_active=eq.true&select=id,title,code,starts_at,ends_at&limit=1");
     if (!Array.isArray(campaigns) || !campaigns.length) return fail(res, 400, "That promo code is not valid.");
-    const campaign = campaigns[0];
-    const now = Date.now();
+    const campaign = campaigns[0], now = Date.now();
     const storedCode = typeof campaign.code === "string" ? campaign.code.trim().toUpperCase() : "";
-    if (storedCode !== promoCode || new Date(campaign.starts_at).getTime() > now ||
-      (campaign.ends_at && new Date(campaign.ends_at).getTime() <= now)) {
+    if (storedCode !== promoCode || new Date(campaign.starts_at).getTime() > now || (campaign.ends_at && new Date(campaign.ends_at).getTime() <= now)) {
       return fail(res, 400, "That promo code is not valid.");
     }
-
-    const intent = createPromoIntent(campaign.id, email, fullName, businessName);
-    const endpoint = base + "/auth/v1/otp";
-    const response = await fetch(endpoint, {
+    await enquiriesDbRequest("promo_registrations?on_conflict=campaign_id,email", {
       method: "POST",
-      headers: { apikey: publishableKey, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email,
-        create_user: true,
-        data: { source: "christmas_promo_2026", full_name: fullName, business_name: businessName || null },
-      }),
-      signal: AbortSignal.timeout(12000),
+      body: { campaign_id: campaign.id, auth_user_id: null, email, full_name: fullName, business_name: businessName || null, status: "new", ip_hash: bucketHash("promo-registration-ip", ip), verified_at: null },
+      prefer: "resolution=ignore-duplicates,return=minimal",
     });
-    if (!response.ok) {
-      console.error("Promo email sign-in request failed with status", response.status);
-      if (response.status === 429) return fail(res, 429, "Email delivery is temporarily rate limited. Please try again later.");
-      return fail(res, 503, "We could not send the sign-in email. Please try again shortly.");
-    }
-    return res.status(200).json({ ok: true, intent });
+    return res.status(200).json({ ok: true, campaign: campaign.title, registered: true });
   } catch (error) {
-    console.error("Promo sign-in request failed:", error instanceof Error ? error.message : "Unknown error");
-    return fail(res, 503, "We could not send the sign-in email. Please try again shortly.");
+    console.error("Promo registration failed:", error instanceof Error ? error.message : "Unknown error");
+    return fail(res, 503, "We could not complete your registration. Please try again.");
   }
 }
 
@@ -364,9 +333,7 @@ export async function handlePromoRequest(req: any, res: any, action: string) {
   res.setHeader("Cache-Control", "private, no-store, max-age=0");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
-  if (action === "send") return sendSignInLink(req, res);
-  if (action === "redeem") return redeem(req, res);
-  if (action === "verify") return verifyEmailOtp(req, res);
+  if (action === "send") return registerPromo(req, res);
   return fail(res, 404, "Promo endpoint not found.");
 }
 
