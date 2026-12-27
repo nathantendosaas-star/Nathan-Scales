@@ -1,8 +1,8 @@
 # Google Form security and retention checklist
 
-The Nathan Scales public enquiry form is embedded from Google Forms. The public responder URL works. Form editor and response spreadsheet permissions are controlled by the Google account owner and are not managed by this website repository.
+**Important: the current website project-enquiry form does not use Google Forms.** It submits to /api/contact and stores enquiries in the private Supabase enquiries table. This checklist and scripts/google-form-retention.gs apply only if the owner separately operates a legacy or campaign Google Form. Do not install the script in an unrelated form, and do not assume it deletes Supabase enquiries.
 
-## Required settings
+## If a separate Google Form is still in use
 
 1. Keep responders able to submit without Google sign-in if that is important for conversion. Do not enable “Limit to 1 response” if it forces prospective clients to sign in.
 2. Restrict the form's editor/collaborator list to the owner and named authorised people only.
@@ -26,8 +26,8 @@ The file \`scripts/google-form-retention.gs\` is designed to be installed in the
 6. Review and approve the requested Google Forms and Sheets permissions.
 7. Run \`deleteExpiredClientEnquiries\` once manually, then inspect the execution log and verify the trigger exists.
 
-The script removes Form responses older than 365 days and removes matching old timestamped rows from the linked response spreadsheet. Do not rely on the schedule until the owner has installed it, approved permissions and verified a successful execution. Deletion from provider backups may take additional time.
+The script removes Form responses older than 365 days and removes matching old timestamped rows from the linked response spreadsheet. Do not rely on the schedule until the owner has installed it, approved permissions and verified a successful execution. Deletion from provider backups may take additional time. This script does not clean the current Supabase project-enquiry table or the free-audit database.
 
 ## Important
 
-The website cannot change Google Form editor access, Sheet sharing or Google account security settings by editing this repository. The Google Drive connector is currently unavailable to this ChatGPT workspace, so those account-level settings have not been changed or verified here.
+The website cannot change Google Form editor access, Sheet sharing or Google account security settings by editing this repository. The current Supabase enquiry flow has a separate retention job described in ADMIN_SETUP_AND_SECURITY.md; it is disabled until the owner enables NSM_ENQUIRIES_RETENTION_ENABLED in Vercel. The Google Drive connector is currently unavailable to this ChatGPT workspace, so those account-level settings have not been changed or verified here.
