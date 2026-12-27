@@ -6,6 +6,7 @@ type Registration = {
   email: string;
   full_name?: string | null;
   business_name?: string | null;
+  whatsapp_number?: string | null;
   status: string;
   verified_at: string | null;
   created_at: string;
@@ -61,7 +62,7 @@ export default function PromoAdminPage() {
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return term ? rows.filter((row) => [row.email, row.full_name || "", row.business_name || ""].some((value) => value.toLowerCase().includes(term))) : rows;
+    return term ? rows.filter((row) => [row.email, row.full_name || "", row.business_name || "", row.whatsapp_number || ""].some((value) => value.toLowerCase().includes(term))) : rows;
   }, [rows, query]);
 
   const newCount = rows.filter((row) => row.status === "new").length;
@@ -90,14 +91,14 @@ export default function PromoAdminPage() {
         <section className="mt-8">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#A0BDDB]">Lead list</p><h2 className="mt-2 font-display text-2xl font-semibold">People to contact</h2></div>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name, business or email" className="h-10 w-full max-w-sm border border-white/10 bg-[#17212c] px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#A0BDDB]" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name, business, email or WhatsApp" className="h-10 w-full max-w-sm border border-white/10 bg-[#17212c] px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#A0BDDB]" />
           </div>
           {error && <p role="alert" className="mb-4 border border-red-300/20 bg-red-300/10 p-4 text-sm text-red-100">{error}</p>}
           {loading ? <div className="border border-white/10 bg-[#17212c] p-8 text-sm text-white/50">Loading registrations...</div> : filtered.length ? (
             <div className="overflow-x-auto border border-white/10 bg-[#17212c]">
               <table className="w-full min-w-[940px] text-left text-sm">
-                <thead className="border-b border-white/10 text-[10px] uppercase tracking-[.14em] text-white/40"><tr><th className="px-5 py-4">Name</th><th className="px-5 py-4">Business</th><th className="px-5 py-4">Email</th><th className="px-5 py-4">Campaign</th><th className="px-5 py-4">Status</th><th className="px-5 py-4">Registered</th></tr></thead>
-                <tbody>{filtered.map((row) => <tr key={row.id} className="border-b border-white/5 last:border-0"><td className="px-5 py-4 font-medium text-white">{row.full_name || "—"}</td><td className="px-5 py-4 text-white/65">{row.business_name || "—"}</td><td className="px-5 py-4 font-medium text-white">{row.email}<a href={"mailto:" + row.email} className="ml-3 text-xs text-[#A0BDDB] hover:underline">Email</a></td><td className="px-5 py-4 text-white/65">{row.promo_campaigns?.title || "Christmas 2026"}</td><td className="px-5 py-4"><span className="inline-flex items-center gap-2 text-xs text-white/65"><CheckCircle2 size={13} className="text-[#A0BDDB]" /> {row.status}</span></td><td className="px-5 py-4 text-xs text-white/55">{new Date(row.created_at).toLocaleString()}</td></tr>)}</tbody>
+                <thead className="border-b border-white/10 text-[10px] uppercase tracking-[.14em] text-white/40"><tr><th className="px-5 py-4">Name</th><th className="px-5 py-4">Business</th><th className="px-5 py-4">Email</th><th className="px-5 py-4">WhatsApp</th><th className="px-5 py-4">Campaign</th><th className="px-5 py-4">Status</th><th className="px-5 py-4">Registered</th></tr></thead>
+                <tbody>{filtered.map((row) => <tr key={row.id} className="border-b border-white/5 last:border-0"><td className="px-5 py-4 font-medium text-white">{row.full_name || "—"}</td><td className="px-5 py-4 text-white/65">{row.business_name || "—"}</td><td className="px-5 py-4 font-medium text-white">{row.email}<a href={"mailto:" + row.email} className="ml-3 text-xs text-[#A0BDDB] hover:underline">Email</a></td><td className="px-5 py-4 text-white/65">{row.whatsapp_number ? <a href={"https://wa.me/" + row.whatsapp_number.replace(/\D/g, "")} target="_blank" rel="noreferrer" className="text-[#A0BDDB] hover:underline">{row.whatsapp_number}</a> : "—"}</td><td className="px-5 py-4 text-white/65">{row.promo_campaigns?.title || "Christmas 2026"}</td><td className="px-5 py-4"><span className="inline-flex items-center gap-2 text-xs text-white/65"><CheckCircle2 size={13} className="text-[#A0BDDB]" /> {row.status}</span></td><td className="px-5 py-4 text-xs text-white/55">{new Date(row.created_at).toLocaleString()}</td></tr>)}</tbody>
               </table>
             </div>
           ) : <div className="border border-white/10 bg-[#17212c] p-10 text-center text-sm text-white/45">No registrations yet.</div>}
