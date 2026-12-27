@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { getAdminCredentials, verifyAdminPassword, verifyAdminTotp, hashAdminPassword, saveAdminPassword, failAttempt, checkIp, clearAttempts, clientIp, generateTotpSecret, initializeAdminCredentials, activateInitialTotp } from "../_lib/admin-credentials.js";
-const secret=()=>process.env.ADMIN_SESSION_SECRET||"";
+const secret=()=>{const value=(process.env.ADMIN_SESSION_SECRET||"").trim();if(value.length<32)throw new Error("ADMIN_SESSION_SECRET must be at least 32 characters.");return value;};
 function sign(payload:string){return createHmac("sha256",secret()).update(payload).digest("base64url");}
 function ticket(scope:string,ipHash:string){const payload=Buffer.from(JSON.stringify({scope,exp:Date.now()+120000,ipHash})).toString("base64url");return payload+"."+sign(payload);}
 function validTicket(value:string,scope:string,ipHash:string){try{const [p,s]=value.split(".");if(!p||!s)return false;const e=Buffer.from(sign(p)),g=Buffer.from(s,"base64url");if(e.length!==g.length||!timingSafeEqual(e,g))return false;const d=JSON.parse(Buffer.from(p,"base64url").toString());return d.scope===scope&&d.exp>Date.now()&&d.ipHash===ipHash;}catch{return false;}}
