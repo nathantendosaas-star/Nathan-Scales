@@ -7,6 +7,7 @@ export default function PromoPage() {
   const [fullName, setFullName] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [email, setEmail] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
   const [promoCode, setPromoCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [claim, setClaim] = useState<Claim | null>(null);
@@ -32,7 +33,7 @@ export default function PromoPage() {
       const response = await fetch("/api/contact?promo=send", {
         method: "POST", credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, businessName, email, promoCode, website }),
+        body: JSON.stringify({ fullName, businessName, email, whatsappNumber, promoCode, website }),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "We could not complete your registration.");
@@ -97,6 +98,10 @@ export default function PromoPage() {
                   </label>
                   <label className="block text-xs font-semibold text-white/75">Email address
                     <input type="email" required maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="mt-2 h-14 w-full rounded-none border border-white/15 bg-[#101820] px-4 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#A0BDDB]" />
+                  </label>
+                  <label className="block text-xs font-semibold text-white/75">WhatsApp number
+                    <input type="tel" required minLength={7} maxLength={20} autoComplete="tel" inputMode="tel" value={whatsappNumber} onChange={(event) => setWhatsappNumber(event.target.value)} placeholder="+256 7XX XXX XXX" className="mt-2 h-14 w-full rounded-none border border-white/15 bg-[#101820] px-4 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#A0BDDB]" />
+                    <span className="mt-2 block text-[10px] font-normal text-white/35">Include your country code, for example +256.</span>
                   </label>
                   <label className="nsm-promo-honeypot" aria-hidden="true">Website
                     <input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
