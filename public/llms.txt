@@ -31,6 +31,15 @@
 - https://nathanscales.vercel.app/knowledge/faqs/
 - https://nathanscales.vercel.app/knowledge/articles/
 
+## Expanded practical guides (updated 26 December 2026)
+- https://nathanscales.vercel.app/knowledge/website-planning-guide/ — planning a business website
+- https://nathanscales.vercel.app/knowledge/seo-for-businesses-uganda/ — SEO foundations and local search in Uganda
+- https://nathanscales.vercel.app/knowledge/lead-generation-guide/ — lead generation systems and enquiry follow-up
+- https://nathanscales.vercel.app/knowledge/business-automation-guide/ — workflow automation and responsible oversight
+- https://nathanscales.vercel.app/knowledge/website-vs-landing-page/ — choosing between a website and a landing page
+- https://nathanscales.vercel.app/knowledge/business-systems-guide/ — connected business processes and software
+- https://nathanscales.vercel.app/knowledge/pricing-and-project-scope/ — project scope and cost factors
+
 ## Editorial and factual policy
 The Knowledge Hub explains published studio capabilities and general educational concepts. Project scope, delivery requirements and pricing vary. It does not promise search rankings, lead volumes, revenue outcomes or operational savings. Verify current service details directly with the studio.
 
