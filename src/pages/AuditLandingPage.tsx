@@ -135,6 +135,26 @@ function Recommendation({ intake, data, onRestart }: { intake: Intake; data: { b
 }
 
 export default function AuditLandingPage() {
+  useEffect(() => {
+    const loadOmnisend = () => {
+      const cookie = document.cookie.split(';').map((part) => part.trim()).find((part) => part.startsWith('nsm_analytics_consent='));
+      if (!cookie || decodeURIComponent(cookie.split('=').slice(1).join('=')) !== 'granted') return;
+      if (document.getElementById('nsm-omnisend-audit')) return;
+      const queueWindow = window as Window & { omnisend?: unknown[] };
+      queueWindow.omnisend = queueWindow.omnisend || [];
+      queueWindow.omnisend.push(['brandID', '6b3114a1ae4d397c2b62f143']);
+      queueWindow.omnisend.push(['track', '$pageViewed']);
+      const script = document.createElement('script');
+      script.id = 'nsm-omnisend-audit';
+      script.type = 'text/javascript';
+      script.async = true;
+      script.src = 'https://omnisnippet1.com/inshop/launcher-v2.js';
+      document.head.appendChild(script);
+    };
+    loadOmnisend();
+    window.addEventListener('nsm:analytics-consent-change', loadOmnisend);
+    return () => window.removeEventListener('nsm:analytics-consent-change', loadOmnisend);
+  }, []);
   const [phase,setPhase]=useState<'landing'|'generating'|'report'|'onboarding'|'recommendation'>('landing');
   const [intake,setIntake]=useState<Intake>(emptyIntake);
   const [errors,setErrors]=useState<Record<string,string>>({});
