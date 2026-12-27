@@ -7,7 +7,7 @@ type Registration = {
   full_name?: string | null;
   business_name?: string | null;
   status: string;
-  verified_at: string;
+  verified_at: string | null;
   created_at: string;
   updated_at: string;
   promo_campaigns?: { title?: string; code?: string; slug?: string } | null;
@@ -73,7 +73,7 @@ export default function PromoAdminPage() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#A0BDDB]">Nathan Scales Marketing</p>
             <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Christmas registrations</h1>
-            <p className="mt-2 text-sm text-white/45">Verified emails collected through the Christmas campaign.</p>
+            <p className="mt-2 text-sm text-white/45">Registrations collected through the Christmas campaign. Email addresses are not independently verified.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <a href="/studio-console-admin-jinja" className="flex h-10 items-center gap-2 border border-white/10 px-3 text-xs font-semibold text-white/70 hover:text-white"><ArrowLeft size={14} /> Admin dashboard</a>
@@ -82,7 +82,7 @@ export default function PromoAdminPage() {
         </header>
 
         <div className="mt-7 grid gap-4 sm:grid-cols-3">
-          <div className="border border-white/10 bg-[#17212c] p-5"><div className="flex items-center gap-2 text-xs text-white/45"><Users size={15} /> Verified registrations</div><p className="mt-3 text-3xl font-semibold tabular-nums">{rows.length}</p></div>
+          <div className="border border-white/10 bg-[#17212c] p-5"><div className="flex items-center gap-2 text-xs text-white/45"><Users size={15} /> Registrations</div><p className="mt-3 text-3xl font-semibold tabular-nums">{rows.length}</p></div>
           <div className="border border-white/10 bg-[#17212c] p-5"><div className="flex items-center gap-2 text-xs text-white/45"><Mail size={15} /> New follow-ups</div><p className="mt-3 text-3xl font-semibold tabular-nums">{newCount}</p></div>
           <div className="border border-white/10 bg-[#17212c] p-5"><div className="flex items-center gap-2 text-xs text-white/45"><ShieldCheck size={15} /> Campaign</div><p className="mt-3 text-xl font-semibold">Christmas 2026</p></div>
         </div>
@@ -96,11 +96,11 @@ export default function PromoAdminPage() {
           {loading ? <div className="border border-white/10 bg-[#17212c] p-8 text-sm text-white/50">Loading registrations...</div> : filtered.length ? (
             <div className="overflow-x-auto border border-white/10 bg-[#17212c]">
               <table className="w-full min-w-[940px] text-left text-sm">
-                <thead className="border-b border-white/10 text-[10px] uppercase tracking-[.14em] text-white/40"><tr><th className="px-5 py-4">Name</th><th className="px-5 py-4">Business</th><th className="px-5 py-4">Email</th><th className="px-5 py-4">Campaign</th><th className="px-5 py-4">Status</th><th className="px-5 py-4">Verified</th><th className="px-5 py-4">Registered</th></tr></thead>
-                <tbody>{filtered.map((row) => <tr key={row.id} className="border-b border-white/5 last:border-0"><td className="px-5 py-4 font-medium text-white">{row.full_name || "—"}</td><td className="px-5 py-4 text-white/65">{row.business_name || "—"}</td><td className="px-5 py-4 font-medium text-white">{row.email}<a href={"mailto:" + row.email} className="ml-3 text-xs text-[#A0BDDB] hover:underline">Email</a></td><td className="px-5 py-4 text-white/65">{row.promo_campaigns?.title || "Christmas 2026"}</td><td className="px-5 py-4"><span className="inline-flex items-center gap-2 text-xs text-white/65"><CheckCircle2 size={13} className="text-[#A0BDDB]" /> {row.status}</span></td><td className="px-5 py-4 text-xs text-white/55">{new Date(row.verified_at).toLocaleString()}</td><td className="px-5 py-4 text-xs text-white/55">{new Date(row.created_at).toLocaleString()}</td></tr>)}</tbody>
+                <thead className="border-b border-white/10 text-[10px] uppercase tracking-[.14em] text-white/40"><tr><th className="px-5 py-4">Name</th><th className="px-5 py-4">Business</th><th className="px-5 py-4">Email</th><th className="px-5 py-4">Campaign</th><th className="px-5 py-4">Status</th><th className="px-5 py-4">Registered</th></tr></thead>
+                <tbody>{filtered.map((row) => <tr key={row.id} className="border-b border-white/5 last:border-0"><td className="px-5 py-4 font-medium text-white">{row.full_name || "—"}</td><td className="px-5 py-4 text-white/65">{row.business_name || "—"}</td><td className="px-5 py-4 font-medium text-white">{row.email}<a href={"mailto:" + row.email} className="ml-3 text-xs text-[#A0BDDB] hover:underline">Email</a></td><td className="px-5 py-4 text-white/65">{row.promo_campaigns?.title || "Christmas 2026"}</td><td className="px-5 py-4"><span className="inline-flex items-center gap-2 text-xs text-white/65"><CheckCircle2 size={13} className="text-[#A0BDDB]" /> {row.status}</span></td><td className="px-5 py-4 text-xs text-white/55">{new Date(row.created_at).toLocaleString()}</td></tr>)}</tbody>
               </table>
             </div>
-          ) : <div className="border border-white/10 bg-[#17212c] p-10 text-center text-sm text-white/45">No verified registrations yet.</div>}
+          ) : <div className="border border-white/10 bg-[#17212c] p-10 text-center text-sm text-white/45">No registrations yet.</div>}
         </section>
       </div>
     </main>
