@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bbaalenathan.vercel.app/sitemap.xml
