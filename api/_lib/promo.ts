@@ -153,10 +153,14 @@ async function registerPromo(req: any, res: any) {
   const fullName = typeof body.fullName === "string" ? body.fullName.trim().replace(/\s+/g, " ") : "";
   const businessName = typeof body.businessName === "string" ? body.businessName.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  const rawWhatsapp = typeof body.whatsappNumber === "string" ? body.whatsappNumber.trim() : "";
+  const whatsappDigits = rawWhatsapp.replace(/\D/g, "");
+  const whatsappNumber = (rawWhatsapp.startsWith("+") ? "+" : "") + whatsappDigits;
   const promoCode = typeof body.promoCode === "string" ? body.promoCode.trim().toUpperCase() : "";
   if (fullName.length < 2 || fullName.length > 100) return fail(res, 400, "Enter your full name.");
   if (businessName.length > 160) return fail(res, 400, "Business name must be 160 characters or fewer.");
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(res, 400, "Enter a valid email address.");
+  if (whatsappDigits.length < 7 || whatsappDigits.length > 15) return fail(res, 400, "Enter a valid WhatsApp number with its country code.");
   if (!promoCode || promoCode.length > 80 || !/^[A-Z0-9][A-Z0-9/_-]{2,79}$/.test(promoCode)) return fail(res, 400, "Enter a valid promo code.");
   try {
     const ip = requestIp(req);
@@ -173,7 +177,7 @@ async function registerPromo(req: any, res: any) {
     }
     await enquiriesDbRequest("promo_registrations?on_conflict=campaign_id,email", {
       method: "POST",
-      body: { campaign_id: campaign.id, auth_user_id: null, email, full_name: fullName, business_name: businessName || null, status: "new", ip_hash: bucketHash("promo-registration-ip", ip), verified_at: null },
+      body: { campaign_id: campaign.id, auth_user_id: null, email, full_name: fullName, business_name: businessName || null, whatsapp_number: whatsappNumber, status: "new", ip_hash: bucketHash("promo-registration-ip", ip), verified_at: null },
       prefer: "resolution=ignore-duplicates,return=minimal",
     });
     return res.status(200).json({ ok: true, campaign: campaign.title, registered: true });
@@ -340,7 +344,7 @@ export async function handlePromoRequest(req: any, res: any, action: string) {
 export async function handleAdminPromoList(res: any) {
   try {
     const registrations = await enquiriesDbRequest(
-      "promo_registrations?select=id,email,full_name,business_name,status,verified_at,created_at,updated_at,promo_campaigns(title,code,slug)&order=created_at.desc&limit=500",
+      "promo_registrations?select=id,email,full_name,business_name,whatsapp_number,status,verified_at,created_at,updated_at,promo_campaigns(title,code,slug)&order=created_at.desc&limit=500",
     );
     const rows = Array.isArray(registrations) ? registrations : [];
     return res.status(200).json({
