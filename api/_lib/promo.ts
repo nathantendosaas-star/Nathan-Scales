@@ -53,29 +53,35 @@ function signingKey(): Buffer {
   return createHmac("sha256", securitySecret()).update("nsm-promo-session-v1").digest();
 }
 
-function createPromoIntent(campaignId: string, email: string): string {
+type PromoIntent = { campaignId: string; fullName: string; businessName: string };
+
+function createPromoIntent(campaignId: string, email: string, fullName: string, businessName: string): string {
   const payload = Buffer.from(JSON.stringify({
     campaignId,
     emailHash: bucketHash("promo-intent-email", email),
+    fullName,
+    businessName,
     exp: Math.floor(Date.now() / 1000) + INTENT_SECONDS,
   })).toString("base64url");
   const signature = createHmac("sha256", signingKey()).update("promo-intent:" + payload).digest("base64url");
   return payload + "." + signature;
 }
 
-function verifyPromoIntent(value: string, email: string): string | null {
+function verifyPromoIntent(value: string, email: string): PromoIntent | null {
   const [payload, signature] = value.split(".");
   if (!payload || !signature || value.length > 2048) return null;
   try {
     const expected = createHmac("sha256", signingKey()).update("promo-intent:" + payload).digest();
     const supplied = Buffer.from(signature, "base64url");
     if (expected.length !== supplied.length || !timingSafeEqual(expected, supplied)) return null;
-    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { campaignId?: string; emailHash?: string; exp?: number };
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { campaignId?: string; emailHash?: string; fullName?: string; businessName?: string; exp?: number };
     if (!data.campaignId || !/^[0-9a-f-]{36}$/i.test(data.campaignId) || !data.exp || data.exp <= Math.floor(Date.now() / 1000)) return null;
+    if (typeof data.fullName !== "string" || data.fullName.trim().length < 2 || data.fullName.length > 100 ||
+      typeof data.businessName !== "string" || data.businessName.length > 160) return null;
     const expectedEmail = bucketHash("promo-intent-email", email);
     if (!data.emailHash || data.emailHash.length !== expectedEmail.length ||
       !timingSafeEqual(Buffer.from(data.emailHash), Buffer.from(expectedEmail))) return null;
-    return data.campaignId;
+    return { campaignId: data.campaignId, fullName: data.fullName, businessName: data.businessName };
   } catch { return null; }
 }
 
@@ -147,8 +153,12 @@ async function sendSignInLink(req: any, res: any) {
   if (!sameOrigin(req)) return fail(res, 403, "Request origin rejected.");
   const body = bodyOf(req.body);
   if (typeof body.website === "string" && body.website.trim()) return res.status(200).json({ ok: true });
+  const fullName = typeof body.fullName === "string" ? body.fullName.trim().replace(/\s+/g, " ") : "";
+  const businessName = typeof body.businessName === "string" ? body.businessName.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const promoCode = typeof body.promoCode === "string" ? body.promoCode.trim().toUpperCase() : "";
+  if (fullName.length < 2 || fullName.length > 100) return fail(res, 400, "Enter your full name.");
+  if (businessName.length > 160) return fail(res, 400, "Business name must be 160 characters or fewer.");
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return fail(res, 400, "Enter a valid email address.");
   }
@@ -180,14 +190,16 @@ async function sendSignInLink(req: any, res: any) {
       return fail(res, 400, "That promo code is not valid.");
     }
 
-    const intent = createPromoIntent(campaign.id, email);
-    const redirectTo = "https://nathanscales.vercel.app/promo?intent=" + encodeURIComponent(intent);
-    const endpoint = new URL(base + "/auth/v1/otp");
-    endpoint.searchParams.set("redirect_to", redirectTo);
+    const intent = createPromoIntent(campaign.id, email, fullName, businessName);
+    const endpoint = base + "/auth/v1/otp";
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { apikey: publishableKey, "Content-Type": "application/json" },
-      body: JSON.stringify({ email, create_user: true, data: { source: "christmas_promo_2026" } }),
+      body: JSON.stringify({
+        email,
+        create_user: true,
+        data: { source: "christmas_promo_2026", full_name: fullName, business_name: businessName || null },
+      }),
       signal: AbortSignal.timeout(12000),
     });
     if (!response.ok) {
@@ -195,10 +207,83 @@ async function sendSignInLink(req: any, res: any) {
       if (response.status === 429) return fail(res, 429, "Email delivery is temporarily rate limited. Please try again later.");
       return fail(res, 503, "We could not send the sign-in email. Please try again shortly.");
     }
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, intent });
   } catch (error) {
     console.error("Promo sign-in request failed:", error instanceof Error ? error.message : "Unknown error");
     return fail(res, 503, "We could not send the sign-in email. Please try again shortly.");
+  }
+}
+
+async function verifyEmailOtp(req: any, res: any) {
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return fail(res, 405, "Method not allowed.");
+  }
+  if (!sameOrigin(req)) return fail(res, 403, "Request origin rejected.");
+  const body = bodyOf(req.body);
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  const token = typeof body.token === "string" ? body.token.trim() : "";
+  const intent = typeof body.intent === "string" ? body.intent.trim() : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !/^\d{6}$/.test(token) || !intent) {
+    return fail(res, 400, "Enter the six-digit code from your email.");
+  }
+
+  const base = (process.env.NSM_ENQUIRIES_SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  const publishableKey = (process.env.NSM_PROMO_SUPABASE_PUBLISHABLE_KEY || "").trim();
+  if (!base || !publishableKey) return fail(res, 503, "Email verification is not configured yet.");
+
+  try {
+    const ip = requestIp(req);
+    const [ipAllowed, emailAllowed] = await Promise.all([
+      rateAllowed("promo-verify-ip", ip, 10, 3600),
+      rateAllowed("promo-verify-email", email, 8, 3600),
+    ]);
+    if (!ipAllowed || !emailAllowed) return fail(res, 429, "Too many verification attempts. Please try again later.");
+
+    const authResponse = await fetch(base + "/auth/v1/verify", {
+      method: "POST",
+      headers: { apikey: publishableKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, token, type: "email" }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!authResponse.ok) return fail(res, 401, "That code is incorrect or has expired. Request a new code and try again.");
+    const auth = await authResponse.json() as { user?: { id?: string; email?: string; email_confirmed_at?: string | null; confirmed_at?: string | null } };
+    const user = auth.user || {};
+    const userId = typeof user.id === "string" ? user.id : "";
+    const verifiedEmail = typeof user.email === "string" ? user.email.trim().toLowerCase() : "";
+    if (!/^[0-9a-f-]{36}$/i.test(userId) || verifiedEmail !== email || !(user.email_confirmed_at || user.confirmed_at)) {
+      return fail(res, 403, "Please verify the email address used for this registration.");
+    }
+
+    const claim = verifyPromoIntent(intent, email);
+    if (!claim) return fail(res, 403, "This promo registration has expired. Please enter your details and code again.");
+    const campaign = await campaignById(claim.campaignId);
+    if (!campaign || !campaign.is_active) return fail(res, 410, "This promotion is no longer active.");
+    const now = Date.now();
+    if (new Date(campaign.starts_at).getTime() > now || (campaign.ends_at && new Date(campaign.ends_at).getTime() <= now)) {
+      return fail(res, 410, "This promotion is no longer active.");
+    }
+
+    await enquiriesDbRequest("promo_registrations?on_conflict=campaign_id,auth_user_id", {
+      method: "POST",
+      body: {
+        campaign_id: campaign.id,
+        auth_user_id: userId,
+        email,
+        full_name: claim.fullName,
+        business_name: claim.businessName || null,
+        status: "new",
+        ip_hash: bucketHash("promo-registration-ip", ip),
+        verified_at: new Date().toISOString(),
+      },
+      prefer: "resolution=merge-duplicates,return=minimal",
+    });
+
+    res.setHeader("Set-Cookie", COOKIE_NAME + "=" + createSession(userId) + "; Path=/api/promo; HttpOnly; Secure; SameSite=Lax; Max-Age=" + SESSION_SECONDS);
+    return await responseForUser(userId, res);
+  } catch (error) {
+    console.error("Promo OTP verification failed:", error instanceof Error ? error.message : "Unknown error");
+    return fail(res, 503, "We could not complete your registration. Please try again.");
   }
 }
 
@@ -281,13 +366,14 @@ export async function handlePromoRequest(req: any, res: any, action: string) {
   res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
   if (action === "send") return sendSignInLink(req, res);
   if (action === "redeem") return redeem(req, res);
+  if (action === "verify") return verifyEmailOtp(req, res);
   return fail(res, 404, "Promo endpoint not found.");
 }
 
 export async function handleAdminPromoList(res: any) {
   try {
     const registrations = await enquiriesDbRequest(
-      "promo_registrations?select=id,email,status,verified_at,created_at,updated_at,promo_campaigns(title,code,slug)&order=created_at.desc&limit=500",
+      "promo_registrations?select=id,email,full_name,business_name,status,verified_at,created_at,updated_at,promo_campaigns(title,code,slug)&order=created_at.desc&limit=500",
     );
     const rows = Array.isArray(registrations) ? registrations : [];
     return res.status(200).json({
