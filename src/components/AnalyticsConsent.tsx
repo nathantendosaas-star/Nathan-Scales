@@ -20,6 +20,7 @@ export default function AnalyticsConsent() {
   function choose(accepted: boolean) {
     setAnalyticsConsent(accepted);
     setChoice(accepted ? 'granted' : 'denied');
+    window.dispatchEvent(new Event('nsm:analytics-consent-change'));
     if (accepted) {
       trackAnalyticsEvent('page_view', {
         page_title: document.title,
@@ -42,7 +43,7 @@ export default function AnalyticsConsent() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-xl">
           <p className="text-sm font-bold">Your privacy choices</p>
-          <p className="mt-2 text-xs leading-6 text-[#59636D]">Google Analytics 4 is optional and will only load if you accept. If you decline, GA4 will not be loaded. Privacy-focused Vercel Web Analytics remains active to provide aggregate, cookieless site measurements. Your choice is saved on this browser for 180 days.</p>
+          <p className="mt-2 text-xs leading-6 text-[#59636D]">Google Analytics 4 is optional and loads only if you accept. Omnisend marketing tracking is also optional and is loaded only on the free-audit page after acceptance. If you decline, neither optional provider is loaded. Privacy-focused Vercel Web Analytics remains active for aggregate, cookieless measurements. Your choice is saved on this browser for 180 days.</p>
           <a href="/privacy" className="mt-2 inline-block text-xs font-semibold text-[#212529] underline underline-offset-4">Read our Privacy Policy</a>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
