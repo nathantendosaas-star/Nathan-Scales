@@ -27,18 +27,34 @@ function withMetadata(html, route) {
     '<link rel="canonical" href="' + canonical + '" />',
     '<meta name="robots" content="' + (route.noindex ? 'noindex, nofollow, noarchive, nosnippet' : 'index, follow, max-image-preview:large') + '" />',
     '<meta property="og:type" content="website" />',
+    '<meta property="og:site_name" content="Nathan Scales Marketing" />',
     '<meta property="og:title" content="' + escapeHtml(route.title) + '" />',
     '<meta property="og:description" content="' + escapeHtml(route.description) + '" />',
     '<meta property="og:url" content="' + canonical + '" />',
     '<meta name="twitter:card" content="summary_large_image" />',
     '<meta name="twitter:title" content="' + escapeHtml(route.title) + '" />',
     '<meta name="twitter:description" content="' + escapeHtml(route.description) + '" />',
-  ].join('\n    ');
+  ];
+  if (route.route === '/') {
+    metadata.push(
+      '<script type="application/ld+json">' +
+      JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'Nathan Scales Marketing',
+        alternateName: 'Nathan Scales',
+        url: canonical,
+      }) +
+      '</script>'
+    );
+  }
+  const metadataHtml = metadata.join('\n    ');
   output = output.replace(/\s*<meta property="og:title"[^>]*\/>/i, '');
   output = output.replace(/\s*<meta property="og:description"[^>]*\/>/i, '');
   output = output.replace(/\s*<meta property="og:url"[^>]*\/>/i, '');
   output = output.replace(/\s*<meta name="twitter:card"[^>]*\/>/i, '');
-  return output.replace('</head>', '    ' + metadata + '\n  </head>');
+  output = output.replace('</head>', '    ' + metadataHtml + '\n  </head>');
+  return output;
 }
 
 const root = process.cwd();
