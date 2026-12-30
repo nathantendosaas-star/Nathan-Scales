@@ -41,3 +41,5 @@
 .editorial-card .read{font-size:10px;letter-spacing:.08em;color:#777d6b;white-space:nowrap;padding-top:5px}
 @media(max-width:800px){.article-toc{grid-template-columns:1fr}.key-points{grid-template-columns:1fr;gap:6px}.article-section{grid-template-columns:30px minmax(0,1fr);gap:12px}.article-meta{gap:9px}.article-meta span+span:before{margin-right:9px}.editorial-card{grid-template-columns:34px minmax(0,1fr)}.editorial-card .read{grid-column:2}.related-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.article-hero{padding-top:50px}.article-answer{padding:22px}.article-section{margin-bottom:36px!important;padding-bottom:28px}.article-section p{font-size:14px}.comparison{min-width:620px}.article-meta{font-size:9px}}
+
+.search-intent-section{margin-top:48px!important;padding:28px;background:#f0f0e9;border-top:1px solid var(--line)}.search-intent-section h2{font:700 clamp(20px,3vw,28px)/1.2 Syne,Arial,sans-serif;letter-spacing:-.035em;margin:0 0 14px}.search-intent-section h3{font:700 16px/1.35 Syne,Arial,sans-serif;margin:24px 0 8px}.search-intent-section p{font-size:14px;line-height:1.85;color:#555a50;margin:0}
