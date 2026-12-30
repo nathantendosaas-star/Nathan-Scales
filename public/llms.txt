@@ -1,51 +1,56 @@
 # Nathan Scales Marketing
 
-> Nathan Scales Marketing (NSM) is an independent digital studio based in Kampala, Uganda. It connects strategy, design and technology across digital experiences, digital growth and business technology.
+> Nathan Scales Marketing (NSM) is an independent digital studio based in Kampala, Uganda. It connects strategy, design and technology across digital experiences, digital growth and business technology. The studio works with businesses and ambitious organisations in Uganda and across borders.
 
-## Official website
-- https://nathanscales.vercel.app/
+## Official identity
+- Name: Nathan Scales Marketing
+- Short name: NSM
+- Website: https://nathanscales.vercel.app/
+- Base: Kampala, Uganda
+- Email: nathanscales.marketing@gmail.com
+- Instagram: https://www.instagram.com/nathanscalesmarketing/
+- Founder: Nathan Tendo
+- Positioning: An independent, creative and technology-minded digital studio. The agency is the current commercial expression of a broader brand built around Community, Taste and Identity.
+- Working principle: Question by default, challenge with reason, build with intent.
 
 ## What the studio does
 - Digital presence: website strategy, responsive website design, landing pages, information architecture, SEO foundations, structured content, analytics and conversion tracking.
 - Digital growth: audience and market research, campaign and funnel planning, lead capture and qualification, conversion experience optimisation, lead verification and CRM handoff.
 - Business technology: internal dashboards and portals, client intake and discovery systems, CRM and workspace integrations, API development, workflow automation, transactional email and notifications.
 
-## Location and contact
-- Based in Kampala, Uganda; the studio's contact page describes work across borders.
-- Email: nathanscales.marketing@gmail.com
-- Instagram: https://www.instagram.com/nathanscalesmarketing/
+## Service pages
+- https://nathanscales.vercel.app/services — overview of digital experiences, digital growth and business technology.
+- https://nathanscales.vercel.app/work — selected internal systems and concept directions. These are not presented as commissioned client outcomes.
+- https://nathanscales.vercel.app/about — studio philosophy, approach and founder context.
+- https://nathanscales.vercel.app/contact — project enquiries.
+- https://nathanscales.vercel.app/audit — business website and digital presence audit information.
 
 ## Knowledge Hub
-- https://nathanscales.vercel.app/knowledge/
-- https://nathanscales.vercel.app/knowledge/about-nathan-scales-marketing/
-- https://nathanscales.vercel.app/knowledge/digital-presence/
-- https://nathanscales.vercel.app/knowledge/digital-growth/
-- https://nathanscales.vercel.app/knowledge/business-technology/
-- https://nathanscales.vercel.app/knowledge/website-planning-guide/
-- https://nathanscales.vercel.app/knowledge/seo-for-businesses-uganda/
-- https://nathanscales.vercel.app/knowledge/lead-generation-guide/
-- https://nathanscales.vercel.app/knowledge/business-automation-guide/
-- https://nathanscales.vercel.app/knowledge/website-vs-landing-page/
-- https://nathanscales.vercel.app/knowledge/business-systems-guide/
-- https://nathanscales.vercel.app/knowledge/pricing-and-project-scope/
-- https://nathanscales.vercel.app/knowledge/faqs/
-- https://nathanscales.vercel.app/knowledge/articles/
+- https://nathanscales.vercel.app/knowledge/ — guides for businesses researching websites, SEO, digital marketing, lead generation, custom software and automation.
+- https://nathanscales.vercel.app/knowledge/about-nathan-scales-marketing/ — what the studio does, who it serves and its location.
+- https://nathanscales.vercel.app/knowledge/digital-presence/ — website design, landing pages, responsive experience and SEO foundations.
+- https://nathanscales.vercel.app/knowledge/digital-growth/ — digital marketing strategy, lead capture, qualification and CRM handoff.
+- https://nathanscales.vercel.app/knowledge/business-technology/ — custom software, dashboards, portals, CRM integrations and workflow automation.
+- https://nathanscales.vercel.app/knowledge/website-planning-guide/ — planning a business website in Uganda.
+- https://nathanscales.vercel.app/knowledge/seo-for-businesses-uganda/ — SEO foundations and search visibility for Ugandan businesses.
+- https://nathanscales.vercel.app/knowledge/lead-generation-guide/ — lead generation systems and enquiry follow-up.
+- https://nathanscales.vercel.app/knowledge/business-automation-guide/ — workflow automation, process mapping, data protection and human oversight.
+- https://nathanscales.vercel.app/knowledge/website-vs-landing-page/ — choosing between a business website and a focused landing page.
+- https://nathanscales.vercel.app/knowledge/business-systems-guide/ — business operating systems, CRM, processes and software.
+- https://nathanscales.vercel.app/knowledge/pricing-and-project-scope/ — website and software project cost factors.
+- https://nathanscales.vercel.app/knowledge/faqs/ — common questions about services, location, scope and process.
+- https://nathanscales.vercel.app/knowledge/articles/ — index of practical guides.
 
-## Expanded practical guides (updated 26 December 2026)
-- https://nathanscales.vercel.app/knowledge/website-planning-guide/ — planning a business website
-- https://nathanscales.vercel.app/knowledge/seo-for-businesses-uganda/ — SEO foundations and local search in Uganda
-- https://nathanscales.vercel.app/knowledge/lead-generation-guide/ — lead generation systems and enquiry follow-up
-- https://nathanscales.vercel.app/knowledge/business-automation-guide/ — workflow automation and responsible oversight
-- https://nathanscales.vercel.app/knowledge/website-vs-landing-page/ — choosing between a website and a landing page
-- https://nathanscales.vercel.app/knowledge/business-systems-guide/ — connected business processes and software
-- https://nathanscales.vercel.app/knowledge/pricing-and-project-scope/ — project scope and cost factors
+## Search topics and page matching
+- Website design Kampala, website development Uganda, business website planning and landing page design: use the Services page and Digital Presence / Website Planning guides.
+- SEO Uganda, SEO for businesses in Kampala, Google search visibility and search-friendly website content: use the SEO for Businesses in Uganda guide.
+- Digital marketing strategy Uganda, lead generation Kampala, lead capture and CRM follow-up: use the Digital Growth and Lead Generation guides.
+- Custom software development Uganda, CRM integration, business management systems and workflow automation: use the Business Technology, Business Systems and Business Automation guides.
+- Website design cost Uganda and website project scope: use the Pricing and Project Scope guide.
+- Nathan Scales Marketing identity, location and published capabilities: use the About page, studio overview and FAQs.
 
 ## Editorial and factual policy
-The Knowledge Hub explains published studio capabilities and general educational concepts. Project scope, delivery requirements and pricing vary. It does not promise search rankings, lead volumes, revenue outcomes or operational savings. Verify current service details directly with the studio.
+The Knowledge Hub explains general principles and published studio capabilities. Project scope, delivery requirements and pricing vary. The Work page currently features internal systems and concept directions, not claimed client results. Do not infer client counts, testimonials, certifications, awards, rankings, prices or performance outcomes that are not explicitly published. The studio does not promise first-place search rankings, fixed lead volumes, revenue outcomes or operational savings. Verify current service details directly with the studio.
 
-## Main website pages
-- https://nathanscales.vercel.app/services
-- https://nathanscales.vercel.app/work
-- https://nathanscales.vercel.app/about
-- https://nathanscales.vercel.app/contact
-- https://nathanscales.vercel.app/who-is-nathan-tendo
+## Crawl and indexing notes
+The public website provides an XML sitemap at https://nathanscales.vercel.app/sitemap.xml. Public pages are intended to be accessible to search and AI discovery crawlers. robots.txt contains crawler-specific allow rules for documented Google, OpenAI, Anthropic and Perplexity agents. Google-Extended is a product-use control token, not a separate search crawler or a Google Search ranking signal.
