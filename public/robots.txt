@@ -1,6 +1,7 @@
 # Public website pages are available to search and AI discovery crawlers.
 User-agent: *
 Allow: /
+Allow: /knowledge/
 Disallow: /studio-console-admin-jinja
 Disallow: /api/
 
