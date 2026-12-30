@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const routes = [
-  { route: '/', title: 'Nathan Scales Marketing | Digital Experiences, Growth & Business Systems', description: 'An independent digital studio in Kampala, Uganda. We bring strategy, websites, digital growth and custom business technology together to help ambitious organisations move forward.' },
+  { route: '/', title: 'Nathan Scales Marketing | Websites & Business Systems', description: 'Nathan Scales Marketing helps Ugandan businesses build websites, improve online visibility and connect operations with practical software and automation.' },
   { route: '/services', title: 'Services | Websites, Digital Growth & Business Systems | Nathan Scales', description: 'Explore website strategy and design, digital growth and lead systems, custom software, and workflow automation from Nathan Scales Marketing.' },
   { route: '/work', title: 'Selected Work & Explorations | Nathan Scales Marketing', description: 'Explore selected internal systems and concept directions across digital experiences, growth systems and business technology from Nathan Scales Marketing.' },
   { route: '/about', title: 'About Nathan Scales Marketing | Independent Digital Studio', description: 'Meet Nathan Scales Marketing, an independent creative and technology-minded studio led by Nathan Tendo in Kampala, Uganda.' },
