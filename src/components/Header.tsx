@@ -90,7 +90,7 @@ export default function Header({ activeTab, setActiveTab, onOpenForm }: HeaderPr
     <header className={`nsm-site-header ${isHome && !menuOpen ? 'nsm-site-header-home' : ''} ${menuOpen ? 'nsm-site-header-open' : ''}`}>
       <div className="nsm-header-inner">
         <a href="/" onClick={(e) => handleNavClick('home', e)} className="nsm-header-brand" aria-label="Nathan Scales Marketing home">
-          <img src="/NSM-logo.svg" alt="" />
+          <img src="/NSM-logo.svg" alt="Nathan Scales Marketing logo" />
           <span className="nsm-header-wordmark">
             <strong>Nathan Scales</strong>
             <small>Marketing</small>
