@@ -120,5 +120,17 @@ export default function HomePage({ onOpenForm, setActiveTab }: HomePageProps) {
       <Reveal className="ns-closing-v2-layout"><h2>Have a good<br/><em>question?</em></h2><div><p>Bring us the challenge, ambition or idea you cannot quite leave alone. Let's work out what it could become.</p><button className="ns-clean-link ns-clean-link-dark" onClick={onOpenForm}>Start a conversation</button></div></Reveal>
       <div className="ns-closing-v2-foot"><span>NATHAN SCALES / INDEPENDENT BY DESIGN</span><button onClick={()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}>BACK TO TOP</button></div>
     </section>
+
+    <section className="ns-search-context" aria-labelledby="ns-search-context-title">
+      <div className="ns-v2-kicker"><span>WHAT BUSINESSES COME TO US FOR</span><span>THE PRACTICAL WORK</span></div>
+      <h2 id="ns-search-context-title">Digital services for businesses in Kampala and Uganda.</h2>
+      <p className="ns-search-context-intro">Nathan Scales Marketing connects website design, digital growth and business technology. The right starting point depends on what your business needs to explain, improve or make work better.</p>
+      <div className="ns-search-context-grid">
+        <article><h3>Looking for a digital marketing agency in Kampala?</h3><p>Explore audience research, campaign and funnel planning, lead capture, qualification and follow-up systems designed around a clear business objective.</p><a href="/services">Explore digital growth ↗</a></article>
+        <article><h3>Need website design and development in Uganda?</h3><p>Build a responsive business website or focused landing page with clear content structure, useful enquiry journeys and search-friendly foundations.</p><a href="/knowledge/digital-presence/">Read about digital presence ↗</a></article>
+        <article><h3>Want to improve SEO and Google visibility?</h3><p>Understand service-page structure, search intent, technical accessibility and useful content for businesses serving customers in Uganda.</p><a href="/knowledge/seo-for-businesses-uganda/">Read the Uganda SEO guide ↗</a></article>
+        <article><h3>Need custom software or business automation?</h3><p>Explore dashboards, portals, CRM integrations and workflow automation that support the way your organisation actually operates.</p><a href="/knowledge/business-technology/">Explore business technology ↗</a></article>
+      </div>
+    </section>
   </div>;
 }
