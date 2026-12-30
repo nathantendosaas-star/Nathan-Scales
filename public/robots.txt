@@ -1,5 +1,43 @@
+# Public pages are available to search and AI discovery crawlers.
 User-agent: *
 Allow: /
-Allow: /knowledge/
+Disallow: /admin
+Disallow: /api/
+
+# Google Search crawler
+User-agent: Googlebot
+Allow: /
+
+# Google generative AI product-use control token.
+# This is not a separate crawler and does not control Google Search ranking.
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI: ChatGPT Search, training crawler and user-triggered retrieval.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic: Claude Search, training crawler and user-triggered retrieval.
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity search and user-triggered retrieval.
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
 
 Sitemap: https://nathanscales.vercel.app/sitemap.xml
